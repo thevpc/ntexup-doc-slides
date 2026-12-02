@@ -31,12 +31,11 @@ content-slide(title:"Lines and polylines — flow",variant:5){
         )
 
         text("polyline — static", position:(2,38), origin:top-left, font-size:2.3)
-        polyline(points:((300,700),(600,600),(900,800),(1200,650)), start-arrow:simple(), end-arrow:triangle(), stroke:2)
+        polyline(points:((10,52),(22,45),(34,53),(46,47)), start-arrow:simple(), end-arrow:triangle(), stroke:2)
         source(ntexup
             """
             polyline(
-                points: ((300, 700), (600, 600),
-                         (900, 800), (1200, 650)),
+                points: ((10, 52), (22, 45), (34, 53), (46, 47)),
                 end-arrow: triangle()
             )
             """
@@ -47,12 +46,11 @@ content-slide(title:"Lines and polylines — flow",variant:5){
         )
 
         text("polyline — animated", position:(53,38), origin:top-left, font-size:2.3)
-        polyline(points:((1400,700),(1700,600),(2000,800),(2250,650)), start-arrow:simple(), end-arrow:triangle(), stroke:2, flow:dots(count:4,size:1.2,period:3))
+        polyline(points:((55,52),(67,45),(79,53),(91,47)), start-arrow:simple(), end-arrow:triangle(), stroke:2, flow:dots(count:4,size:1.2,period:3))
         source(ntexup
             """
             polyline(
-                points: ((1400, 700), (1700, 600),
-                         (2000, 800), (2250, 650)),
+                points: ((55, 52), (67, 45), (79, 53), (91, 47)),
                 flow: dots(count: 4)
             )
             """

@@ -1,4 +1,4 @@
-themeName=atelier // use atelier, classic, meridian, ibtihel, or eniso
+themeName=classic // use atelier, pleat, orbit, classic, meridian, ibtihel, or eniso
 //alternativeLocalThemeRepository:= "$HOME/xprojects/work-presentations/templates/"
 
 // extension imports must be declared before the theme declaration so the theme's
