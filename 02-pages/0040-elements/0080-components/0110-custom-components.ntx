@@ -12,14 +12,14 @@
     }
 }
 
-@define feature-box(title, accent: documentColors[1]){
+@define feature-box(heading, accent: documentColors[1]){
     group(margin: 1, size: (100, 100)){
         rectangle(background-color: documentSurface,
                   color: documentLine, draw-contour, round-corner: 6)
         rectangle(background-color: accent,
                   position: (1.2, 50), size: (0.35%P, 90),
                   origin: left)
-        text("${title}", position: (6, 14), origin: left,
+        text("${heading}", position: (6, 14), origin: left,
              font-bold, font-size: 2.0%P, color: accent)
         group(position: (6, 32), size: (88, 62),
               origin: top-left){ slot }
@@ -60,7 +60,7 @@ content-slide(title: "Custom Components (@define)"){
                 }
 
                 sourcePanel(
-                    """@define feature-box(title,
+                    """@define feature-box(heading,
                    accent: documentColors[1]){
   group(margin: 1, size: (100, 100)){
     rectangle(background-color: documentSurface,
@@ -68,7 +68,7 @@ content-slide(title: "Custom Components (@define)"){
     rectangle(background-color: accent,
               position: (1.2, 50), size: (0.35%P, 90),
               origin: left)
-    text("${title}", position: (6, 14), origin: left,
+    text("${heading}", position: (6, 14), origin: left,
          font-bold, font-size: 2.0%P, color: accent)
     group(position: (6, 32), size: (88, 62),
           origin: top-left){ slot }
@@ -79,7 +79,7 @@ content-slide(title: "Custom Components (@define)"){
                 )
 
                 demoPanel("Live feature box"){
-                    feature-box(title: "Custom Component Box", accent: documentColors[1]){
+                    feature-box(heading: "Custom Component Box", accent: documentColors[1]){
                         ul(font-size: 1.5%P){
                             • "`@define` components"
                             • "Named arguments"

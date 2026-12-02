@@ -35,10 +35,10 @@ content-slide(title: "Salt Wireframes") {
                         at: center,
                         """
                         {+
-                        {/ <b>General | Fullscreen | Behavior | Saving }
+                        {/ <b>General | View | Save }
                         {
-                        { Open image in: | ^Smart Mode^ }
-                        [X] Smooth images when zoomed
+                        { Open in: | ^Smart Mode^ }
+                        [X] Smooth zoom
                         [X] Confirm image deletion
                         [ ] Show hidden images
                         }
@@ -51,10 +51,10 @@ content-slide(title: "Salt Wireframes") {
                     '''wireframe(size:(100,100), at:center,
 """
 {+
-{/ <b>General | Fullscreen | Behavior | Saving }
+{/ <b>General | View | Save }
 {
-{ Open image in: | ^Smart Mode^ }
-[X] Smooth images when zoomed
+{ Open in: | ^Smart Mode^ }
+[X] Smooth zoom
 [X] Confirm image deletion
 [ ] Show hidden images
 }
