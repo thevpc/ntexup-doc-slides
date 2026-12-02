@@ -25,7 +25,7 @@ content-slide(title:"Scoreboard Extension",variant:6){
             )
 
             col(rows-weight:[12, 52, 36]){
-                text("**One import, one list.**", font-size:2.2%P)
+                text("**One import, one list.**", font-size:2.2%P, margin: (5, 0))
                 miniCodeNTexup(
                 """
                 import("scoreboard")

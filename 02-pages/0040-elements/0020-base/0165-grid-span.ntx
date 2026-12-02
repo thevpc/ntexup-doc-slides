@@ -23,9 +23,10 @@ content-slide(title:"Grid Layouts & Spanning",variant:4){
             }
             miniCodeNTexup(
             """
+            accent = documentColors[0]
             grid(3, 2, draw-grid){
               rectangle(colspan:2,
-                        background-color:documentColors[0]){
+                        background:accent){
                 text("Header (colspan: 2)",
                      color:white)
               }
@@ -47,9 +48,10 @@ content-slide(title:"Grid Layouts & Spanning",variant:4){
             }
             miniCodeNTexup(
             """
+            accent = documentColors[1]
             grid(2, 2, draw-grid){
               rectangle(rowspan:2,
-                        background-color:documentColors[1]){
+                        background:accent){
                 text("Side")
               }
               rectangle(){ text("Top") }

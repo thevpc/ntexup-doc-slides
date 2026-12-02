@@ -10,7 +10,7 @@ content-slide(title: "Built-in Template Components", variant: 4){
                 kicker("CARD COMPONENT")
                 ul{
                     • "Auto-styled container"
-                    • "Integrated left accent bar"
+                    • "Integrated accent rule"
                     • "Embedded kicker support"
                 }
             }

@@ -1,6 +1,6 @@
 content-slide(title:"Wireframe Diagrams",variant:7){
     body{
-        grid((4,2),columns-weight:[2,3]){
+        grid(4,1,columns-weight:[2,3]){
             styles:{
                 "*": {margin:2}
                 source:{
@@ -27,14 +27,15 @@ content-slide(title:"Wireframe Diagrams",variant:7){
              ```
              wireframe(
               """
-                 Login    | "MyName   "
-                 Password | "****     "
-                 [Cancel] | [  OK   ]
+              {+
+                Login    | "MyName   "
+                Password | "****     "
+                [Cancel] | [  OK   ]
+              }
               """
              )
 
              ```
-              rowspan:2
 
              )
 
@@ -44,10 +45,10 @@ content-slide(title:"Wireframe Diagrams",variant:7){
                 wireframe(size:(90,30),at:center
                     """
                         {+
-                        {/ <b>General | Fullscreen | Behavior | Saving }
+                        {/ <b>General | View | Save }
                         {
-                        { Open image in: | ^Smart Mode^ }
-                        [X] Smooth images when zoomed
+                        { Open in: | ^Smart Mode^ }
+                        [X] Smooth zoom
                         [X] Confirm image deletion
                         [ ] Show hidden images
                         }
@@ -63,10 +64,10 @@ content-slide(title:"Wireframe Diagrams",variant:7){
                 wireframe(
                  """
                      {+
-                     {/ <b>General | Fullscreen | Behavior | Saving }
+                     {/ <b>General | View | Save }
                      {
-                     { Open image in: | ^Smart Mode^ }
-                     [X] Smooth images when zoomed
+                     { Open in: | ^Smart Mode^ }
+                     [X] Smooth zoom
                      [X] Confirm image deletion
                      [ ] Show hidden images
                      }
@@ -75,7 +76,6 @@ content-slide(title:"Wireframe Diagrams",variant:7){
                  """
                 )
                 ```
-                     rowspan:2
              )
         }
     }

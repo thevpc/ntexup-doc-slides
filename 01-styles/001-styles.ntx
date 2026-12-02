@@ -1,11 +1,12 @@
 alternativeLocalThemeRepository:= "$HOME/xprojects/nuts-world/nuts-productivity/ntexup/ntexup-templates"
 alternativeRemoteThemeRepository:= "github://thevpc/ntexup-templates"
-include(
-    eitherPath(
-        "$alternativeLocalThemeRepository/${themeName}/v1.0/theme"
-        "$alternativeRemoteThemeRepository/${themeName}/v1.0/theme"
-    )
+
+theme-repositories(
+    "$alternativeLocalThemeRepository"
+    "$alternativeRemoteThemeRepository"
 )
+
+theme(themeName)
 
 @define miniPage{
     group(background-color: either(documentSurface, white), draw-contour, line-color: either(documentLine, Gray89)){

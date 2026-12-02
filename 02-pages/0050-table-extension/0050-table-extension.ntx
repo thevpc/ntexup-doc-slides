@@ -19,14 +19,20 @@ content-slide(title:"Table Extension"){
         }
     }
     body2b{
-        grid((2, 2), columns-weight: [1, 1], rows-weight: [1.4, 1]){
+        grid(2, 2, size: (100, 82)){
             styles{
-                "*": { margin: 1 }
-                table{ font-size: 2.3%P }
-                table-cell{ padding: (0.4%P, 0.2%P) }
+                text{ font-size: 2.2%P }
+                table{
+                    position: (0, 18)
+                    origin: top-left
+                }
+                table-cell{
+                    font-size: 2.6%P
+                    padding: (0.4%P, 0.2%P)
+                }
             }
-            col{
-                text("**Default Table**", font-size: 2.2%P)
+            group{
+                text("**Default Table**")
                 table(
                     header-data: [["Name", "Age"]],
                     data: [
@@ -35,8 +41,8 @@ content-slide(title:"Table Extension"){
                     ]
                 )
             }
-            col{
-                text("**Striped Table**", font-size: 2.2%P)
+            group{
+                text("**Striped Table**")
                 @(table-striped) table(
                     header-data: [["Item", "Qty", "Price"]],
                     data: [
@@ -45,8 +51,8 @@ content-slide(title:"Table Extension"){
                     ]
                 )
             }
-            col{
-                text("**Bordered Table**", font-size: 2.2%P)
+            group{
+                text("**Bordered Table**")
                 @(table-bordered) table(
                     header-data: [["Name", "Role"]],
                     data: [
@@ -55,8 +61,8 @@ content-slide(title:"Table Extension"){
                     ]
                 )
             }
-            col{
-                text("**Custom Class**", font-size: 2.2%P)
+            group{
+                text("**Custom Class**")
                 @(highlight) table(
                     header-data: [["x", "y", "xy"]],
                     data: [

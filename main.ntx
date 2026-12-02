@@ -1,7 +1,7 @@
-themeName=classic // use classic, meridian, or eniso
+themeName=atelier // use atelier, classic, meridian, ibtihel, or eniso
 //alternativeLocalThemeRepository:= "$HOME/xprojects/work-presentations/templates/"
 
-// extension imports must be declared before the theme include so the theme's
+// extension imports must be declared before the theme declaration so the theme's
 // page templates see the node types they contain
 import("scoreboard" "table")
 

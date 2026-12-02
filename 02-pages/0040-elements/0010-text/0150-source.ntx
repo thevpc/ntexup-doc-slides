@@ -75,7 +75,7 @@ content-slide(title:"Source Code",variant:3){
                 source(xml
                     """
                         <a value="text">
-                          <b value="text"></b>
+                          <b value="x"/>
                         </a>
                     """
                     font-size:2%P,
@@ -87,7 +87,7 @@ content-slide(title:"Source Code",variant:3){
                     source(xml
                     """
                         <a value="text">
-                          <b value="text"></b>
+                          <b value="x"/>
                         </a>
                     """
                     )
