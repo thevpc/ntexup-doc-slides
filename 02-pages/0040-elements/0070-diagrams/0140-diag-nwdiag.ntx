@@ -45,8 +45,7 @@ network internal {
   web02
   db01
   db02
-}
-""")''',
+} """)''',
                     title: "Shared group · complete example",
                     fontSize: 1.15%P
                 )
@@ -101,8 +100,7 @@ network Sample_back {
     db01
     db02
   }
-}
-""")''',
+} """)''',
                     title: "Addresses + groups · complete example",
                     fontSize: 1.15%P
                 )

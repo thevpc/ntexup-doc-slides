@@ -9,11 +9,16 @@ content-slide(title:"A Live Release Dashboard", section:"Chapter 01 · Get start
                 grid(2,3,columns-weight:[1,1.4],rows-weight:[0.4,1,1.45]){
                   text("Release readiness",colspan:2,font-size:2.8%P,font-bold)
                   group{
-                    rectangle(background:documentColors[2],round-corner:2)
-                    text("98.7%",position:(50,40),origin:center,font-size:3.6%P,
-                      font-bold,color:white)
-                    text("PASS RATE",position:(50,72),origin:center,
-                      font-size:1.4%P,font-bold,color:white)
+                    rectangle(round-corner:4,shadow:{distance:(0,1.2),radius:5},
+                      background-color:linearGradientColor(c[0],c[1],45))
+                    donut(position:(50,52),origin:center,size:(16%P,16%P),
+                      inner-radius:72,start-angle:225,extent-angle:-270,
+                      background-color:lighterColor(c[0],0.45))
+                    donut(...,extent-angle:-266,background-color:white)
+                    text("98.7%",position:(50,52),origin:center,
+                      font-size:3%P,font-bold,color:white)
+                    rectangle(position:(84,14),size:(30,11),rotate:35,
+                      background-color:c[3]){text("LIVE",...)}
                   }
                   col(rows-weight:[52,48]){
                     group{
@@ -52,11 +57,23 @@ content-slide(title:"A Live Release Dashboard", section:"Chapter 01 · Get start
                     text("Release readiness", colspan:2,
                         font-size:2.8%P, font-bold)
                     group(margin:2){
-                        rectangle(background:documentColors[2], round-corner:2)
-                        text("98.7%", position:(50, 40), origin:center,
-                            font-size:3.6%P, font-bold, color:white)
-                        text("PASS RATE", position:(50, 72), origin:center,
-                            font-size:1.4%P, font-bold, color:white)
+                        rectangle(round-corner:4,
+                            shadow:{distance:(0, 1.2), radius:5, color:"#00000055"},
+                            background-color:linearGradientColor(documentColors[0], documentColors[1], 45))
+                        text("PASS RATE", position:(8, 12), origin:left,
+                            font-size:1.3%P, font-bold, color:white)
+                        donut(position:(50, 56), origin:center, size:(16%P, 16%P),
+                            inner-radius:72, start-angle:225, extent-angle:-270,
+                            background-color:lighterColor(documentColors[0], 0.45))
+                        donut(position:(50, 56), origin:center, size:(16%P, 16%P),
+                            inner-radius:72, start-angle:225, extent-angle:-266,
+                            background-color:white)
+                        text("98.7%", position:(50, 56), origin:center,
+                            font-size:3%P, font-bold, color:white)
+                        rectangle(position:(84, 15), origin:center, size:(30, 11), rotate:35,
+                            background-color:documentColors[3]){
+                            text("LIVE", at:center, font-size:1.2%P, font-bold, color:white)
+                        }
                     }
                     col(rows-weight:[52, 48]){
                         group{
@@ -94,10 +111,14 @@ content-slide(title:"A Live Release Dashboard", section:"Chapter 01 · Get start
                         curve{
                             f(x):"80+8*sin(x)"
                             title:'Latency'
+                            color:documentColors[3]
+                            stroke:2
                         }
                         curve{
                             f(x):"92+3*cos(x)"
                             title:'Budget'
+                            color:documentColors[1]
+                            stroke:2
                         }
                     }
                     uml(margin:2, """

@@ -84,7 +84,7 @@ theme(themeName)
     group(margin:2){
         rectangle(background-color:either(themeCodeBg, "#0f172a"), draw-contour, line-color:either(themeCodeLine, "#334155"), round-corner:2)
         group(position:(3, 4), size:(94, 92), origin:top-left){
-            text("${title}", position:(0, 0), origin:top-left, font-size:1.7%P, font-bold, color:"#94a3b8")
+            text("${title}", position:(0, 0), origin:top-left, font-size:1.5%P, font-bold, color:"#94a3b8")
             // The title has a fixed page-relative height: offset the code by
             // page units too, or a short panel (6-row grid) puts the code's
             // background over the title.
