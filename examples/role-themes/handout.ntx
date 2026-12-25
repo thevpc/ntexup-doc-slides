@@ -1,0 +1,7 @@
+import("layout")
+styles {
+    @quiz { columns: 2; rows: 1; columns-weight: [3, 1] }
+    @question { at: center; font-size: 3%P }
+    @answer { at: center; font-size: 4%P; font-bold; color: "#075985" }
+}
+include("content.ntx")

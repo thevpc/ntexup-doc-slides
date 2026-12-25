@@ -1,0 +1,49 @@
+content-slide(title: "Components in Table Cells"){
+    body{
+        col(rows-weight: [7, 9, 32, 52]){
+            sectionLabel("Tables")
+            styles{
+                table{ font-size: 2.6%P }
+                table-cell{ padding: (0.8%P, 0.4%P) }
+            }
+            grid(2, 1){
+                text("**Flat data with two columns**", font-size: 2.8%P)
+                text("**Spanning rows and columns**", font-size: 2.8%P)
+            }
+            grid(2, 1){
+                table(header-data: ["Stage", "Status"], data: [
+                    "Build", text("Passed", color: "#16835b", font-bold),
+                    "Tests", text("Pending", color: "#b65c09", font-bold)
+                ])
+                table(columns: 2, draw-grid){
+                    text("Build", rowspan: 2, padding: 8px, align: center, font-bold)
+                    "Compile"
+                    "Package"
+                    text("Ready for release", colspan: 2, align: center, color: "#16835b")
+                }
+            }
+            grid(2, 1){
+                miniCodeNTexup("""
+                    table(
+                        header-data: ["Stage", "Status"],
+                        data: [
+                            "Build", text("Passed",
+                                color: "#16835b", font-bold),
+                            "Tests", text("Pending",
+                                color: "#b65c09", font-bold)
+                        ])
+                """, fontSize: 2.35%P)
+                miniCodeNTexup("""
+                    table(columns: 2, draw-grid){
+                        text("Build", rowspan: 2, padding: 8px,
+                            align: center, font-bold)
+                        "Compile"
+                        "Package"
+                        text("Ready for release", colspan: 2,
+                            align: center, color: "#16835b")
+                    }
+                """, fontSize: 2.35%P)
+            }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+import("layout")
+styles {
+    @quiz { columns: 1; rows: 2; background-color: "#102942" }
+    @question { at: center; font-size: 5%P; color: white }
+    @answer {
+        at: center
+        font-size: 10%P
+        font-bold
+        color: "#77e4c3"
+        reveal-after: 1
+        wipe-duration: 0.5
+    }
+}
+include("content.ntx")

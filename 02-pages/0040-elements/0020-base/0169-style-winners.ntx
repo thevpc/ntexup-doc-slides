@@ -1,0 +1,48 @@
+content-slide(title:"Which rule sets the text color?", section:"Layout & styling"){
+    body{
+        sectionLabel("A label can inherit several properties and override just one. Follow the color from top to bottom.")
+        row(position:(0,7), size:(100,78), origin:top-left){
+            column(rows-weight:[50,50]){
+                sourcePanel("""
+                    styles {
+                      @label {
+                        color: "#475569"
+                        font-size: 3.6%P
+                      }
+                      @passed(label) {
+                        color: "#08765f"
+                        font-bold
+                      }
+                    }
+                """, title:"BASE CLASS AND DERIVED CLASS", fontSize:2%P)
+                sourcePanel("""
+                    text("Build", class: label)
+                    text("Tests", class: passed)
+                    text("Retry", class: passed, name: "retry",
+                         color: "#b45309")
+                """, title:"THREE USES", fontSize:2%P)
+            }
+            group{
+                styles{
+                    @label{ color:"#475569"; font-size:3.6%P }
+                    @passed(label){ color:"#08765f"; font-bold }
+                }
+                column{
+                    demoPanel("Build inherits the base color"){
+                        text("Build", class:label, at:center)
+                    }
+                    demoPanel("Tests inherits the size and adds bold green text"){
+                        text("Tests", class:passed, at:center)
+                    }
+                    demoPanel("Retry overrides the color and keeps the bold weight"){
+                        text("Retry", class:passed, name:"retry", at:center, color:"#b45309")
+                    }
+                }
+            }
+        }
+        group(position:(1,87), size:(98,12), origin:top-left){
+            text("nuts ntexup -i slides.ntx pdf --dump-styles -o layout.tson", at:top-left, font-family:monospaced, font-size:2.05%P, color:documentTextPrimary)
+            text("Find the node named retry in the dump. Its color is inline, its bold weight comes from @passed and its size from @label.", position:(0,52), origin:top-left, font-size:1.85%P, color:documentTextMuted)
+        }
+    }
+}

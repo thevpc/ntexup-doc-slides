@@ -16,6 +16,32 @@ It is built on **Java**, **Nuts**, and **TSON**, combining the simplicity of Mar
 - Thematic showcases
 - All slides here are written in .ntx format, ready to be compiled with ntexup.
 
+## Render the same content with two themes
+
+The [question and answer](examples/role-themes/content.ntx) declare three roles.
+The [handout](examples/role-themes/handout.ntx) puts them side by side.
+The [projection](examples/role-themes/projection.ntx) stacks them and reveals
+the answer after one second. The [presenter version](examples/role-themes/presenter.ntx)
+waits for a click before revealing the answer. From this directory, run
+
+```sh
+nuts ntexup -i examples/role-themes/handout.ntx pdf -o target/handout.pdf
+nuts ntexup -i examples/role-themes/projection.ntx show
+nuts ntexup -i examples/role-themes/presenter.ntx ntxp -o target/presenter.ntxp
+```
+
+Open the [build review](examples/role-themes/build-review.ntx) in the viewer to
+try two click groups. Space reveals the build number and status together.
+A second press reveals the explanation. Left Arrow hides the last group.
+
+```sh
+nuts ntexup -i examples/role-themes/build-review.ntx html-standalone -o target/build-review.html
+```
+
+Change the question once in `content.ntx` and render both again. The showcase
+slide [One question, two themes](02-pages/0040-elements/0020-base/0171-theme-switch.ntx)
+compares both layouts on a single page.
+
 ## **Viewing the Slides**
 
 Install ntexup from the [main repository](https://github.com/thevpc/ntexup.git).
