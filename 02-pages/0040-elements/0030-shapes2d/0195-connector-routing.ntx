@@ -15,20 +15,33 @@ content-slide(title:"Connectors — routing & rounded junctions", section:"2D gr
                 """, title:"Polyline route")
             }
             grid(2, 1, columns-weight:[3, 2]){
-                demoPanel("Rounded · multiple junctions"){
+                demoPanel("Rounded · one role controls the route and flow"){
+                    styles {
+                        @traffic {
+                            via: ((36, 43), (36, 75))
+                            route: "rounded"
+                            bend-radius: 8
+                            flow: dots(count: 3, size: 1.1, period: 3)
+                            end-arrow: triangle-full()
+                            stroke: 2.4
+                            color: documentColors[0]
+                        }
+                    }
                     rectangle(name:"r3", position:(6, 28), origin:top-left, size:(20, 30), background-color:documentSurface, draw-contour, line-color:documentLine, round-corner:4){ text("A", at:center, font-size:2.6%P, font-bold) }
                     rectangle(name:"r4", position:(76, 60), origin:top-left, size:(20, 30), background-color:documentSurface, draw-contour, line-color:documentLine, round-corner:4){ text("B", at:center, font-size:2.6%P, font-bold) }
-                    connector("r3", "r4", via:((36, 43), (36, 75)), route:"rounded", bend-radius:8, label:"two bends", end-arrow:triangle-full(), stroke:2.4, color:documentColors[0], flow:dots(count:3, size:1.1, period:3))
+                    connector("r3", "r4", role: traffic, label: "two bends")
                 }
                 sourcePanel("""
-                    connector("r3", "r4",
-                        via: ((36, 43), (36, 75)),
-                        route: "rounded",
-                        bend-radius: 8,
-                        label: "two bends",
-                        end-arrow: triangle-full(),
-                        flow: dots(count: 3, size: 1.1, period: 3))
-                """, title:"Curved junctions")
+                    styles {
+                      @traffic {
+                        via: ((36, 43), (36, 75))
+                        route: "rounded", bend-radius: 8
+                        flow: dots(count: 3, size: 1.1, period: 3)
+                      }
+                    }
+                    connector("r3", "r4", role: traffic,
+                              label: "two bends")
+                """, title:"Style the path, keep the endpoints")
             }
             grid(2, 1, columns-weight:[3, 2]){
                 demoPanel("Orthogonal · horizontal and vertical"){
