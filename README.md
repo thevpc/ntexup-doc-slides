@@ -42,6 +42,16 @@ Change the question once in `content.ntx` and render both again. The showcase
 slide [One question, two themes](02-pages/0040-elements/0020-base/0171-theme-switch.ntx)
 compares both layouts on a single page.
 
+## Check the showcase layout
+
+```sh
+nuts ntexup -i . check --check-layout --strict --diagnostics=target/layout.json
+```
+
+The [layout warning example](02-pages/0040-elements/0020-base/0170-layout-check.ntx)
+shows how to trace a wrapped label back to its inherited font size and fixed
+height. Use the page number and component name to locate the matching style.
+
 ## **Viewing the Slides**
 
 Install ntexup from the [main repository](https://github.com/thevpc/ntexup.git).

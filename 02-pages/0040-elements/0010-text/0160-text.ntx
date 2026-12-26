@@ -4,7 +4,7 @@ content-slide(title:"Rich Text", section:"Text & rich content"){
         grid(2, 4,
             position:(0, 8), size:(100, 86), origin:top-left,
             columns-weight:[1, 1.75],
-            rows-weight:[1.1, 1.4, 0.8, 1.7])
+            rows-weight:[1.2, 1.25, 0.65, 1.9])
         {
             styles{
                 "*": {margin:1}
@@ -12,7 +12,8 @@ content-slide(title:"Rich Text", section:"Text & rich content"){
                 ntf{ source-primary-color:documentColors }
             }
             miniPage{
-                grid(1, 2, font-size:2.5%P){
+                grid(1, 4){
+                    styles{ text{font-size:2%P} }
                     "Hello World"
                     text("Hello World")
                     text("Hello World",font-italic)
@@ -20,7 +21,8 @@ content-slide(title:"Rich Text", section:"Text & rich content"){
                 }
             }
             miniCodeNTexup("""
-                grid(1,2,font-size:3%P){
+                grid(1,4){
+                  styles{ text{font-size:2%P} }
                   "Hello World"
                   text("Hello World")
                   text("Hello World",font-italic)
@@ -65,32 +67,32 @@ content-slide(title:"Rich Text", section:"Text & rich content"){
                 grid(1, 3, font-size:2.2%P,
                     color:documentTextPrimary)
                 {
-                    col(rows-weight:[30, 70]){
-                        ntf("#) Equation 1", font-size:1.7%P)
-                        text("[[eq: X²=\sin(πx)]]", at:center)
+                    col{
+                        ntf("#) Equation 1", font-size:1.7%P, margin:0, row-fit:min)
+                        text("[[eq: X²=\sin(πx)]]", at:center, font-size:2%P)
                     }
-                    col(rows-weight:[30, 70]){
-                        ntf("##) Equation 2", font-size:1.7%P)
-                        text("[[eq: X^2=\sin(\pi x)]]", at:center)
+                    col{
+                        ntf("##) Equation 2", font-size:1.7%P, margin:0, row-fit:min)
+                        text("[[eq: X^2=\sin(\pi x)]]", at:center, font-size:2%P)
                     }
-                    col(rows-weight:[30, 70]){
-                        ntf("###) Equation 3", font-size:1.7%P)
-                        text("[[eq: X^2=\sin(x)]]", at:center)
+                    col{
+                        ntf("###) Equation 3", font-size:1.7%P, margin:0, row-fit:min)
+                        text("[[eq: X^2=\sin(x)]]", at:center, font-size:2%P)
                     }
                 }
             }
             miniCodeNTexup(```
                 grid(1,3,font-size:2.2%P,
                   color:documentTextPrimary){
-                  col(rows-weight:[30,70]){
-                    ntf("#) Equation 1",font-size:1.7%P)
-                    text("[[eq: X²=\sin(πx)]]",at:center)}
-                  col(rows-weight:[30,70]){
-                    ntf("##) Equation 2",font-size:1.7%P)
-                    text("[[eq: X^2=\sin(\pi x)]]",at:center)}
-                  col(rows-weight:[30,70]){
-                    ntf("###) Equation 3",font-size:1.7%P)
-                    text("[[eq: X^2=\sin(x)]]",at:center)}
+                  col{
+                    ntf("#) Equation 1",font-size:1.7%P, margin:0, row-fit:min)
+                    text("[[eq: X²=\sin(πx)]]",at:center,font-size:2%P)}
+                  col{
+                    ntf("##) Equation 2",font-size:1.7%P, margin:0, row-fit:min)
+                    text("[[eq: X^2=\sin(\pi x)]]",at:center,font-size:2%P)}
+                  col{
+                    ntf("###) Equation 3",font-size:1.7%P, margin:0, row-fit:min)
+                    text("[[eq: X^2=\sin(x)]]",at:center,font-size:2%P)}
                 }
             ```, fontSize:1.25%P)
         }
