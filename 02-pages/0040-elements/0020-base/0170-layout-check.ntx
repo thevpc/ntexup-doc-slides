@@ -1,0 +1,58 @@
+content-slide(title:"Find the rule behind a layout warning", section:"Layout & styling"){
+    body{
+        sectionLabel("Two lines need more space. Remove the fixed height from the style and let the label grow.")
+        row(position:(0,7), size:(100,74), origin:top-left){
+            column(rows-weight:[56,44]){
+                sourcePanel("""
+                    styles {
+                      @label {
+                        font-size: 3%P
+                        text-wrap: wrap
+                      }
+                      @status(label) {
+                        width: 19%P
+                        height: 3%P
+                      }
+                    }
+                    text("All integration tests passed",
+                         role: status, name: "checks")
+                """, title:"FIXED HEIGHT", fontSize:1.89%P)
+                demoPanel("Reading the warning"){
+                    column{
+                        text("Text overflows in checks", color:"#a13419", font-size:2.35%P, font-bold, at:left)
+                        text("height comes from @status", color:documentTextPrimary, font-size:2.3%P, at:left)
+                        text("font-size comes from @label", color:documentTextPrimary, font-size:2.3%P, at:left)
+                    }
+                }
+            }
+            column(rows-weight:[56,44]){
+                sourcePanel("""
+                    styles {
+                      @label {
+                        font-size: 3%P
+                        text-wrap: wrap
+                      }
+                      @status(label) {
+                        width: 19%P
+                      }
+                    }
+                    text("All integration tests passed",
+                         role: status, name: "checks")
+                """, title:"AUTOMATIC HEIGHT", fontSize:1.89%P)
+                demoPanel("Same content after removing height"){
+                    styles{
+                        @label{font-size:3%P; text-wrap:wrap}
+                        @status(label){width:19%P; at:center; color:"#0d6557"; background-color:"#e4f5ed"}
+                    }
+                    text("All integration tests passed", role:status, name:"checks")
+                }
+            }
+        }
+        group(position:(1,84), size:(98,16), origin:top-left){
+            text("nuts ntexup -i slides.ntx check --check-layout --strict --diagnostics=layout.json",
+                at:top-left, font-family:monospaced, font-size:1.96%P, color:documentTextPrimary)
+            text("Use --strict to fail the build on warnings. The JSON report identifies the page, component and relevant rules.",
+                position:(0,53), origin:top-left, font-size:2%P, color:documentTextMuted)
+        }
+    }
+}
