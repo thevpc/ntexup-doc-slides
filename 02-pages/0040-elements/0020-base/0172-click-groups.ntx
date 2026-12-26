@@ -1,10 +1,10 @@
 content-slide(title:"Reveal a result, then explain it", section:"Layout & styling"){
     body{
         styles{
-            @checklist{columns:1; rows:4; rows-weight:[2,1,2,2]}
-            @prompt{font-size:3.25%P; font-bold; color:documentTextPrimary; at:center}
-            @result{reveal-step:1; color:"#0d705d"; at:center; font-bold}
-            @reason{reveal-step:2; wipe-duration:0.5; color:documentTextPrimary; font-size:2.45%P; at:center; text-wrap:wrap}
+            @checklist{columns:1, rows:4, rows-weight:[2,1,2,2]}
+            @prompt{font-size:3.25%P, font-bold, color:documentTextPrimary, at:center}
+            @result{reveal-step:1, color:"#0d705d", at:center, font-bold}
+            @reason{reveal-step:2, wipe-duration:0.5, color:documentTextPrimary, font-size:2.45%P, at:center, text-wrap:wrap}
         }
         sectionLabel("Press Space to show both green labels. Press it again for the explanation. Left Arrow hides the last group.")
         row(position:(0,7), size:(100,89), origin:top-left){
@@ -18,7 +18,7 @@ content-slide(title:"Reveal a result, then explain it", section:"Layout & stylin
             }
             sourcePanel("""
                 styles {
-                  @checklist { columns: 1; rows: 4 }
+                  @checklist { columns: 1, rows: 4 }
                   @result {
                     reveal-step: 1
                     font-bold

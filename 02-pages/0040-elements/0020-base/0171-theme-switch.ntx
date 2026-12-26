@@ -22,20 +22,20 @@ content-slide(title:"One question, two themes", section:"Layout & styling"){
             column(rows-weight:[47,53]){
                 demoPanel("Handout  ·  read across"){
                     styles{
-                        @quiz{columns:2; rows:1; columns-weight:[3,1]}
-                        @question{at:center; font-size:2.35%P; color:"#334155"}
-                        @answer{at:center; font-size:2.6%P; font-bold; color:"#075985"}
+                        @quiz{columns:2, rows:1, columns-weight:[3,1]}
+                        @question{at:center, font-size:2.35%P, color:"#334155"}
+                        @answer{at:center, font-size:2.6%P, font-bold, color:"#075985"}
                     }
                     portQuestion()
                 }
                 sourcePanel("""
                     styles {
-                      @quiz { columns: 2; rows: 1
+                      @quiz { columns: 2, rows: 1
                               columns-weight: [3,1] }
-                      @question { at: center; font-size: 2.35%P
+                      @question { at: center, font-size: 2.35%P
                                   color: "#334155" }
-                      @answer { at: center; font-size: 2.6%P
-                                font-bold; color: "#075985" }
+                      @answer { at: center, font-size: 2.6%P
+                                font-bold, color: "#075985" }
                     }
                     portQuestion()
                 """, title:"HANDOUT", fontSize:1.72%P)
@@ -43,21 +43,21 @@ content-slide(title:"One question, two themes", section:"Layout & styling"){
             column(rows-weight:[47,53]){
                 demoPanel("Projection  ·  reveal the answer after one second"){
                     styles{
-                        @quiz{columns:1; rows:2; background-color:"#102942"}
-                        @question{at:center; font-size:2.95%P; color:white}
-                        @answer{at:center; font-size:5.1%P; font-bold; color:"#77e4c3"; reveal-after:1; wipe-duration:0.5}
+                        @quiz{columns:1, rows:2, background-color:"#102942"}
+                        @question{at:center, font-size:2.95%P, color:white}
+                        @answer{at:center, font-size:5.1%P, font-bold, color:"#77e4c3", reveal-after:1, wipe-duration:0.5}
                     }
                     portQuestion()
                 }
                 sourcePanel("""
                     styles {
-                      @quiz { columns: 1; rows: 2
+                      @quiz { columns: 1, rows: 2
                               background-color: "#102942" }
-                      @question { at: center; color: white
+                      @question { at: center, color: white
                                   font-size: 2.95%P }
-                      @answer { at: center; font-size: 5.1%P
-                                font-bold; color: "#77e4c3"
-                                reveal-after: 1; wipe-duration: 0.5 }
+                      @answer { at: center, font-size: 5.1%P
+                                font-bold, color: "#77e4c3"
+                                reveal-after: 1, wipe-duration: 0.5 }
                     }
                     portQuestion()
                 """, title:"PROJECTION", fontSize:1.72%P)

@@ -14,13 +14,13 @@ content-slide(title:"One table, two ways to read it", section:"Tables"){
         styles{
             @routes {
                 font-size:2.3%P
-                table-header{background-color:"#17355b"; color:white}
+                table-header{background-color:"#17355b", color:white}
                 row(row:odd){background-color:"#dceafe"}
                 row(row:even){background-color:white}
                 cell{padding:(1%P,0.48%P)}
             }
             @delays(routes){
-                cell(col:3){font-bold; color:"#a13712"; background-color:"#ffedd5"}
+                cell(col:3){font-bold, color:"#a13712", background-color:"#ffedd5"}
                 cell(row:odd,col:3){background-color:"#fed7aa"}
             }
         }

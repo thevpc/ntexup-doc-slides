@@ -24,8 +24,8 @@ content-slide(title:"Which rule sets the text color?", section:"Layout & styling
             }
             group{
                 styles{
-                    @label{ color:"#475569"; font-size:3.6%P }
-                    @passed(label){ color:"#08765f"; font-bold }
+                    @label{ color:"#475569", font-size:3.6%P }
+                    @passed(label){ color:"#08765f", font-bold }
                 }
                 column{
                     demoPanel("Build inherits the base color"){

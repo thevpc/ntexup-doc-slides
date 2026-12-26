@@ -4,11 +4,11 @@ content-slide(title:"Alternating rows and a single exception", section:"Layout &
             @ledger {
                 columns:3
                 rows:5
-                grid-cell{size:(100,100); padding:(1%P,0.8%P); font-size:2.25%P}
+                grid-cell{size:(100,100), padding:(1%P,0.8%P), font-size:2.25%P}
                 grid-cell(row:odd){background-color:"#e4effc"}
                 grid-cell(col:even){font-bold}
-                grid-cell(row:1){background-color:"#17355b"; color:white; font-bold}
-                grid-cell(row:3,col:2){background-color:"#fee2e2"; color:"#991b1b"}
+                grid-cell(row:1){background-color:"#17355b", color:white, font-bold}
+                grid-cell(row:3,col:2){background-color:"#fee2e2", color:"#991b1b"}
             }
         }
         sectionLabel("Odd rows get a blue fill. The middle column uses bold text. One failed test gets its own color.")
@@ -38,7 +38,7 @@ content-slide(title:"Alternating rows and a single exception", section:"Layout &
                   @ledger {
                     columns: 3
                     rows: 5
-                    grid-cell { size: (100,100); padding: (1%P,0.8%P) }
+                    grid-cell { size: (100,100), padding: (1%P,0.8%P) }
                     grid-cell(row: odd) {
                       background-color: "#e4effc"
                     }

@@ -12,8 +12,8 @@ content-slide(title:"Styling a grid by position", section:"Layout & styling"){
             @report {
                 columns:2
                 rows:3
-                grid-cell(row:1){font-bold; color:documentColors[0]}
-                grid-cell(row:3,col:2){color:"#08765f"; reveal-after:1; wipe-duration:0.6}
+                grid-cell(row:1){font-bold, color:documentColors[0]}
+                grid-cell(row:3,col:2){color:"#08765f", reveal-after:1, wipe-duration:0.6}
             }
             @compact(report){
                 grid-cell(col:1){col-fit:min}
@@ -23,11 +23,11 @@ content-slide(title:"Styling a grid by position", section:"Layout & styling"){
         row(position:(0,7), size:(100,90), origin:top-left){
             column{
                 demoPanel("Equal columns · report"){
-                    styles{ text{font-size:2.5%P; at:center} grid{draw-grid; line-color:documentLine} }
+                    styles{ text{font-size:2.5%P, at:center} grid{draw-grid, line-color:documentLine} }
                     buildReport(report)
                 }
                 demoPanel("First column fits its labels · compact"){
-                    styles{ text{font-size:2.5%P; at:center} grid{draw-grid; line-color:documentLine} }
+                    styles{ text{font-size:2.5%P, at:center} grid{draw-grid, line-color:documentLine} }
                     buildReport(compact)
                 }
             }

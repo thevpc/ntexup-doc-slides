@@ -41,8 +41,8 @@ content-slide(title:"Find the rule behind a layout warning", section:"Layout & s
                 """, title:"AUTOMATIC HEIGHT", fontSize:1.89%P)
                 demoPanel("Same content after removing height"){
                     styles{
-                        @label{font-size:3%P; text-wrap:wrap}
-                        @status(label){width:19%P; at:center; color:"#0d6557"; background-color:"#e4f5ed"}
+                        @label{font-size:3%P, text-wrap:wrap}
+                        @status(label){width:19%P, at:center, color:"#0d6557", background-color:"#e4f5ed"}
                     }
                     text("All integration tests passed", role:status, name:"checks")
                 }
