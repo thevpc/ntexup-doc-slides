@@ -17,7 +17,7 @@ content-slide(title:"LaTeX Equations", section:"Chapter 02 · Text & rich conten
                 eq("X^2=\sin(\pi x)",
                    at:center, draw-contour:false,
                    font-size:3.4%P)
-            """, fontSize:1.9%P)
+            """)
 
             miniPage{
                 eq("X²=\sin(πx)",
@@ -27,7 +27,7 @@ content-slide(title:"LaTeX Equations", section:"Chapter 02 · Text & rich conten
                 eq("X²=\sin(πx)",
                    at:center, draw-contour:false,
                    font-size:3.4%P)
-            """, fontSize:1.9%P)
+            """)
 
             miniPage{
                 text("[[eq: X^2=\cos(\pi x)]]",
@@ -38,7 +38,7 @@ content-slide(title:"LaTeX Equations", section:"Chapter 02 · Text & rich conten
                 text("[[eq: X^2=\cos(\pi x)]]",
                      at:center, font-size:3.4%P,
                      color:documentTextPrimary)
-            """, fontSize:1.9%P)
+            """)
 
             miniPage{
                 text("""
@@ -57,7 +57,7 @@ content-slide(title:"LaTeX Equations", section:"Chapter 02 · Text & rich conten
                     [[eq: X^2=\sin(\pi x) ]]
                 """, at:top-left, font-size:2.3%P,
                    color:documentTextPrimary)
-            ```, fontSize:1.55%P)
+            ```)
         }
     }
 }

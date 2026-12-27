@@ -18,7 +18,7 @@ content-slide(title:"Text along Path", section:"Chapter 02 · Text & rich conten
                     from:-20, to:200)},
                   text-align:center, font-bold,
                   font-size:2.5%P, color:documentColors[0])
-            """, fontSize:2.1%P)
+            """)
 
             miniPage{
                 text("Justify text now",
@@ -33,7 +33,7 @@ content-slide(title:"Text along Path", section:"Chapter 02 · Text & rich conten
                     from:300, to:240)},
                   text-align:justify, font-bold,
                   font-size:2.1%P, color:documentColors[1])
-            """, fontSize:2.1%P)
+            """)
 
             miniPage{
                 text("Left path",
@@ -54,7 +54,7 @@ content-slide(title:"Text along Path", section:"Chapter 02 · Text & rich conten
                   text-path:{(8,55), (35,90), (65,55), (92,90)},
                   text-align:right, font-size:2.4%P,
                   color:documentColors[3])
-            """, fontSize:1.9%P)
+            """)
         }
     }
 }

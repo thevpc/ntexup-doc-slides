@@ -35,7 +35,7 @@ grid(2, 2) {
 // col-fit: min  fits a whole column to the cell;
 // size never resizes a track (cell-fit: both
 // limits a child to its measured box)
-""", title:"SHARED TRACKS · OWN BOXES", fontSize:1.5%P)
+""", title:"SHARED TRACKS · OWN BOXES")
             }
             grid(3, 1, columns-weight:[1,1,1.5]){
                 demoPanel("nested grid"){
@@ -72,7 +72,7 @@ flow(wrap: true, gap: 2) {
   rectangle(size: (8%P, 4.2%P)) ...
 }
 // flow-align: start | center | end
-""", title:"NESTING · WRAPPING", fontSize:1.5%P)
+""", title:"NESTING · WRAPPING")
             }
         }
     }

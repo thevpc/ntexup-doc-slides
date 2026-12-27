@@ -25,7 +25,7 @@ content-slide(title:"Bullets Alignment", section:"Chapter 02 · Text & rich cont
                   text("Second item wraps too; its marker stays on line one.",
                     text-wrap:wrap)
                 }
-            """, fontSize:1.9%P)
+            """)
 
             miniPage{
                 grid(1, 2, rows-weight:[1, 4]){
@@ -47,7 +47,7 @@ content-slide(title:"Bullets Alignment", section:"Chapter 02 · Text & rich cont
                   rectangle(size:(18%P, 6.5%P),
                     background-color:documentColors[3])
                 }
-            """, fontSize:1.9%P)
+            """)
         }
     }
 }

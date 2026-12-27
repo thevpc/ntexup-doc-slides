@@ -31,7 +31,7 @@ text("Quarterly revenue ...", size: (30, 8), text-wrap: wrap,
 // the floor defaults to 60 % of the font size. Below it the text is drawn at the floor and reported:
 //   "text-fit: shrink reduced it to 60 % of its size, the minimum (min-font-size), and it still does not fit"
 // a crop you ask for (overflow: hidden | clip | fade) is intentional and not reported
-""", title:"WRAP · SHRINK · REPORT", fontSize:1.7%P)
+""", title:"WRAP · SHRINK · REPORT")
         }
     }
 }

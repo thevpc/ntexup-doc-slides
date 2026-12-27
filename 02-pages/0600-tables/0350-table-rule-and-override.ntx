@@ -22,7 +22,7 @@ styles { @plain-table { draw-grid: false, font-bold } }
 @plain-table table(..., draw-grid: true)   // wins
 // table-header, table-row(even), table-cell(...)
 // rules inside a class scope its parts
-""", title:"TABLE", fontSize:1.45%P)
+""", title:"TABLE")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -38,7 +38,7 @@ styles { @plain-table { draw-grid: false, font-bold } }
 @zebra table(...)
 @(table-striped) table(...)         // built-in class
 @zebra table(..., font-italic)      // wins
-""", title:"TABLE CLASSES", fontSize:1.45%P)
+""", title:"TABLE CLASSES")
             }
         }
     }

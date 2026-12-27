@@ -12,7 +12,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 rectangle(at:center, size:(80,55),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 triangle(at:center, size:(75,75),
@@ -21,7 +21,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 triangle(at:center, size:(75,75),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 square(at:center, size:(75,75),
@@ -30,7 +30,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 square(at:center, size:(75,75),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 rhombus(at:center, size:(80,65),
@@ -39,7 +39,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 rhombus(at:center, size:(80,65),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 parallelogram(at:center, size:(80,60),
@@ -48,7 +48,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 parallelogram(at:center, size:(80,60),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 trapezoid(at:center, size:(80,60),
@@ -57,7 +57,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 trapezoid(at:center, size:(80,60),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 circle(at:center, size:(75,75),
@@ -66,7 +66,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 circle(at:center, size:(75,75),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
 
             miniPage{
                 ellipse(at:center, size:(85,65),
@@ -75,7 +75,7 @@ content-slide(title:"Shapes", section:"Chapter 05 · Graphics & diagrams"){
             miniCodeNTexup("""
                 ellipse(at:center, size:(85,65),
                   background-color:documentColors[4])
-            """, fontSize:2%P)
+            """)
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("Snippets isolate geometry; every preview uses the same accent fill.")

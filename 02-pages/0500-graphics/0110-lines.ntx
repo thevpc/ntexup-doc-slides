@@ -12,7 +12,7 @@ content-slide(title:"Lines", section:"Chapter 05 · Graphics & diagrams"){
             sourcePanel("""
                 line(from:(8,8), to:(92,92),
                   color:documentColors[1], stroke:4)
-            """, title:"", fontSize:2.1%P)
+            """, title:"")
 
             demoPanel("Arc"){
                 arc(from:20, to:200,
@@ -21,7 +21,7 @@ content-slide(title:"Lines", section:"Chapter 05 · Graphics & diagrams"){
             sourcePanel("""
                 arc(from:20, to:200,
                   color:documentColors[1], stroke:4)
-            """, title:"", fontSize:2.1%P)
+            """, title:"")
 
             demoPanel("Quadratic curve"){
                 quad-curve(from:(8,8), to:(92,92),
@@ -32,7 +32,7 @@ content-slide(title:"Lines", section:"Chapter 05 · Graphics & diagrams"){
                 quad-curve(from:(8,8), to:(92,92),
                   ctrl:(65,25),
                   color:documentColors[1], stroke:4)
-            """, title:"", fontSize:2.1%P)
+            """, title:"")
 
             demoPanel("Cubic curve"){
                 cubic-curve(from:(8,8), to:(92,92),
@@ -43,7 +43,7 @@ content-slide(title:"Lines", section:"Chapter 05 · Graphics & diagrams"){
                 cubic-curve(from:(8,8), to:(92,92),
                   ctrl1:(65,25), ctrl2:(25,65),
                   color:documentColors[1], stroke:4)
-            """, title:"", fontSize:2.1%P)
+            """, title:"")
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("Line and curve endpoints are parent-relative; arc from/to values are angles in degrees.")

@@ -34,7 +34,7 @@ styles {
 // layout put it: only its painting moves
 // opacity is applied per shape: fade the leaves of
 // a group, or use wipe, if its parts overlap
-""", title:"REVEAL-EFFECT", fontSize:1.7%P)
+""", title:"REVEAL-EFFECT")
         }
     }
 }

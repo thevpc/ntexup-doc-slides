@@ -35,8 +35,7 @@ fc --> UC1
 fc --> UC2
 fc --> UC3
 """)''',
-                    title: "Use-case diagram · complete example",
-                    fontSize: 1.6%P
+                    title: "Use-case diagram · complete example"
                 )
 
                 demoPanel("Checkout with included payment") {
@@ -75,8 +74,7 @@ customer --> order
 order .> pay : <<include>>
 payment --> pay
 """)''',
-                    title: "Use-case diagram · include relationship",
-                    fontSize: 1.4%P
+                    title: "Use-case diagram · include relationship"
                 )
             }
             pageNote("Actors sit outside the boundary; <<include>> adds mandatory Pay behavior to Place Order.")

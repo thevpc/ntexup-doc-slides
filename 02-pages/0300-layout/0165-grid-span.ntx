@@ -39,7 +39,7 @@ content-slide(title:"Grid Layouts & Spanning", section:"Chapter 03 · Layout"){
                               rectangle(at:center,bg:c[3]){
                                 text("B",at:center)}
                             }
-                        """, fontSize:1.2%P)
+                        """)
                     }
                 }
             }
@@ -77,7 +77,7 @@ content-slide(title:"Grid Layouts & Spanning", section:"Chapter 03 · Layout"){
                               rectangle(at:center,bg:c[3]){
                                 text("Bottom",at:center)}
                             }
-                        """, fontSize:1.2%P)
+                        """)
                     }
                 }
             }
@@ -121,7 +121,7 @@ content-slide(title:"Grid Layouts & Spanning", section:"Chapter 03 · Layout"){
                               rectangle(at:center,bg:c[2]){
                                 text("3x2",at:center)}
                             }
-                        """, fontSize:1.2%P)
+                        """)
                     }
                 }
             }
@@ -160,7 +160,7 @@ content-slide(title:"Grid Layouts & Spanning", section:"Chapter 03 · Layout"){
                               rectangle(at:center,bg:c[4]){
                                 text("R",at:center)}
                             }
-                        """, fontSize:1.2%P)
+                        """)
                     }
                 }
             }

@@ -46,8 +46,7 @@ content-slide(title: "Custom Components (@define)", section:"Chapter 09 · Compo
          font-size: 2.0%P, at: center)
   }
 }""",
-                    title: "1 · Parameters, defaults and depth",
-                    fontSize: 1.35%P
+                    title: "1 · Parameters, defaults and depth"
                 )
 
                 demoPanel("Live badge"){
@@ -74,8 +73,7 @@ content-slide(title: "Custom Components (@define)", section:"Chapter 09 · Compo
           origin: top-left){ slot }
   }
 }""",
-                    title: "2 · Caller content with slot",
-                    fontSize: 1.25%P
+                    title: "2 · Caller content with slot"
                 )
 
                 demoPanel("Live feature box"){

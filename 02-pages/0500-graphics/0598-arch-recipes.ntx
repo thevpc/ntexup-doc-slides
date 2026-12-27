@@ -1,0 +1,59 @@
+content-slide(title: "Architecture recipes", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Architecture and networks")
+            grid((3, 2)) {
+                demoPanel("DNS resolution") {
+                    graph(graph-layout: hierarchical, direction: right, node-size: (18, 28), layer-gap: 26) {
+                        node(kind: "user", name: "c", label: "Client")
+                        node(kind: "dns", name: "r", label: "Resolver")
+                        node(kind: "dns", name: "root", label: "Root")
+                        node(kind: "dns", name: "auth", label: "Authoritative")
+                        connector(from: "c", to: "r")
+                        connector(from: "r", to: "root")
+                        connector(from: "r", to: "auth")
+                        trace("lookup", accent: "#7c3aed") {
+                            hop(from: "c", to: "r", text: "A?")
+                            hop(from: "r", to: "root", text: ".org?")
+                            hop(from: "r", to: "auth", text: "A?")
+                        }
+                    }
+                }
+                demoPanel("Three-tier web") {
+                    topology("user -> cdn -> waf -> lb -> web1, web2 -> db", protocol: "https")
+                }
+                demoPanel("Zero-trust access") {
+                    graph(graph-layout: orthogonal, direction: right, node-size: (20, 30), layer-gap: 10) {
+                        node(kind: "user", name: "u", label: "Employee")
+                        node(kind: "proxy", name: "p", label: "Access proxy")
+                        node(kind: "identity", name: "idp", label: "IdP", badge: "MFA")
+                        node(kind: "server", name: "app", label: "Internal app")
+                        connector(from: "u", to: "p", protocol: "https")
+                        connector(from: "p", to: "idp", protocol: "tcp")
+                        connector(from: "p", to: "app", protocol: "https")
+                    }
+                }
+                demoPanel("CI/CD pipeline") {
+                    topology("dev -> repo:server -> build:container -> registry:storage -> staging:cloud -> prod:cloud")
+                }
+                demoPanel("Event-driven") {
+                    topology("api:gateway -> orders:function -> bus:queue -> billing:function, mail:function | billing:function -> ledger:database")
+                }
+                demoPanel("Office network") {
+                    graph(graph-layout: star, node-size: (22, 26)) {
+                        node(kind: "router", name: "gw", label: "Gateway")
+                        node(kind: "switch", name: "sw", label: "Switch")
+                        node(kind: "internet", name: "net", label: "Internet")
+                        node(kind: "vpn", name: "vpn", label: "VPN")
+                        node(kind: "server", name: "nas", label: "NAS")
+                        connector(from: "gw", to: "sw")
+                        connector(from: "gw", to: "net")
+                        connector(from: "gw", to: "vpn")
+                        connector(from: "sw", to: "nas")
+                    }
+                }
+            }
+            pageNote("Recipes you can copy: each is a handful of lines. topology for a quick chain, graph + trace when the scenario matters.")
+        }
+    }
+}

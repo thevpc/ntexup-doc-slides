@@ -35,8 +35,7 @@ then [Task2.1] requires 4 days
 [MaxTaskEnd] happens at [Task1.2]'s end
 [MaxTaskEnd] happens at [Task2.1]'s end
 """)''',
-                    title: "Dependencies + milestones · complete example",
-                    fontSize: 1.6%P
+                    title: "Dependencies + milestones · complete example"
                 )
 
                 demoPanel("Sequential tasks with explicit colors") {
@@ -61,8 +60,7 @@ then [Task2.1] requires 4 days
 [Prototype design] is colored in Fuchsia/FireBrick
 [Test prototype] is colored in GreenYellow/Green
 """)''',
-                    title: "Placement + colors · complete example",
-                    fontSize: 1.8%P
+                    title: "Placement + colors · complete example"
                 )
             }
             pageNote("size and at place each chart; milestone lines make the shared completion dependency explicit.")

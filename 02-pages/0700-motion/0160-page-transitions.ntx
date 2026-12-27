@@ -4,22 +4,20 @@ content-slide(title:"Page transitions", section:"Chapter 07 · Animation & motio
         col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[50,50]){
             row{
                 demoPanel("start  ·  slide-left, 0%"){
-                    group(position:(5,15), size:(90,70), origin:top-left, overflow:hidden){
+                    group(position:(5,15), size:(90,70), origin:top-left){
                         rectangle(position:(0,0), size:(100,100), origin:top-left, background-color:documentColors[0]){ text("page 1", at:center, font-size:3%P, font-bold, color:white) }
-                        rectangle(position:(100,0), size:(100,100), origin:top-left, background-color:documentColors[2]){ text("page 2", at:center, font-size:3%P, font-bold, color:white) }
                     }
                     rectangle(position:(5,15), size:(90,70), origin:top-left, draw-contour, line-color:documentTextSecondary, fill-background:false)
                 }
                 demoPanel("half way  ·  50%"){
-                    group(position:(5,15), size:(90,70), origin:top-left, overflow:hidden){
-                        rectangle(position:(-50,0), size:(100,100), origin:top-left, background-color:documentColors[0]){ text("page 1", at:center, font-size:3%P, font-bold, color:white) }
-                        rectangle(position:(50,0), size:(100,100), origin:top-left, background-color:documentColors[2]){ text("page 2", at:center, font-size:3%P, font-bold, color:white) }
+                    group(position:(5,15), size:(90,70), origin:top-left){
+                        rectangle(position:(0,0), size:(50,100), origin:top-left, background-color:documentColors[0]){ text("page 1", at:center, font-size:3%P, font-bold, color:white) }
+                        rectangle(position:(50,0), size:(50,100), origin:top-left, background-color:documentColors[2]){ text("page 2", at:center, font-size:3%P, font-bold, color:white) }
                     }
                     rectangle(position:(5,15), size:(90,70), origin:top-left, draw-contour, line-color:documentTextSecondary, fill-background:false)
                 }
                 demoPanel("arrived  ·  100%"){
-                    group(position:(5,15), size:(90,70), origin:top-left, overflow:hidden){
-                        rectangle(position:(-100,0), size:(100,100), origin:top-left, background-color:documentColors[0]){ text("page 1", at:center, font-size:3%P, font-bold, color:white) }
+                    group(position:(5,15), size:(90,70), origin:top-left){
                         rectangle(position:(0,0), size:(100,100), origin:top-left, background-color:documentColors[2]){ text("page 2", at:center, font-size:3%P, font-bold, color:white) }
                     }
                     rectangle(position:(5,15), size:(90,70), origin:top-left, draw-contour, line-color:documentTextSecondary, fill-background:false)
@@ -33,7 +31,7 @@ page(transition: slide-left, transition-duration: 0.4) { ... }
 // going back plays the same transition in reverse; turning around while it runs
 // continues from where it is; a click, or moving on, finishes it at once.
 // --motion reduced: a short fade   instant: none.    PDF, images and html exports have none.
-""", title:"TRANSITION · TRANSITION-DURATION · TRANSITION-EASING", fontSize:1.8%P)
+""", title:"TRANSITION · TRANSITION-DURATION · TRANSITION-EASING")
         }
     }
 }

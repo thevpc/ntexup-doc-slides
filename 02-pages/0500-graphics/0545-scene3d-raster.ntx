@@ -1,0 +1,43 @@
+content-slide(title: "3D: the raster renderer", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("3D scenes")
+            grid((3, 2)) {
+                demoPanel("Vector (painter's order)") {
+                    scene3d(draw-contour, transform: { rotate(to: (0, 100, 0), angle: 30) scale: 0.7 }) {
+                        box(position: (-25, -20, -20), size: (40, 40, 40), background: documentColors[0])
+                        box(position: (-5, -10, -5), size: (40, 25, 30), background: documentColors[1])
+                    }
+                }
+                demoPanel("Raster: true intersections") {
+                    scene3d(renderer: "raster", transform: { rotate(to: (0, 100, 0), angle: 30) scale: 0.7 }) {
+                        box(position: (-25, -20, -20), size: (40, 40, 40), background: documentColors[0])
+                        box(position: (-5, -10, -5), size: (40, 25, 30), background: documentColors[1])
+                    }
+                }
+                demoPanel("Smooth shading + highlight") {
+                    scene3d(renderer: "raster", shading: "smooth", specular: 0.6, quality: "high") {
+                        sphere(radius: (28, 28, 28), meridians: 36, parallels: 24, background: documentColors[2])
+                    }
+                }
+                demoPanel("Flat shading") {
+                    scene3d(renderer: "raster", shading: "flat") {
+                        sphere(radius: (28, 28, 28), meridians: 14, parallels: 10, background: documentColors[2])
+                    }
+                }
+                demoPanel("Perspective camera") {
+                    scene3d(renderer: "raster", fov: 40, transform: { rotate(to: (0, 100, 0), angle: 35) scale: 0.8 }) {
+                        box(position: (-20, -20, -20), size: (40, 40, 40), background: documentColors[3])
+                        box(position: (-60, -20, -20), size: (20, 20, 20), background: documentColors[4])
+                    }
+                }
+                demoPanel("Point light") {
+                    scene3d(renderer: "raster", shading: "smooth", light-point: (60, 60, 60), light-point-intensity: 0.8, ambient: 0.15) {
+                        sphere(radius: (26, 26, 26), meridians: 36, parallels: 24, background: documentColors[5])
+                    }
+                }
+            }
+            pageNote("renderer raster draws with a z-buffer on the CPU: faces that cut each other are drawn right, shading is per pixel, and nothing needs a GPU.")
+        }
+    }
+}

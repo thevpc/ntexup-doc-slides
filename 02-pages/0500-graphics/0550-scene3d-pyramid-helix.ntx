@@ -40,8 +40,7 @@ scene3d(draw-contour,
            left:{background-color:documentColors[0]}})
 }
 """,
-                    title: "Pyramid · complete example",
-                    fontSize: 2.1%P
+                    title: "Pyramid · complete example"
                 )
 
                 demoPanel("Helix · turns and stroke") {
@@ -78,8 +77,7 @@ scene3d(draw-contour,
     stroke:basic(width:2))
 }
 """,
-                    title: "Helix · complete example",
-                    fontSize: 2.1%P
+                    title: "Helix · complete example"
                 )
             }
             pageNote("Pyramid base color fills unassigned faces; helix height, turns, and stroke control the curve.")

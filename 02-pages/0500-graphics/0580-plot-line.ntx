@@ -20,8 +20,7 @@ plot2d(x:dtimes(-10,10,500)){
   }
 }
 """,
-                    title: "Area chart · complete example",
-                    fontSize: 2.2%P
+                    title: "Area chart · complete example"
                 )
 
                 demoPanel("Line + area · sine and cosine") {
@@ -49,8 +48,7 @@ plot2d(x:dtimes(-5,5,100)){
   }
 }
 """,
-                    title: "Combined chart · complete example",
-                    fontSize: 2.2%P
+                    title: "Combined chart · complete example"
                 )
             }
             pageNote("dtimes(start, stop, count) samples the x-axis. curve draws a line; area fills the region to the baseline.")

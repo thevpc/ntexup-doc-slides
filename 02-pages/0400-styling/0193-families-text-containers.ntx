@@ -21,7 +21,7 @@ styles { @loud { font-bold, font-size: 2.6%P,
                 color: documentColors[0] } }
 @loud text("Ready to deploy")
 @loud text("Ready to deploy", color: documentColors[2])  // wins
-""", title:"TEXT", fontSize:1.45%P)
+""", title:"TEXT")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -55,7 +55,7 @@ styles { @tiles { gap: 6, color: documentColors[2],
 @tiles grid(2, 2, gap: 14) { ... }   // wins
 
 // containers pass their text defaults on
-""", title:"GRID", fontSize:1.45%P)
+""", title:"GRID")
             }
         }
     }

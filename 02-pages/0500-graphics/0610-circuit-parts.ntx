@@ -1,0 +1,63 @@
+content-slide(title: "Circuits: parts and behaviour", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Electric circuits")
+            grid((3, 2)) {
+                demoPanel("LED: a switch lights it") {
+                    circuit(tstop: 4ms, play: 6) {
+                        battery(name: "B1", value: 5, at: (1, 3), rot: 90, nodes: ("v", "0"))
+                        switch(name: "S1", at: (3, 2), close-at: 1ms, nodes: ("v", "a"))
+                        resistor(name: "R1", value: "330", at: (6, 2), nodes: ("a", "b"))
+                        led(name: "D1", at: (8, 3), rot: 90, nodes: ("b", "0"))
+                        ground(at: (5, 4), nodes: ("0"))
+                    }
+                }
+                demoPanel("Half-wave rectifier") {
+                    circuit(name: "rect", tstop: 2ms, play: 6, wire-color: "voltage") {
+                        vsine(name: "V1", at: (1, 3), rot: 90, sine: (5, 1k), nodes: ("in", "0"))
+                        diode(name: "D1", at: (3, 2), nodes: ("in", "out"))
+                        resistor(name: "RL", value: "1k", at: (6, 3), rot: 90, nodes: ("out", "0"))
+                        ground(at: (3.5, 4), nodes: ("0"))
+                    }
+                }
+                demoPanel("RLC ringing") {
+                    circuit(name: "rlc", tstop: 1ms, play: 6) {
+                        vsource(name: "V1", at: (1, 3), rot: 90, step: (0, 1, 0), nodes: ("in", "0"))
+                        resistor(name: "R1", value: "10", at: (3, 2), nodes: ("in", "a"))
+                        inductor(name: "L1", value: "1m", at: (6, 2), nodes: ("a", "out"))
+                        capacitor(name: "C1", value: "1µ", at: (8, 3), rot: 90, nodes: ("out", "0"))
+                        ground(at: (5, 4), nodes: ("0"))
+                    }
+                }
+                demoPanel("Inverting amplifier") {
+                    circuit(name: "amp", tstop: 2ms, play: 6) {
+                        vsine(name: "V1", at: (1, 3), rot: 90, sine: (0.5, 1k), nodes: ("in", "0"))
+                        resistor(name: "R1", value: "1k", at: (3, 2), nodes: ("in", "inv"))
+                        resistor(name: "R2", value: "10k", at: (6, 0), nodes: ("inv", "out"))
+                        opamp(name: "U1", at: (8, 3), nodes: ("out", "0", "inv"))
+                        ground(at: (5, 5), nodes: ("0"))
+                    }
+                }
+                demoPanel("Transistor switch with a lamp") {
+                    circuit(tstop: 4ms, play: 6) {
+                        battery(name: "VCC", value: 5, at: (1, 2), rot: 90, nodes: ("vcc", "0"))
+                        lamp(name: "LP", value: "50", at: (6, 0), nodes: ("vcc", "c"))
+                        npn(name: "Q1", at: (7, 3), nodes: ("c", "b", "0"))
+                        resistor(name: "RB", value: "10k", at: (4, 3), nodes: ("drive", "b"))
+                        vsource(name: "VIN", step: (0, 5, 1ms), at: (1, 5), rot: 90, nodes: ("drive", "0"))
+                        ground(at: (4, 6), nodes: ("0"))
+                    }
+                }
+                demoPanel("Logic gate symbols") {
+                    circuit {
+                        and(name: "G1", at: (2, 1), nodes: ("a", "b", "x"))
+                        or(name: "G2", at: (2, 4), nodes: ("c", "d", "y"))
+                        nand(name: "G3", at: (7, 1), nodes: ("e", "f", "z"))
+                        xor(name: "G4", at: (7, 4), nodes: ("g", "h", "w"))
+                    }
+                }
+            }
+            pageNote("battery vsource vsine isource resistor capacitor inductor switch diode led zener npn pnp nmos pmos opamp transformer lamp motor fuse pot voltmeter ammeter ground and or not nand nor xor")
+        }
+    }
+}

@@ -22,7 +22,7 @@ styles { @pill { background-color: documentColors[0],
 @pill rectangle(size: (70, 55))
 @pill rectangle(size: (70, 55),
                 background-color: documentColors[2])  // wins
-""", title:"FLAT SHAPES", fontSize:1.45%P)
+""", title:"FLAT SHAPES")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -40,7 +40,7 @@ styles { @pill { background-color: documentColors[0],
 
 // polygons take the same rule;
 // count and preserve-aspect-ratio too
-""", title:"POLYGONS", fontSize:1.45%P)
+""", title:"POLYGONS")
             }
         }
     }

@@ -19,7 +19,7 @@ content-slide(title:"One rule, one override: lines and curves", section:"Chapter
 styles { @bold { color: documentColors[0], stroke: 4 } }
 @bold line(from: (10, 80), to: (90, 20))
 @bold line(from: ..., to: ..., color: documentColors[2])  // wins
-""", title:"LINES", fontSize:1.45%P)
+""", title:"LINES")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -35,7 +35,7 @@ styles { @bold { color: documentColors[0], stroke: 4 } }
 @bold quad-curve(from: ..., ctrl: ..., to: ...)
 // polyline, cubic-curve, arc and arrow
 // take the same rule
-""", title:"CURVES", fontSize:1.45%P)
+""", title:"CURVES")
             }
         }
     }

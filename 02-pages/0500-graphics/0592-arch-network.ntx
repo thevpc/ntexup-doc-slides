@@ -1,0 +1,52 @@
+content-slide(title: "A request, hop by hop", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Architecture and networks")
+            grid((2, 1), columns-weight: [1.6, 1]) {
+                demoPanel("Click to play the scenario") {
+                    graph(graph-layout: orthogonal, edge-routing: rounded, direction: right, node-size: (16, 20), node-gap: 14, layer-gap: 24) {
+                        zone(name: "lan", label: "Office LAN")
+                        zone(name: "dmz", label: "DMZ", accent: "#d97706")
+                        node(kind: "user", name: "pc", label: "Laptop", zone: "lan")
+                        node(kind: "dns", name: "dns", label: "Resolver", zone: "lan", sublabel: "10.0.0.2")
+                        node(kind: "firewall", name: "fw", label: "Firewall", badge: "rule 12")
+                        node(kind: "load-balancer", name: "lb", label: "LB", zone: "dmz")
+                        node(kind: "server", name: "web", label: "Web", zone: "dmz", then-state: "degraded", then-step: 5)
+                        connector(from: "pc", to: "dns", protocol: "dns", port: 53)
+                        connector(from: "pc", to: "fw", protocol: "https", port: 443)
+                        connector(from: "fw", to: "lb", protocol: "https", port: 443)
+                        connector(from: "lb", to: "web", protocol: "http", port: 8080)
+                        trace("DNS lookup", step: 1, accent: "#7c3aed") {
+                            hop(from: "pc", to: "dns", text: "A shop.example?")
+                            hop(from: "dns", to: "pc", text: "203.0.113.7")
+                        }
+                        trace("HTTPS request", step: 3, accent: "#2563eb") {
+                            hop(from: "pc", to: "fw", text: "GET /")
+                            hop(from: "fw", to: "lb", text: "allowed")
+                            hop(from: "lb", to: "web", text: "GET /")
+                        }
+                    }
+                }
+                sourcePanel(
+                    """
+graph(graph-layout: orthogonal, direction: right) {
+  zone(name: "dmz", label: "DMZ")
+  node(kind: "firewall", name: "fw", label: "Firewall")
+  node(kind: "server", name: "web", label: "Web", zone: "dmz",
+       then-state: "degraded", then-step: 5)
+  connector(from: "fw", to: "web",
+            protocol: "https", port: 443)
+
+  trace("HTTPS request", step: 3) {
+    hop(from: "pc", to: "fw", text: "GET /")
+    hop(from: "fw", to: "web", text: "GET /")
+  }
+}
+""",
+                    title: "graph · zones, links, one hop per click"
+                )
+            }
+            pageNote("Each hop appears on its click and a packet crosses the link once; protocol and port color and label the link; zones group nodes.")
+        }
+    }
+}

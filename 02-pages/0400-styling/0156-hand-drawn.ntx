@@ -1,0 +1,39 @@
+content-slide(title:"Hand-drawn strokes", section:"Chapter 04 · Styling & themes"){
+    body{
+        sectionLabel("Base elements · stroke: hand traces every outline twice, like a marker. The same shape is always drawn the same way.")
+        col(position:(0, 7), size:(100, 89), origin:top-left, rows-weight:[1.25, 1]){
+            grid(4, 1){
+                demoPanel("straight  ·  default"){
+                    rectangle(at:center, size:(70, 38), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], stroke:2.5)
+                }
+                demoPanel("hand  ·  calm"){
+                    rectangle(at:center, size:(70, 38), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], stroke:hand(width:2.5, roughness:1))
+                }
+                demoPanel("hand  ·  roughness 2"){
+                    rectangle(at:center, size:(70, 38), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], stroke:hand(width:2.5, roughness:2))
+                }
+                demoPanel("hand  ·  ellipse, 3 passes"){
+                    ellipse(at:center, size:(70, 38), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], stroke:hand(width:2.2, roughness:1.4, passes:3))
+                }
+            }
+            grid(2, 1, columns-weight:[1, 1.5]){
+                demoPanel("lines and connectors"){
+                    line(from:(8, 30), to:(92, 30), color:documentColors[0], stroke:hand(width:2.5, roughness:1.2))
+                    line(from:(8, 52), to:(92, 40), color:documentColors[3], stroke:hand(width:2.5, roughness:1.6))
+                    line(from:(8, 74), to:(92, 74), color:documentColors[1], stroke:hand(width:3, roughness:0.7))
+                }
+                sourcePanel("""
+styles { @sketch { draw-contour, stroke: hand(width: 2.5, roughness: 1.2) } }
+
+@sketch rectangle(size: (70, 38), line-color: documentColors[0])
+rectangle(..., stroke: hand(width: 2.5, roughness: 2))   // shakier
+ellipse(..., stroke: hand(width: 2.2, passes: 3))        // three tracings
+line(from: ..., to: ..., stroke: hand(width: 3, roughness: 0.7))
+
+// roughness scales the drift (1 calm, 3 shaky); the drift depends only on the
+// geometry, so renders, exports and the viewer all show the same drawing.
+""", title:"STROKE: HAND")
+            }
+        }
+    }
+}

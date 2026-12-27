@@ -30,7 +30,7 @@ styles { @link { route: rounded, bend-radius: 6,
 @link connector(from: "a", to: "b",
                 end-arrow: oval-full(5, 3))   // wins
 // the endpoints never move: only appearance changes
-""", title:"CONNECTORS", fontSize:1.45%P)
+""", title:"CONNECTORS")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -45,7 +45,7 @@ styles { @link { route: rounded, bend-radius: 6,
                 sourcePanel("""
 @pick arrow(size: (70, 40))
 @pick arrow(size: (70, 40), rotate: 20)
-""", title:"ARROW", fontSize:1.45%P)
+""", title:"ARROW")
             }
         }
     }

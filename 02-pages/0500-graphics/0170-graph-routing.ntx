@@ -54,7 +54,7 @@ connector(from: "a", to: "d", route: avoid, avoid-gap: 6)
 
 // the shortest path that keeps clear of the other shapes; a backdrop behind the whole path is not an obstacle
 // parallel edges between the same two nodes are spread:  edge-gap: 4
-""", title:"ROUTING AROUND OBSTACLES", fontSize:1.6%P)
+""", title:"ROUTING AROUND OBSTACLES")
         }
     }
 }

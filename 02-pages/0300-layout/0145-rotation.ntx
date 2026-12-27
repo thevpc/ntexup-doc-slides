@@ -14,7 +14,7 @@ content-slide(title:"Rotation", section:"Chapter 03 · Layout"){
                 rectangle(origin:center, position:(50,60), size:(50,32),
                   background-color:documentColors[4],
                   rotate:45)
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("Rotated text"){
                 text("Rotated Label", font-bold,
@@ -27,7 +27,7 @@ content-slide(title:"Rotation", section:"Chapter 03 · Layout"){
                   rotate:-25, at:center,
                   font-size:3.2%P,
                   color:documentColors[1])
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("Center vs top-left pivot"){
                 grid(2, 1){
@@ -46,7 +46,7 @@ content-slide(title:"Rotation", section:"Chapter 03 · Layout"){
                   background-color:documentColors[4], rotate:30)
                 rectangle(at:center, size:(60,35),
                   background-color:documentColors[4], rotate:(30,0,0))
-            """, title:"Center and top-left pivots", fontSize:2%P)
+            """, title:"Center and top-left pivots")
 
             demoPanel("Multiple rotations"){
                 rectangle(origin:center, position:(50,60), size:(42,42),
@@ -59,7 +59,7 @@ content-slide(title:"Rotation", section:"Chapter 03 · Layout"){
                   background-color:documentColors[4], rotate:15)
                 rectangle(origin:center, position:(50,60), size:(42,42),
                   background-color:documentColors[3], rotate:60)
-            """, title:"", fontSize:2%P)
+            """, title:"")
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("rotate uses degrees; a tuple supplies (angle, x-pivot, y-pivot) in element percentages.")

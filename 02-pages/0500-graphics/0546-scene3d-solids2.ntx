@@ -1,0 +1,62 @@
+content-slide(title: "3D: more solids and boolean operations", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("3D scenes")
+            grid((4, 2)) {
+                demoPanel("cylinder, cone") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (1, 0, 0), angle: 20) }) {
+                        cylinder3d(position: (-20, 0, 0), radius: 12, height: 40, background: documentColors[0])
+                        cone(position: (22, 0, 0), radius: 14, height: 40, background: documentColors[3])
+                    }
+                }
+                demoPanel("torus") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (1, 0, 0), angle: 55) }) {
+                        torus(radius: 22, tube: 8, background: documentColors[4])
+                    }
+                }
+                demoPanel("icosphere, capsule") {
+                    scene3d(renderer: "raster", shading: "smooth") {
+                        icosphere(position: (-20, 0, 0), radius: 16, subdivisions: 3, background: documentColors[2])
+                        capsule(position: (24, 0, 0), radius: 9, height: 22, background: documentColors[5])
+                    }
+                }
+                demoPanel("lathe: a vase") {
+                    scene3d(renderer: "raster", shading: "smooth") {
+                        lathe(profile: [(0, -25), (12, -25), (14, -10), (9, 8), (11, 22), (13, 26), (0, 26)], background: documentColors[6])
+                    }
+                }
+                demoPanel("extrude: an L shape") {
+                    scene3d(renderer: "raster", transform: { rotate(to: (1, 0, 0), angle: 25) rotate(to: (0, 1, 0), angle: 30) }) {
+                        extrude(outline: [(0, 0), (30, 0), (30, 12), (12, 12), (12, 30), (0, 30)], depth: 12, position: (-15, -6, -15), background: documentColors[7])
+                    }
+                }
+                demoPanel("subtract: a bolt hole") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (1, 0, 0), angle: 30) rotate(to: (0, 1, 0), angle: 25) }) {
+                        subtract3d(background: documentColors[1]) {
+                            box(position: (-20, -20, -20), size: (40, 40, 40))
+                            cylinder3d(radius: 10, height: 60)
+                            sphere(position: (20, 20, 20), radius: (17, 17, 17))
+                        }
+                    }
+                }
+                demoPanel("union") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (1, 0, 0), angle: 30) }) {
+                        union3d(background: documentColors[8]) {
+                            cylinder3d(position: (0, 0, 0), radius: 14, height: 30)
+                            sphere(position: (0, 20, 0), radius: (16, 16, 16))
+                        }
+                    }
+                }
+                demoPanel("intersect") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (1, 0, 0), angle: 30) rotate(to: (0, 1, 0), angle: 30) }) {
+                        intersect3d(background: documentColors[9]) {
+                            box(position: (-17, -17, -17), size: (34, 34, 34))
+                            sphere(radius: (23, 23, 23))
+                        }
+                    }
+                }
+            }
+            pageNote("cylinder3d cone torus plane3d icosphere capsule ring3d extrude lathe mesh, and union3d subtract3d intersect3d to combine them; mesh imports OBJ and STL files.")
+        }
+    }
+}

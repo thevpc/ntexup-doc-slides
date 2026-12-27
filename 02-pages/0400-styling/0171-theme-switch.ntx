@@ -16,7 +16,7 @@ content-slide(title:"One question, two themes", section:"Chapter 04 · Styling &
                     @answer text("443")
                   }
                 }
-            """, title:"SHARED CONTENT", fontSize:1.85%P)
+            """, title:"SHARED CONTENT")
         }
         row(position:(0,31), size:(100,68), origin:top-left){
             column(rows-weight:[47,53]){
@@ -38,7 +38,7 @@ content-slide(title:"One question, two themes", section:"Chapter 04 · Styling &
                                 font-bold, color: "#075985" }
                     }
                     portQuestion()
-                """, title:"HANDOUT", fontSize:1.72%P)
+                """, title:"HANDOUT")
             }
             column(rows-weight:[47,53]){
                 demoPanel("Projection  ·  reveal the answer after one second"){
@@ -60,7 +60,7 @@ content-slide(title:"One question, two themes", section:"Chapter 04 · Styling &
                                 reveal-after: 1, wipe-duration: 0.5 }
                     }
                     portQuestion()
-                """, title:"PROJECTION", fontSize:1.72%P)
+                """, title:"PROJECTION")
             }
         }
     }

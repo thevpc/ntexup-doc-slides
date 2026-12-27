@@ -15,7 +15,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         pentagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -29,7 +29,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         hexagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -43,7 +43,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         heptagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -57,7 +57,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         octagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -71,7 +71,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         nonagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -85,7 +85,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         decagon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -99,7 +99,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         polygon(at:center, size:(80,80),
                           preserve-aspect-ratio,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -113,7 +113,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                         polygon(at:center, size:(80,80),
                           preserve-aspect-ratio, count:8,
                           background-color:documentColors[4])
-                    """, fontSize:1.7%P)
+                    """)
                 }
             }
             group(margin:2){
@@ -129,7 +129,7 @@ content-slide(title:"Polygons", section:"Chapter 05 · Graphics & diagrams"){
                           preserve-aspect-ratio,
                           points:[(0,0),(60,0),(100,35),(80,100)],
                           background-color:documentColors[4])
-                    """, fontSize:1.6%P)
+                    """)
                 }
             }
         }

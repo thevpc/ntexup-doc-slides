@@ -25,8 +25,7 @@ content-slide(title: "Salt Wireframes", section:"Chapter 05 · Graphics & diagra
   [Cancel] | [  OK   ]
 }
 """)''',
-                    title: "Wireframe · complete example",
-                    fontSize: 1.75%P
+                    title: "Wireframe · complete example"
                 )
 
                 demoPanel("Preferences · tabs, group, and controls") {
@@ -61,8 +60,7 @@ content-slide(title: "Salt Wireframes", section:"Chapter 05 · Graphics & diagra
 [Close]
 }
 """)''',
-                    title: "Wireframe · complete example",
-                    fontSize: 1.5%P
+                    title: "Wireframe · complete example"
                 )
             }
             pageNote("An outer { ... } block is required; {+ ... } adds the bordered grid used here. {/ starts tabs, | columns, and ^...^ a drop-down.")

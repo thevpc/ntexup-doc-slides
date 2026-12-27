@@ -96,7 +96,7 @@ graph(graph-layout: hierarchical, direction: right) { ... }                 // l
 graph(graph-layout: orthogonal, edge-routing: rounded, direction: down)     // right-angled edges, rounded corners
 graph(graph-layout: circular)                                               // vertices on a circle, in depth-first order
 // node-size: (w, h)   node-gap: 6   layer-gap: 10   (percent of the graph box)    the same source always gives the same picture
-""", title:"ONE PROPERTY CHANGES THE DRAWING", fontSize:1.6%P)
+""", title:"ONE PROPERTY CHANGES THE DRAWING")
         }
     }
 }

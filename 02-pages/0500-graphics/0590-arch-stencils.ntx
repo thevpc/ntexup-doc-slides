@@ -1,0 +1,42 @@
+content-slide(title: "Architecture diagrams: stencils", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Architecture and networks")
+            grid((8, 4), gap: 1) {
+            node(kind: "user", label: "user")
+            node(kind: "browser", label: "browser")
+            node(kind: "mobile", label: "mobile")
+            node(kind: "internet", label: "internet")
+            node(kind: "cloud", label: "cloud")
+            node(kind: "cdn", label: "cdn")
+            node(kind: "dns", label: "dns")
+            node(kind: "dhcp", label: "dhcp")
+            node(kind: "nat", label: "nat")
+            node(kind: "router", label: "router")
+            node(kind: "switch", label: "switch")
+            node(kind: "load-balancer", label: "load-balancer")
+            node(kind: "gateway", label: "gateway")
+            node(kind: "proxy", label: "proxy")
+            node(kind: "vpn", label: "vpn")
+            node(kind: "firewall", label: "firewall")
+            node(kind: "waf", label: "waf")
+            node(kind: "ids", label: "ids")
+            node(kind: "identity", label: "identity")
+            node(kind: "key", label: "key")
+            node(kind: "server", label: "server")
+            node(kind: "vm", label: "vm")
+            node(kind: "container", label: "container")
+            node(kind: "pod", label: "pod")
+            node(kind: "function", label: "function")
+            node(kind: "mesh", label: "mesh")
+            node(kind: "database", label: "database")
+            node(kind: "cache", label: "cache")
+            node(kind: "queue", label: "queue")
+            node(kind: "storage", label: "storage")
+            node(kind: "monitor", label: "monitor")
+            node(kind: "log", label: "log")
+            }
+            pageNote("node(kind: ...) draws generic vector pictograms, colored by family: network, security, compute, data, client, platform. No vendor logos.")
+        }
+    }
+}

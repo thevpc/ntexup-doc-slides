@@ -40,7 +40,7 @@ styles {
 // going back shows the earlier group finished,
 // going forward again replays its entrance.
 // Rapid clicks finish the groups before.
-""", title:"DELAY · DURATION · EASING", fontSize:1.8%P)
+""", title:"DELAY · DURATION · EASING")
         }
     }
 }

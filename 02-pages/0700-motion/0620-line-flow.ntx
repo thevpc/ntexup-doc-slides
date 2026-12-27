@@ -14,7 +14,7 @@ content-slide(title:"Lines and polylines — flow", section:"Chapter 07 · Anima
                 line(from:(10,50), to:(90,50),
                   start-arrow:simple(), end-arrow:triangle(),
                   stroke:2, color:documentColors[1])
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("line — animated"){
                 line(from:(10,50), to:(90,50),
@@ -27,7 +27,7 @@ content-slide(title:"Lines and polylines — flow", section:"Chapter 07 · Anima
                   start-arrow:simple(), end-arrow:triangle(),
                   stroke:2, color:documentColors[1],
                   flow:dots(count:4, size:1.2, period:3))
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("polyline — static"){
                 polyline(points:((10,70),(37,30),
@@ -40,7 +40,7 @@ content-slide(title:"Lines and polylines — flow", section:"Chapter 07 · Anima
                   (63,70),(90,30)), relative,
                   start-arrow:simple(), end-arrow:triangle(),
                   stroke:2, color:documentColors[1])
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("polyline — animated"){
                 polyline(points:((10,70),(37,30),
@@ -55,7 +55,7 @@ content-slide(title:"Lines and polylines — flow", section:"Chapter 07 · Anima
                   start-arrow:simple(), end-arrow:triangle(),
                   stroke:2, color:documentColors[1],
                   flow:dots(count:4, size:1.2, period:3))
-            """, title:"", fontSize:2%P)
+            """, title:"")
         }
     }
 }

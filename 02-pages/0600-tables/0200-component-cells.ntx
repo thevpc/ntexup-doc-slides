@@ -32,7 +32,7 @@ content-slide(title: "Components in Table Cells", section:"Chapter 06 · Tables 
                             "Tests", text("Pending",
                                 color: "#b65c09", font-bold)
                         ])
-                """, fontSize: 2.35%P)
+                """)
                 miniCodeNTexup("""
                     table(columns: 2, draw-grid){
                         text("Build", rowspan: 2, padding: 8px,
@@ -42,7 +42,7 @@ content-slide(title: "Components in Table Cells", section:"Chapter 06 · Tables 
                         text("Ready for release", colspan: 2,
                             align: center, color: "#16835b")
                     }
-                """, fontSize: 2.35%P)
+                """)
             }
         }
     }

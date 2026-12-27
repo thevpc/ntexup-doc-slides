@@ -16,7 +16,7 @@ content-slide(title:"Find the rule behind a layout warning", section:"Chapter 10
                     }
                     @status text("All integration tests passed",
                          name: "checks")
-                """, title:"FIXED HEIGHT", fontSize:1.89%P)
+                """, title:"FIXED HEIGHT")
                 demoPanel("Reading the warning"){
                     column{
                         text("Text overflows in checks", color:"#a13419", font-size:2.35%P, font-bold, at:left)
@@ -38,7 +38,7 @@ content-slide(title:"Find the rule behind a layout warning", section:"Chapter 10
                     }
                     @status text("All integration tests passed",
                          name: "checks")
-                """, title:"AUTOMATIC HEIGHT", fontSize:1.89%P)
+                """, title:"AUTOMATIC HEIGHT")
                 demoPanel("Same content after removing height"){
                     styles{
                         @label{font-size:3%P, text-wrap:wrap}

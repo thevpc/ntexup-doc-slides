@@ -44,7 +44,7 @@ for (i: [1 -> 6]) {                // [5 -> 1] counts down
   }
 }
 // [0 -> 100 step 10]   [0, 2 -> 4, 9]   nested loops
-""", title:"VARIABLES · EXPRESSIONS · FOR · IF", fontSize:1.7%P)
+""", title:"VARIABLES · EXPRESSIONS · FOR · IF")
         }
     }
 }

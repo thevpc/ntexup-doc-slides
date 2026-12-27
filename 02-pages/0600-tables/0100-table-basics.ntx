@@ -41,7 +41,7 @@ content-slide(title: "Table Extension", section:"Chapter 06 · Tables & data"){
                     }
 
                     col{
-                        text("**Default Table**", font-size: 2.1%P)
+                        text("**Default Table**", font-size: 2.1%P, row-fit: min)
                         table(
                             header-data: [["Name", "Age"]],
                             data: [
@@ -52,7 +52,7 @@ content-slide(title: "Table Extension", section:"Chapter 06 · Tables & data"){
                     }
 
                     col{
-                        text("**Striped Table**", font-size: 2.1%P)
+                        text("**Striped Table**", font-size: 2.1%P, row-fit: min)
                         @(table-striped) table(
                             header-data: [["Item", "Qty", "Price"]],
                             data: [
@@ -63,7 +63,7 @@ content-slide(title: "Table Extension", section:"Chapter 06 · Tables & data"){
                     }
 
                     col{
-                        text("**Bordered Table**", font-size: 2.1%P)
+                        text("**Bordered Table**", font-size: 2.1%P, row-fit: min)
                         @(table-bordered) table(
                             header-data: [["Name", "Role"]],
                             data: [
@@ -74,7 +74,7 @@ content-slide(title: "Table Extension", section:"Chapter 06 · Tables & data"){
                     }
 
                     col{
-                        text("**Custom Class**", font-size: 2.1%P)
+                        text("**Custom Class**", font-size: 2.1%P, row-fit: min)
                         @(highlight) table(
                             header-data: [["x", "y", "xy"]],
                             data: [

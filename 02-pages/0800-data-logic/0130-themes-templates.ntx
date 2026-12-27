@@ -19,7 +19,7 @@ theme(themeName)
 // a theme is plain ntexup: page templates (content-slide,
 // cover-slide ...), components and values. You can write
 // your own and inherit from another theme.
-""", title:"THEMENAME · THEME()", fontSize:1.8%P)
+""", title:"THEMENAME · THEME()")
         }
     }
 }

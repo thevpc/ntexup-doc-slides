@@ -19,7 +19,7 @@ nuts ntexup check deck.ntx --diagnostics               // JSON for CI
 
 // the last step of --steps is exactly the default export
 // a page that does not build is exported once
-""", title:"COMMAND LINE", fontSize:1.7%P)
+""", title:"COMMAND LINE")
         }
     }
 }

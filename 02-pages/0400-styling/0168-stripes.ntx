@@ -31,7 +31,7 @@ content-slide(title:"Alternating grid rows and a single exception", section:"Cha
                       "Retry"  "Passed" "20 s"
                       "Deploy" "Passed" "6 s"
                     }
-                """, title:"CONTENT",fontSize:1.79%P)
+                """, title:"CONTENT")
             }
             sourcePanel("""
                 styles {
@@ -54,7 +54,7 @@ content-slide(title:"Alternating grid rows and a single exception", section:"Cha
                     }
                   }
                 }
-            """, title:"STYLES", fontSize:1.79%P)
+            """, title:"STYLES")
         }
     }
 }

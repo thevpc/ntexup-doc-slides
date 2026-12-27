@@ -26,7 +26,7 @@ page { table(header-data: ["Name", "Team", "Commits"], data: parts[2]) }
 
 // keep related rows together: chunk the groups, then flatten each part
 page { table(header-data: [...], data: flatten(groupedParts[0])) }
-""", title:"CHUNKS · FLATTEN", fontSize:1.8%P)
+""", title:"CHUNKS · FLATTEN")
         }
     }
 }

@@ -60,8 +60,7 @@ scene3d(draw-contour,
            left:{background-color:documentColors[4]}})
 }
 """,
-                    title: "Pedestal excerpt · orb omitted",
-                    fontSize: 1.6%P
+                    title: "Pedestal excerpt · orb omitted"
                 )
 
                 demoPanel("Helix, pillar & floating orb") {
@@ -117,8 +116,7 @@ scene3d(draw-contour,
     background-color:documentColors[4])
 }
 """,
-                    title: "Helix scene excerpt · mesh detail omitted",
-                    fontSize: 1.6%P
+                    title: "Helix scene excerpt · mesh detail omitted"
                 )
             }
             pageNote("Previews show all geometry; compact source excerpts omit only the details named in each panel.")

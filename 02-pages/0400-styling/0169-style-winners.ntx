@@ -14,13 +14,13 @@ content-slide(title:"Which rule sets the text color?", section:"Chapter 04 · St
                         font-bold
                       }
                     }
-                """, title:"BASE CLASS AND DERIVED CLASS", fontSize:2%P)
+                """, title:"BASE CLASS AND DERIVED CLASS")
                 sourcePanel("""
                     text("Build", class: label)
                     text("Tests", class: passed)
                     text("Retry", class: passed, name: "retry",
                          color: "#b45309")
-                """, title:"THREE USES", fontSize:2%P)
+                """, title:"THREE USES")
             }
             group{
                 styles{

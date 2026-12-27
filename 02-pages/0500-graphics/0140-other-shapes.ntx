@@ -12,7 +12,7 @@ content-slide(title:"Other Shapes", section:"Chapter 05 · Graphics & diagrams")
             sourcePanel("""
                 arrow(at:center, size:(55,65),
                   color:documentColors[2], rotate:-45)
-            """, title:"", fontSize:1.9%P)
+            """, title:"")
 
             demoPanel("Cylinder segments"){
                 styles{
@@ -33,7 +33,7 @@ content-slide(title:"Other Shapes", section:"Chapter 05 · Graphics & diagrams")
                   background-color:documentColors[0])
                 cylinder(origin:center, position:(50,75),segment-count:3,
                   background-color:documentColors[3])
-            """, title:"", fontSize:1.6%P)
+            """, title:"")
 
             demoPanel("Donut radii and angles"){
                 styles{
@@ -52,7 +52,7 @@ content-slide(title:"Other Shapes", section:"Chapter 05 · Graphics & diagrams")
                   background-color:documentColors[0])
                 donut(origin:center, position:(50,75),inner-radius:30,
                   background-color:documentColors[3])
-            """, title:"", fontSize:1.7%P)
+            """, title:"")
 
             demoPanel("Pie extents"){
                 styles{
@@ -70,7 +70,7 @@ content-slide(title:"Other Shapes", section:"Chapter 05 · Graphics & diagrams")
                   background-color:documentColors[0])
                 pie(origin:center, position:(50,75),
                   background-color:documentColors[3])
-            """, title:"", fontSize:1.7%P)
+            """, title:"")
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("Solids use background-color; thin cylinder strokes keep the small caps and segments crisp.")

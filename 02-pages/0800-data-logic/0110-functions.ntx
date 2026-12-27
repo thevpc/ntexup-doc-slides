@@ -20,7 +20,7 @@ xs = dtimes(0, 10, 50)              // 50 points for a plot
 
 // a claim fails loudly instead of printing a wrong number:
 text("${claim(latency, '<', 20)} ms")
-""", title:"FUNCTIONS", fontSize:1.8%P)
+""", title:"FUNCTIONS")
         }
     }
 }

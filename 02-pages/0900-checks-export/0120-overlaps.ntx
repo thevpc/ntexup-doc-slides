@@ -27,7 +27,7 @@ group(allow-overlap) {
   rectangle(allow-overlap: false)           // checked again
 }
 // page edges, text and cell findings are still reported
-""", title:"ALLOW-OVERLAP", fontSize:1.7%P)
+""", title:"ALLOW-OVERLAP")
         }
     }
 }

@@ -16,7 +16,7 @@ content-slide(title:"Strokes & Shadows", section:"Chapter 04 · Styling & themes
                   background-color:documentBg,
                   draw-contour, line-color:documentColors[0],
                   stroke:basic(width:2, dash:[10,5], cap:round))
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("Custom width and dash"){
                 rectangle(at:center, size:(70,35),
@@ -29,7 +29,7 @@ content-slide(title:"Strokes & Shadows", section:"Chapter 04 · Styling & themes
                   background-color:documentSurfaceAlt,
                   draw-contour, line-color:documentColors[1],
                   stroke:basic(width:2.5, dash:[4,4], cap:round))
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("Shadow with visible contour"){
                 rectangle(at:center, size:(60,30),
@@ -44,7 +44,7 @@ content-slide(title:"Strokes & Shadows", section:"Chapter 04 · Styling & themes
                   draw-contour, line-color:white, stroke:2,
                   shadow:{distance:(4,4), radius:6,
                     color:"#64748b"})
-            """, title:"", fontSize:2%P)
+            """, title:"")
 
             demoPanel("Text shadow"){
                 text("Elevated Text", font-bold,
@@ -59,7 +59,7 @@ content-slide(title:"Strokes & Shadows", section:"Chapter 04 · Styling & themes
                   color:documentColors[1],
                   shadow:{distance:(2,2), radius:3,
                     color:"#94a3b8"})
-            """, title:"", fontSize:2%P)
+            """, title:"")
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("Use a light surface with dark dashes; contours require draw-contour.")

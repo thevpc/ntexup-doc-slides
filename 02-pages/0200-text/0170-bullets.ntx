@@ -18,7 +18,7 @@ content-slide(title:"Bullets", section:"Chapter 02 · Text & rich content"){
                   [.] "Dot marker"
                   [..] "Nested dot"
                 }
-            """, fontSize:2.1%P)
+            """)
 
             miniPage{
                 ul(font-size:2.2%P){
@@ -35,7 +35,7 @@ content-slide(title:"Bullets", section:"Chapter 02 · Text & rich content"){
                   •• "Child two"
                   • "Sibling item"
                 }
-            """, fontSize:2.1%P)
+            """)
 
             miniPage{
                 ol(numbering:"a", font-size:2.2%P){
@@ -48,7 +48,7 @@ content-slide(title:"Bullets", section:"Chapter 02 · Text & rich content"){
                   ▪ "Square shorthand"
                   [#] "Hash shorthand"
                 }
-            """, fontSize:2.1%P)
+            """)
         }
     }
 }

@@ -1,0 +1,43 @@
+content-slide(title: "Charts: parts of a whole and distributions", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Charts")
+            grid((4, 2)) {
+                demoPanel("Pie") {
+                    chart(type: "pie", categories: ["Java", "Python", "Go", "Rust"], values: [45, 30, 15, 10])
+                }
+                demoPanel("Donut") {
+                    chart(type: "donut", categories: ["Done", "Open"], values: [72, 28])
+                }
+                demoPanel("Radar") {
+                    chart(type: "radar", categories: ["Speed", "Power", "Range", "Cost", "Safety"]) {
+                        series(name: "model A", values: [8, 6, 7, 4, 9])
+                        series(name: "model B", values: [5, 9, 5, 7, 6])
+                    }
+                }
+                demoPanel("Gauge") {
+                    chart(type: "gauge", values: [68], gauge-min: 0, gauge-max: 100)
+                }
+                demoPanel("Heat map") {
+                    chart(type: "heatmap", categories: ["Mon", "Tue", "Wed", "Thu"], data-labels, legend: "none") {
+                        series(name: "9h", values: [2, 5, 3, 8])
+                        series(name: "12h", values: [6, 9, 7, 4])
+                        series(name: "15h", values: [4, 3, 8, 6])
+                    }
+                }
+                demoPanel("Treemap") {
+                    chart(type: "treemap", categories: ["Src", "Docs", "Tests", "Assets", "Build"], values: [48, 12, 25, 10, 5])
+                }
+                demoPanel("Funnel") {
+                    chart(type: "funnel", categories: ["Visits", "Sign-ups", "Trials", "Paying"], values: [1000, 420, 150, 60])
+                }
+                demoPanel("Histogram") {
+                    chart(type: "histogram", bins: 6, legend: "none", y-label: "count") {
+                        series(values: [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9.5])
+                    }
+                }
+            }
+            pageNote("Pie, donut, radar, gauge, heat map, treemap, funnel and histogram: same node, a different type.")
+        }
+    }
+}

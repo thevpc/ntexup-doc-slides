@@ -46,8 +46,7 @@ scoreboard(
   ]
 )
 """,
-                        title: "Excerpt · top 3 of 7 live entries",
-                        fontSize: 1.7%P
+                        title: "Excerpt · top 3 of 7 live entries"
                     )
 
                     grid(1, 1, size: (100, 100)){

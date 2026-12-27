@@ -47,7 +47,7 @@ content-slide(title:"One label, three styles", section:"Chapter 04 · Styling & 
                   }
                 }
                 text("Ready to deploy", class: banner)
-            """, fontSize:1.95%P)
+            """)
         }
     }
 }

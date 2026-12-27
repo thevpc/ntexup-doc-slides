@@ -40,7 +40,7 @@ include("github://thevpc/ntexup-templates/classic-medium")
 // numbered file names (0100-, 0200-) keep the order obvious
 // := in a library file is a default the main file can override
 // relative paths resolve from the file that names them
-""", title:"INCLUDE · IMPORT · THEME", fontSize:1.8%P)
+""", title:"INCLUDE · IMPORT · THEME")
         }
     }
 }

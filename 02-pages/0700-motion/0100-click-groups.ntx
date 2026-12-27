@@ -35,7 +35,7 @@ content-slide(title:"Reveal a result, then explain it", section:"Chapter 07 · A
                   @result text("All checks passed")
                   @reason text("Build 41 failed the integration test.")
                 }
-            """, title:"TWO GROUPS ON ONE PAGE", fontSize:1.8%P)
+            """, title:"TWO GROUPS ON ONE PAGE")
         }
     }
 }

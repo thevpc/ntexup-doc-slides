@@ -42,7 +42,7 @@ flow(wrap: true, gap: 2) {          // the toolbar
 grid(columns: 2, gap: 2) {
   @fit rectangle(at: center)        // a compact child, centred in its cell
 }
-""", title:"GAP · COL-GAP · ROW-GAP · WRAP", fontSize:1.8%P)
+""", title:"GAP · COL-GAP · ROW-GAP · WRAP")
         }
     }
 }

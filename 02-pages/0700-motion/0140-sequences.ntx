@@ -39,7 +39,7 @@ styles {
 // sequences nest: one click order runs through the
 //   document, delays add up
 // each item enters with its own effect and duration
-""", title:"REVEAL-CHILDREN · REVEAL-STAGGER · REVEAL-SKIP", fontSize:1.7%P)
+""", title:"REVEAL-CHILDREN · REVEAL-STAGGER · REVEAL-SKIP")
         }
     }
 }

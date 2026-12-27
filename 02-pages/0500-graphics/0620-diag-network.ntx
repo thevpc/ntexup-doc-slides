@@ -46,8 +46,7 @@ network internal {
   db01
   db02
 } """)''',
-                    title: "Shared group · complete example",
-                    fontSize: 1.15%P
+                    title: "Shared group · complete example"
                 )
 
                 demoPanel("Network-specific addresses and groups") {
@@ -101,8 +100,7 @@ network Sample_back {
     db02
   }
 } """)''',
-                    title: "Addresses + groups · complete example",
-                    fontSize: 1.15%P
+                    title: "Addresses + groups · complete example"
                 )
             }
             pageNote("Repeated names are shared servers; groups collect references. Networks set base addresses.")

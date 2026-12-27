@@ -51,7 +51,7 @@ content-slide(title:"Styling a grid by position", section:"Chapter 04 · Styling
                   "Build"   "Passed"
                   "Tests"   "All passed"
                 }
-            """, fontSize:1.85%P)
+            """)
         }
     }
 }

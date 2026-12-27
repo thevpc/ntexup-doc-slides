@@ -28,7 +28,7 @@ content-slide(title:"Rich Text", section:"Chapter 02 · Text & rich content"){
                   text("Hello World",font-italic)
                   text("Hello World",font-bold)
                 }
-            """, fontSize:1.55%P)
+            """)
 
             miniPage{
                 ntf("""
@@ -48,7 +48,7 @@ content-slide(title:"Rich Text", section:"Chapter 02 · Text & rich content"){
                     ###) Title 3
                 """, font-size:2.8%P,
                   color:documentTextPrimary)
-            ```, fontSize:1.55%P)
+            ```)
 
             miniPage{
                 text(
@@ -61,7 +61,7 @@ content-slide(title:"Rich Text", section:"Chapter 02 · Text & rich content"){
                   "[[ntf: ##:p1: hello##]] world",
                   font-size:3%P,
                   color:documentTextPrimary)
-            ```, fontSize:1.55%P)
+            ```)
 
             miniPage{
                 grid(1, 3, font-size:2.2%P,
@@ -94,7 +94,7 @@ content-slide(title:"Rich Text", section:"Chapter 02 · Text & rich content"){
                     ntf("###) Equation 3",font-size:1.7%P, margin:0, row-fit:min)
                     text("[[eq: X^2=\sin(x)]]",at:center,font-size:2%P)}
                 }
-            ```, fontSize:1.25%P)
+            ```)
         }
     }
 }

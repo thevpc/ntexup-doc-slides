@@ -52,13 +52,13 @@ content-slide(title:"One table, two ways to read it", section:"Chapter 06 · Tab
                         cell(row: odd, col: 3) { background-color: "#fed7aa" }
                       }
                     }
-                """, title:"STYLES", fontSize:1.78%P)
+                """, title:"STYLES")
                 sourcePanel("""
                     table(class: delays,
                       header-data: ["Route", "Parcels", "Late"],
                       data: ["Tunis", 64, 0, "Sfax", 38, 2,
                              "Sousse", 52, 0, "Bizerte", 27, 1])
-                """, title:"USE class: routes FOR THE FIRST TABLE", fontSize:1.78%P)
+                """, title:"USE class: routes FOR THE FIRST TABLE")
             }
         }
     }

@@ -18,7 +18,7 @@ content-slide(title:"Layout", section:"Chapter 03 · Layout"){
                   rectangle(at:top,size:(55,55),margin:8,background-color:documentColors[4])
                   triangle(at:left,size:(55,55),margin:8,background-color:documentColors[5])
                 }
-            """, fontSize:1.7%P)
+            """)
 
             demoPanel("Grid · shapes and text"){
                 grid(2, 2){
@@ -35,7 +35,7 @@ content-slide(title:"Layout", section:"Chapter 03 · Layout"){
                   triangle(at:left,size:(55,55),margin:8,background-color:documentColors[5])
                   "Hello"
                 }
-            """, fontSize:1.7%P)
+            """)
 
             demoPanel("Weighted grid · child weights"){
                 grid(3, 2){
@@ -56,7 +56,7 @@ content-slide(title:"Layout", section:"Chapter 03 · Layout"){
                       background-color:documentColors[5])
                   }
                 }
-            """, fontSize:1.6%P)
+            """)
         }
         group(position:(0, 96), size:(100, 4), origin:top-left){
             pageNote("Fills keep layout legible; triangles omit draw-contour to avoid the engine bounds overlay.")

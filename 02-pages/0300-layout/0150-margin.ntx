@@ -21,7 +21,7 @@ content-slide(title:"Margins", section:"Chapter 03 · Layout"){
                 }
                 rectangle(at:top, margin:10)
                 rectangle(at:right, margin:10)
-            """, title:"Top and right anchors", fontSize:1.8%P)
+            """, title:"Top and right anchors")
 
             demoPanel("Uniform margin · 20"){
                 styles{
@@ -39,7 +39,7 @@ content-slide(title:"Margins", section:"Chapter 03 · Layout"){
                 }
                 rectangle(at:left, margin:20)
                 rectangle(at:bottom, margin:20)
-            """, title:"Left and bottom anchors", fontSize:1.8%P)
+            """, title:"Left and bottom anchors")
 
             demoPanel("Two-value margin · (5,30)"){
                 styles{
@@ -57,7 +57,7 @@ content-slide(title:"Margins", section:"Chapter 03 · Layout"){
                 }
                 rectangle(at:top, margin:(5,30))
                 rectangle(at:left, margin:(5,30))
-            """, title:"Horizontal and vertical spacing", fontSize:1.8%P)
+            """, title:"Horizontal and vertical spacing")
 
             demoPanel("Four-value margin · (5,30,0,0)"){
                 styles{
@@ -75,7 +75,7 @@ content-slide(title:"Margins", section:"Chapter 03 · Layout"){
                 }
                 rectangle(at:bottom, margin:(5,30,0,0))
                 rectangle(at:right, margin:(5,30,0,0))
-            """, title:"Top, bottom, left, right", fontSize:1.8%P)
+            """, title:"Top, bottom, left, right")
         }
         group(position:(0, 95), size:(100, 5), origin:top-left){
             pageNote("Two anchors per card cover all sides; tuple margins are (horizontal, vertical) or (top, bottom, left, right).")

@@ -20,7 +20,7 @@ styles { @ink { line-color: documentColors[0],
               stroke: 3 } }
 @ink plot2d(x: dtimes(-5, 5, 60)) { curve { f(x): sin(x) } }
 @ink plot2d(..., line-color: documentColors[2])  // wins
-""", title:"CURVE", fontSize:1.45%P)
+""", title:"CURVE")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -38,7 +38,7 @@ styles { @ink { line-color: documentColors[0],
 
 // the diagram box (size, background) follows
 // the same cascade
-""", title:"AREA", fontSize:1.45%P)
+""", title:"AREA")
             }
         }
     }

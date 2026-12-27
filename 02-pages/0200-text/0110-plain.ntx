@@ -13,7 +13,7 @@ content-slide(title:"Simple Text", section:"Chapter 02 · Text & rich content"){
             }
             miniCodeNTexup("""
                 ¶ Hello World
-            """, fontSize:2.2%P)
+            """)
 
             miniPage{
                 ¶¶ Hello
@@ -22,7 +22,7 @@ content-slide(title:"Simple Text", section:"Chapter 02 · Text & rich content"){
             miniCodeNTexup("""
                 ¶¶ Hello
                 ¶¶ World
-            """, fontSize:2.2%P)
+            """)
 
             miniPage{
                 plain("Hello World", font-italic, font-size:5%P)
@@ -30,7 +30,7 @@ content-slide(title:"Simple Text", section:"Chapter 02 · Text & rich content"){
             miniCodeNTexup("""
                 plain("Hello World",
                       font-italic, font-size:5%P)
-            """, fontSize:2.1%P)
+            """)
 
             miniPage{
                 plain("""
@@ -44,7 +44,7 @@ content-slide(title:"Simple Text", section:"Chapter 02 · Text & rich content"){
                     This    Is    Me
                 """, font-family:monospaced,
                    font-size:3.4%P)
-            ```, fontSize:2.0%P)
+            ```)
         }
     }
 }

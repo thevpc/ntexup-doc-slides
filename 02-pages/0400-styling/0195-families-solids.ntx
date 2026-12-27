@@ -22,7 +22,7 @@ styles { @tank { background-color: documentColors[0],
 @tank cylinder(size: (55, 70))
 @tank cylinder(size: (55, 70),
                background-color: documentColors[2])  // wins
-""", title:"CYLINDER", fontSize:1.45%P)
+""", title:"CYLINDER")
             }
             grid(4, 1, columns-weight:[1,1,1,1.9]){
                 demoPanel("no rule"){
@@ -39,7 +39,7 @@ styles { @tank { background-color: documentColors[0],
 @slices pie(slices: [3, 2, 1], colors: [...])  // wins
 
 // donut: inner-radius, angles, colors
-""", title:"PIE", fontSize:1.45%P)
+""", title:"PIE")
             }
         }
     }

@@ -46,7 +46,7 @@ graph(graph-layout: orthogonal,     // right-angled edges
   // an edge that closes a cycle is ignored for
   // the placement and drawn back against the flow
 }
-""", title:"GRAPH · LAYERS FROM THE EDGES", fontSize:1.6%P)
+""", title:"GRAPH · LAYERS FROM THE EDGES")
         }
     }
 }

@@ -8,8 +8,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.png", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "PNG · path relative to this file",
-                    fontSize: 2.0%P
+                    title: "PNG · path relative to this file"
                 )
 
                 demoPanel("JPEG · image.jpg") {
@@ -17,8 +16,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.jpg", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "JPEG · path relative to this file",
-                    fontSize: 2.0%P
+                    title: "JPEG · path relative to this file"
                 )
 
                 demoPanel("GIF · image.gif") {
@@ -26,8 +24,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.gif", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "GIF · animated in the viewer",
-                    fontSize: 2.0%P
+                    title: "GIF · animated in the viewer"
                 )
 
                 demoPanel("SVG · image.svg") {
@@ -35,8 +32,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.svg", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "SVG · vector asset",
-                    fontSize: 2.0%P
+                    title: "SVG · vector asset"
                 )
 
                 demoPanel("AVIF · image.avif") {
@@ -44,8 +40,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.avif", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "AVIF · included ImageIO decoder",
-                    fontSize: 2.0%P
+                    title: "AVIF · included ImageIO decoder"
                 )
 
                 demoPanel("WebP · image.webp") {
@@ -53,8 +48,7 @@ content-slide(title: "Images — Formats & Paths", section:"Chapter 05 · Graphi
                 }
                 sourcePanel(
                     """image("../../images/image.webp", size:(50,50), at:center, preserve-aspect-ratio)""",
-                    title: "WebP · included ImageIO decoder",
-                    fontSize: 2.0%P
+                    title: "WebP · included ImageIO decoder"
                 )
             }
             pageNote("Paths are relative to this file. AVIF and WebP use included ImageIO decoders; all previews preserve their aspect ratio.")

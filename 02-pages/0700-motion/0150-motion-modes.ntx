@@ -19,7 +19,7 @@ page(motion: reduced) { ... }
 // reduce motion, none can raise what another reduced.
 // Page transitions follow: reduced = a short fade,
 // instant = none.   Static exports are unaffected.
-""", title:"--MOTION · NTEXUP_MOTION · motion:", fontSize:1.8%P)
+""", title:"--MOTION · NTEXUP_MOTION · motion:")
         }
     }
 }

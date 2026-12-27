@@ -47,7 +47,7 @@ content-slide(title:"A Live Release Dashboard", section:"Chapter 01 · Get start
                     reg --> dev : release 1.2
                   """)
                 }
-            ```, title:"Dashboard source (abridged)", fontSize:1.2%P)
+            ```, title:"Dashboard source (abridged)")
 
             demoPanel("Live release dashboard"){
                 grid(2, 3,

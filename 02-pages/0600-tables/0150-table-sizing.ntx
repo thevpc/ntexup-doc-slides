@@ -27,7 +27,7 @@ table(size: (100, 80),
 // value among rows (one cell, with a warning).
 // columns: n wraps a flat array every n cells.
 // footer-data is one footer row, styled by table-footer
-""", title:"TABLE · SIZE · COLUMNS-WEIGHT · GAP · FOOTER", fontSize:1.7%P)
+""", title:"TABLE · SIZE · COLUMNS-WEIGHT · GAP · FOOTER")
         }
     }
 }

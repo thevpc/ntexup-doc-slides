@@ -29,8 +29,7 @@ Object : equals()
 ArrayList : Object[] elementData
 ArrayList : size()
 """)''',
-                    title: "Class diagram · complete example",
-                    fontSize: 1.7%P
+                    title: "Class diagram · complete example"
                 )
 
                 demoPanel("Repository injection and composition") {
@@ -67,8 +66,7 @@ Repository <|.. DatabaseRepository
 UserService o-- Repository
 UserService --> User
 """)''',
-                    title: "Class diagram · fields and operations",
-                    fontSize: 1.55%P
+                    title: "Class diagram · fields and operations"
                 )
             }
             pageNote("<|-- inheritance; <|.. realization; o-- composition. Members show visibility, name, and type.")

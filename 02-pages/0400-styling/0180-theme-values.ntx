@@ -53,7 +53,7 @@ styles {
 // content and the rules never change
 // token("missing") without fallback is
 // reported and the next candidate applies
-""", title:"VALUES IN, RULES READ THEM", fontSize:1.8%P)
+""", title:"VALUES IN, RULES READ THEM")
         }
     }
 }

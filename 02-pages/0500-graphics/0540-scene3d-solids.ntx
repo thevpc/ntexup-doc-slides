@@ -40,8 +40,7 @@ scene3d(draw-contour,
            right:{background-color:documentColors[1]}})
 }
 """,
-                    title: "Box · complete example",
-                    fontSize: 2.1%P
+                    title: "Box · complete example"
                 )
 
                 demoPanel("UV sphere · tessellation") {
@@ -73,8 +72,7 @@ scene3d(draw-contour,
       documentColors[2],0.05))
 }
 """,
-                    title: "Sphere · complete example",
-                    fontSize: 2.1%P
+                    title: "Sphere · complete example"
                 )
             }
             pageNote("Contours reveal mesh edges; meridians and parallels control sphere tessellation.")
