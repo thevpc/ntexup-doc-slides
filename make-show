@@ -1,2 +1,2 @@
 #!/bin/bash
-nuts-dev -Zy ntexup show
+nuts-dev -ZNy ntexup show

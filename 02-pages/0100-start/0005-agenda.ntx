@@ -1,0 +1,14 @@
+agenda-slide(title:"What this showcase covers"){
+        ul{
+            ¶ 01  ·  Get started
+            ¶ 02  ·  Text & rich content
+            ¶ 03  ·  Layout
+            ¶ 04  ·  Styling & themes
+            ¶ 05  ·  Graphics & diagrams
+            ¶ 06  ·  Tables & data
+            ¶ 07  ·  Animation & motion
+            ¶ 08  ·  Data, logic & files
+            ¶ 09  ·  Components & reuse
+            ¶ 10  ·  Checking & exporting
+        }
+}

@@ -1,0 +1,45 @@
+content-slide(title:"One rule, one override: tables", section:"Chapter 06 · Tables & data"){
+    body{
+        styles{
+        @plain-table{ draw-grid:false, font-bold }
+        @zebra{ background-color:documentSurfaceAlt }
+        }
+        sectionLabel("Same content three ways: no rule, a class, the class plus one inline property that wins.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"]])
+                }
+                demoPanel("@plain-table"){
+                    @plain-table table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"]])
+                }
+                demoPanel("@plain-table + inline"){
+                    @plain-table table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"]], draw-grid:true)
+                }
+                sourcePanel("""
+styles { @plain-table { draw-grid: false, font-bold } }
+@plain-table table(header-data: [...], data: [...])
+@plain-table table(..., draw-grid: true)   // wins
+// table-header, table-row(even), table-cell(...)
+// rules inside a class scope its parts
+""", title:"TABLE", fontSize:1.45%P)
+            }
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"],["Ship","Waiting"]])
+                }
+                demoPanel("@zebra"){
+                    @zebra table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"],["Ship","Waiting"]])
+                }
+                demoPanel("@zebra + inline"){
+                    @zebra table(position:(50,50), origin:center, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Failed"],["Ship","Waiting"]], font-italic)
+                }
+                sourcePanel("""
+@zebra table(...)
+@(table-striped) table(...)         // built-in class
+@zebra table(..., font-italic)      // wins
+""", title:"TABLE CLASSES", fontSize:1.45%P)
+            }
+        }
+    }
+}

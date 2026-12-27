@@ -1,0 +1,59 @@
+content-slide(title:"Theme values with token()", section:"Chapter 04 · Styling & themes"){
+    body{
+        sectionLabel("Declare the colours and sizes of a theme once; style rules read them by name.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1,1]){
+                demoPanel("handout values"){
+                    group(position:(0,0), size:(100,100), origin:top-left){
+                        accent = "#075985"
+                        body-size = 2.4%P
+                        ink = "#334155"
+                        styles{
+                            @question{ color: token("ink"), font-size: token("body-size"), position:(50,28), origin:center }
+                            @answer{ color: token("accent"), font-size: token("body-size"), font-bold, position:(50,68), origin:center }
+                        }
+                        rectangle(background-color:"#f1f5f9", round-corner:3)
+                        @question text("Which port does HTTPS use?")
+                        @answer text("443")
+                    }
+                }
+                demoPanel("projection values"){
+                    group(position:(0,0), size:(100,100), origin:top-left){
+                        accent = "#77e4c3"
+                        body-size = 3.4%P
+                        ink = "#ffffff"
+                        styles{
+                            @question{ color: token("ink"), font-size: token("body-size"), position:(50,28), origin:center }
+                            @answer{ color: token("accent"), font-size: token("body-size"), font-bold, position:(50,68), origin:center }
+                        }
+                        rectangle(background-color:"#102942", round-corner:3)
+                        @question text("Which port does HTTPS use?")
+                        @answer text("443")
+                    }
+                }
+            }
+            sourcePanel("""
+// values: ordinary variables of a scope
+accent = "#075985"
+ink = "#334155"
+body-size = 2.4%P
+gap := 2%P            // := is an overridable default
+
+styles {
+  @answer {
+    color: token("ink")
+    font-size: token("body-size")
+    padding: token("gap", 1%P)   // optional fallback
+  }
+}
+
+@answer text("443")
+
+// a theme file only changes the values; the
+// content and the rules never change
+// token("missing") without fallback is
+// reported and the next candidate applies
+""", title:"VALUES IN, RULES READ THEM", fontSize:1.8%P)
+        }
+    }
+}

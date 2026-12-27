@@ -1,0 +1,37 @@
+content-slide(title:"Text that does not fit", section:"Chapter 10 · Checking & exporting"){
+    body{
+        sectionLabel("Three policies for a text in a box that is too small. The check reports what still does not fit.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[50,50]){
+            row{
+                demoPanel("default: drawn as written, then reported"){
+                    group(position:(5,10), size:(90,20), origin:top-left){
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0])
+                        text("Quarterly revenue by region and product line", position:(0,0), size:(100,100), origin:top-left, font-size:3.4%P, font-bold, text-wrap:none)
+                    }
+                }
+                demoPanel("text-wrap: wrap"){
+                    group(position:(5,10), size:(90,20), origin:top-left){
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0])
+                        text("Quarterly revenue by region and product line", position:(0,0), size:(100,100), origin:top-left, font-size:3.4%P, font-bold, text-wrap:wrap)
+                    }
+                }
+                demoPanel("text-fit: shrink"){
+                    group(position:(5,10), size:(90,20), origin:top-left){
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0])
+                        text("Quarterly revenue by region and product line", position:(0,0), size:(100,100), origin:top-left, font-size:3.4%P, font-bold, text-wrap:wrap, text-fit:shrink, min-font-size:1.4%P)
+                    }
+                }
+            }
+            sourcePanel("""
+text("Quarterly revenue ...", size: (30, 8))                          // overflows: "text exceeds its content box by 12 px bottom"
+text("Quarterly revenue ...", size: (30, 8), text-wrap: wrap)         // breaks lines at the width
+text("Quarterly revenue ...", size: (30, 8), text-wrap: wrap,
+     text-fit: shrink, min-font-size: 1.4%P)                          // reduces the font until it fits, never below the floor
+
+// the floor defaults to 60 % of the font size. Below it the text is drawn at the floor and reported:
+//   "text-fit: shrink reduced it to 60 % of its size, the minimum (min-font-size), and it still does not fit"
+// a crop you ask for (overflow: hidden | clip | fade) is intentional and not reported
+""", title:"WRAP · SHRINK · REPORT", fontSize:1.7%P)
+        }
+    }
+}

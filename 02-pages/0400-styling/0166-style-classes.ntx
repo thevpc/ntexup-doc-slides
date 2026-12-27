@@ -1,0 +1,53 @@
+@define releaseLabel(variant){
+    text("Ready to deploy", class:variant)
+}
+
+content-slide(title:"One label, three styles", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+            @status {
+                at:center
+                font-size:3.4%P
+                font-bold
+                color:"#334155"
+            }
+            @ready(status) {
+                color:"#08765f"
+                background-color:"#dcfce7"
+            }
+            @banner(ready) {
+                font-size:4.5%P
+                color:white
+                background-color:"#065f46"
+            }
+        }
+        sectionLabel("Choose a class at the point of use. Each class inherits the properties it leaves out.")
+        row(position:(0,7), size:(100,88), origin:top-left){
+            column{
+                demoPanel("status  ·  sets the shared type and alignment"){releaseLabel(status)}
+                demoPanel("ready  ·  adds a green background"){releaseLabel(ready)}
+                demoPanel("banner  ·  enlarges the type and reverses the colors"){releaseLabel(banner)}
+            }
+            miniCodeNTexup("""
+                styles {
+                  @status {
+                    at: center
+                    font-size: 3.4%P
+                    font-bold
+                    color: "#334155"
+                  }
+                  @ready(status) {
+                    color: "#08765f"
+                    background-color: "#dcfce7"
+                  }
+                  @banner(ready) {
+                    font-size: 4.5%P
+                    color: white
+                    background-color: "#065f46"
+                  }
+                }
+                text("Ready to deploy", class: banner)
+            """, fontSize:1.95%P)
+        }
+    }
+}

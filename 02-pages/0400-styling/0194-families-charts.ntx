@@ -1,0 +1,45 @@
+content-slide(title:"One rule, one override: charts", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+        @ink{ line-color:documentColors[0], stroke:3 }
+        }
+        sectionLabel("Same content three ways: no rule, a class, the class plus one inline property that wins.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60)){ curve{ f(x): sin(x) } }
+                }
+                demoPanel("@ink"){
+                    @ink plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60)){ curve{ f(x): sin(x) } }
+                }
+                demoPanel("@ink + inline"){
+                    @ink plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60), line-color:documentColors[2]){ curve{ f(x): sin(x) } }
+                }
+                sourcePanel("""
+styles { @ink { line-color: documentColors[0],
+              stroke: 3 } }
+@ink plot2d(x: dtimes(-5, 5, 60)) { curve { f(x): sin(x) } }
+@ink plot2d(..., line-color: documentColors[2])  // wins
+""", title:"CURVE", fontSize:1.45%P)
+            }
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60)){ area{ f(x): cos(x) } }
+                }
+                demoPanel("@ink"){
+                    @ink plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60)){ area{ f(x): cos(x) } }
+                }
+                demoPanel("@ink + inline"){
+                    @ink plot2d(position:(50,50), origin:center, size:(90,80), x:dtimes(-5,5,60), stroke:6){ area{ f(x): cos(x) } }
+                }
+                sourcePanel("""
+@ink plot2d(x: dtimes(-5, 5, 60)) { area { f(x): cos(x) } }
+@ink plot2d(..., stroke: 6)   // wins
+
+// the diagram box (size, background) follows
+// the same cascade
+""", title:"AREA", fontSize:1.45%P)
+            }
+        }
+    }
+}

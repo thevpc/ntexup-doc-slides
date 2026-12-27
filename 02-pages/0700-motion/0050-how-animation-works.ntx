@@ -1,0 +1,43 @@
+content-slide(title:"How animation works", section:"Chapter 07 · Animation & motion"){
+    body{
+        sectionLabel("Nothing moves by itself: components wait for a click group, then enter with an effect.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[62,38]){
+            demoPanel("A page is a timeline of click groups"){
+                group(position:(0,0), size:(100,100), origin:top-left){
+                    line(from:(2,84), to:(98,84), color:documentTextSecondary, stroke:2, end-arrow:triangle-full())
+                    text("time", position:(96,90), font-size:1.9%P, color:documentTextMuted)
+                    line(from:(4,22), to:(4,84), color:documentLine, stroke:2)
+                    text("page shown", position:(4,16), font-size:2%P, font-bold, color:documentTextPrimary)
+                    rectangle(position:(4,34), size:(18,12), origin:top-left, background-color:documentColors[0], round-corner:2)
+                    text("group 0 · wipe 0.5 s", position:(13.0,40.0), origin:center, font-size:1.9%P, font-bold, color:white)
+                    line(from:(32,22), to:(32,80), color:documentLine, stroke:dashed)
+                    text("click 1", position:(32,16), font-size:2%P, font-bold, color:documentTextPrimary)
+                    rectangle(position:(32,52), size:(8,12), origin:top-left, background-color:documentSurfaceAlt, draw-contour, line-color:documentLine)
+                    text("delay", position:(36,58), origin:center, font-size:1.8%P, color:documentTextMuted)
+                    rectangle(position:(40,52), size:(16,12), origin:top-left, background-color:documentColors[1], round-corner:2)
+                    text("group 1 · fade", position:(48.0,58.0), origin:center, font-size:1.9%P, font-bold, color:white)
+                    line(from:(62,22), to:(62,80), color:documentLine, stroke:dashed)
+                    text("click 2", position:(62,16), font-size:2%P, font-bold, color:documentTextPrimary)
+                    rectangle(position:(62,34), size:(18,12), origin:top-left, background-color:documentColors[2], round-corner:2)
+                    text("group 2 · slide", position:(71.0,40.0), origin:center, font-size:1.9%P, font-bold, color:white)
+                    line(from:(86,22), to:(86,80), color:documentLine, stroke:dashed)
+                    text("click 3", position:(86,16), font-size:2%P, font-bold, color:documentTextPrimary)
+                    rectangle(position:(86,52), size:(1.4000000000000057,12), origin:top-left, background-color:documentColors[3], round-corner:2)
+                    text("", position:(86.7,58.0), origin:center, font-size:1.9%P, font-bold, color:white)
+                    text("instant", position:(91,58), font-size:1.8%P, color:documentTextMuted)
+                }
+            }
+            row{
+                demoPanel("1 · Click groups"){
+                    text("reveal-step: n puts a component in group n. Group 0 enters when the page is shown, group n at the n-th click (Space, Right Arrow). Gaps in the numbers are skipped; the same number enters together.", position:(0,0), size:(100,100), origin:top-left, font-size:2.1%P, color:documentTextSecondary, text-wrap:wrap)
+                }
+                demoPanel("2 · Timing and effect"){
+                    text("reveal-after is the delay after the click, wipe-duration the length, reveal-effect the look (wipe, fade, slide), reveal-easing the curve. A duration of 0 is an instant jump.", position:(0,0), size:(100,100), origin:top-left, font-size:2.1%P, color:documentTextSecondary, text-wrap:wrap)
+                }
+                demoPanel("3 · The first and the printed frame"){
+                    text("Hidden components keep their space, so nothing shifts. The first frame shows only what has no effect. PDF, images and static html show the finished page: every group in, no exits.", position:(0,0), size:(100,100), origin:top-left, font-size:2.1%P, color:documentTextSecondary, text-wrap:wrap)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,46 @@
+content-slide(title:"Timing and easing", section:"Chapter 07 · Animation & motion"){
+    body{
+        sectionLabel("An effect waits for its delay, runs for its duration, and the easing shapes how fast it goes.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("the five easing curves"){
+                group(position:(0,0), size:(100,100), origin:top-left){
+                    line(from:(10,86), to:(10,10), color:documentTextSecondary, stroke:1.5, end-arrow:triangle-full())
+                    line(from:(10,86), to:(96,86), color:documentTextSecondary, stroke:1.5, end-arrow:triangle-full())
+                    text("progress", position:(10,6), font-size:1.5%P, color:documentTextMuted)
+                    text("time in the effect (delay, then duration)", position:(50,94), font-size:1.5%P, color:documentTextMuted)
+                    polyline(points:[(10.0,86.0), (13.3,83.1), (16.7,80.2), (20.0,77.2), (23.3,74.3), (26.7,71.4), (30.0,68.5), (33.3,65.6), (36.7,62.7), (40.0,59.8), (43.3,56.8), (46.7,53.9), (50.0,51.0), (53.3,48.1), (56.7,45.2), (60.0,42.2), (63.3,39.3), (66.7,36.4), (70.0,33.5), (73.3,30.6), (76.7,27.7), (80.0,24.8), (83.3,21.8), (86.7,18.9), (90.0,16.0)], color:documentColors[0], stroke:2.5)
+                    line(from:(16,14), to:(22,14), color:documentColors[0], stroke:3)
+                    text("linear", position:(24,14), origin:left, font-size:1.7%P, font-bold, color:documentColors[0])
+                    polyline(points:[(10.0,86.0), (13.3,85.9), (16.7,85.5), (20.0,84.9), (23.3,84.1), (26.7,83.0), (30.0,81.6), (33.3,80.0), (36.7,78.2), (40.0,76.2), (43.3,73.8), (46.7,71.3), (50.0,68.5), (53.3,65.5), (56.7,62.2), (60.0,58.7), (63.3,54.9), (66.7,50.9), (70.0,46.6), (73.3,42.1), (76.7,37.4), (80.0,32.4), (83.3,27.2), (86.7,21.7), (90.0,16.0)], color:documentColors[1], stroke:2.5)
+                    line(from:(16,20), to:(22,20), color:documentColors[1], stroke:3)
+                    text("ease-in", position:(24,20), origin:left, font-size:1.7%P, font-bold, color:documentColors[1])
+                    polyline(points:[(10.0,86.0), (13.3,80.3), (16.7,74.8), (20.0,69.6), (23.3,64.6), (26.7,59.9), (30.0,55.4), (33.3,51.1), (36.7,47.1), (40.0,43.3), (43.3,39.8), (46.7,36.5), (50.0,33.5), (53.3,30.7), (56.7,28.2), (60.0,25.8), (63.3,23.8), (66.7,22.0), (70.0,20.4), (73.3,19.0), (76.7,17.9), (80.0,17.1), (83.3,16.5), (86.7,16.1), (90.0,16.0)], color:documentColors[2], stroke:2.5)
+                    line(from:(16,26), to:(22,26), color:documentColors[2], stroke:3)
+                    text("ease-out", position:(24,26), origin:left, font-size:1.7%P, font-bold, color:documentColors[2])
+                    polyline(points:[(10.0,86.0), (13.3,85.8), (16.7,85.0), (20.0,83.8), (23.3,82.1), (26.7,79.9), (30.0,77.2), (33.3,74.1), (36.7,70.4), (40.0,66.3), (43.3,61.7), (46.7,56.6), (50.0,51.0), (53.3,45.4), (56.7,40.3), (60.0,35.7), (63.3,31.6), (66.7,27.9), (70.0,24.8), (73.3,22.1), (76.7,19.9), (80.0,18.2), (83.3,17.0), (86.7,16.2), (90.0,16.0)], color:documentColors[3], stroke:2.5)
+                    line(from:(16,32), to:(22,32), color:documentColors[3], stroke:3)
+                    text("ease-in-out", position:(24,32), origin:left, font-size:1.7%P, font-bold, color:documentColors[3])
+                    polyline(points:[(10,86),(90,86),(90,16)], color:documentColors[4], stroke:dashed)
+                    line(from:(16,38), to:(22,38), color:documentColors[4], stroke:3)
+                    text("step", position:(24,38), origin:left, font-size:1.7%P, font-bold, color:documentColors[4])
+                }
+            }
+            sourcePanel("""
+styles {
+  @answer {
+    reveal-step:   1        // enters at the first click
+    reveal-after:  0.3      // seconds after the click
+    wipe-duration: 0.6      // seconds the effect runs
+    reveal-easing: ease-out // linear (default), ease-in,
+  }                         // ease-out, ease-in-out, step
+}
+@answer text("Build 42")
+
+// the effect is a function of (click, time since the click):
+// going back shows the earlier group finished,
+// going forward again replays its entrance.
+// Rapid clicks finish the groups before.
+""", title:"DELAY · DURATION · EASING", fontSize:1.8%P)
+        }
+    }
+}

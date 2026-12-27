@@ -16,30 +16,51 @@ It is built on **Java**, **Nuts**, and **TSON**, combining the simplicity of Mar
 - Thematic showcases
 - All slides here are written in .ntx format, ready to be compiled with ntexup.
 
+## Map of the showcase
+
+Every feature has a slide with a live result next to its source. `02-pages` holds one folder per chapter, in reading order;
+each chapter starts with a divider slide and every slide names its chapter. A feature appears in one chapter only.
+
+| Folder | Chapter | What it shows |
+|---|---|---|
+| `0100-start` | 01 Get started | rationale, hello world, a live example |
+| `0200-text` | 02 Text & rich content | text, NTF, equations, source code, wrapping, text on a path, bullets |
+| `0300-layout` | 03 Layout | sizes, positions, rotation, margins, grids and spans, gaps and wrapping rows, shared tracks against independent cells |
+| `0400-styling` | 04 Styling & themes | colours, strokes, classes (`@name`), grid selectors, the cascade, theme switching, theme values, one rule and one override for every component family |
+| `0500-graphics` | 05 Graphics & diagrams | shapes, lines, connectors and routing, **graphs with automatic layout**, 3D, images, plots, PlantUML diagrams |
+| `0600-tables` | 06 Tables & data | tables, sizing and footers, components in cells, long tables, stripes, scoreboards |
+| `0700-motion` | 07 Animation & motion | **how animation works**, click groups, effects, timing and easing, sequences, reduced motion, page transitions, connector flow, the motion gallery |
+| `0800-data-logic` | 08 Data, logic & files | variables, loops, functions, includes, themes and templates |
+| `0850-components` | 09 Components & reuse | custom and built-in components |
+| `0900-checks-export` | 10 Checking & exporting | layout warnings, text overflow policies, deliberate overlays, export options (`--steps`, `--motion`) |
+
+`TestShowcaseDeck` in the ntexup repository loads the whole deck and fails on any warning, so a slide that stops working is noticed.
+New slides go in the chapter of their feature, with a number that puts them in reading order.
+
 ## Render the same content with two themes
 
-The [question and answer](examples/role-themes/content.ntx) declare three roles.
-The [handout](examples/role-themes/handout.ntx) puts them side by side.
-The [projection](examples/role-themes/projection.ntx) stacks them and reveals
-the answer after one second. The [presenter version](examples/role-themes/presenter.ntx)
+The [question and answer](examples/class-themes/content.ntx) name three classes with `@`.
+The [handout](examples/class-themes/handout.ntx) puts them side by side.
+The [projection](examples/class-themes/projection.ntx) stacks them and reveals
+the answer after one second. The [presenter version](examples/class-themes/presenter.ntx)
 waits for a click before revealing the answer. From this directory, run
 
 ```sh
-nuts ntexup -i examples/role-themes/handout.ntx pdf -o target/handout.pdf
-nuts ntexup -i examples/role-themes/projection.ntx show
-nuts ntexup -i examples/role-themes/presenter.ntx ntxp -o target/presenter.ntxp
+nuts ntexup -i examples/class-themes/handout.ntx pdf -o target/handout.pdf
+nuts ntexup -i examples/class-themes/projection.ntx show
+nuts ntexup -i examples/class-themes/presenter.ntx ntxp -o target/presenter.ntxp
 ```
 
-Open the [build review](examples/role-themes/build-review.ntx) in the viewer to
+Open the [build review](examples/class-themes/build-review.ntx) in the viewer to
 try two click groups. Space reveals the build number and status together.
 A second press reveals the explanation. Left Arrow hides the last group.
 
 ```sh
-nuts ntexup -i examples/role-themes/build-review.ntx html-standalone -o target/build-review.html
+nuts ntexup -i examples/class-themes/build-review.ntx html-standalone -o target/build-review.html
 ```
 
 Change the question once in `content.ntx` and render both again. The showcase
-slide [One question, two themes](02-pages/0040-elements/0020-base/0171-theme-switch.ntx)
+slide [One question, two themes](02-pages/0400-styling/0171-theme-switch.ntx)
 compares both layouts on a single page.
 
 ## Check the showcase layout
@@ -48,7 +69,7 @@ compares both layouts on a single page.
 nuts ntexup -i . check --check-layout --strict --diagnostics=target/layout.json
 ```
 
-The [layout warning example](02-pages/0040-elements/0020-base/0170-layout-check.ntx)
+The [layout warning example](02-pages/0900-checks-export/0100-layout-check.ntx)
 shows how to trace a wrapped label back to its inherited font size and fixed
 height. Use the page number and component name to locate the matching style.
 

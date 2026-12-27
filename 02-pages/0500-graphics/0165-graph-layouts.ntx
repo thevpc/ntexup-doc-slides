@@ -1,0 +1,102 @@
+content-slide(title:"Graphs — one set of edges, three layouts", section:"Chapter 05 · Graphics & diagrams"){
+    body{
+        sectionLabel("Change one property to redraw the same graph: layers, right-angled edges with rounded corners, or a circle.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[74,26]){
+            row{
+            demoPanel("hierarchical  ·  direction: right"){
+                    graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:hierarchical, direction:right, node-size:(22,14), layer-gap:18){
+                        rectangle(name:"a", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                            text("Web", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"b", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                            text("API", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"c", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                            text("Auth", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"d", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                            text("Jobs", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"e", background-color:white, draw-contour, line-color:documentColors[4], stroke:1.4, round-corner:6){
+                            text("DB", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"f", background-color:white, draw-contour, line-color:documentColors[5], stroke:1.4, round-corner:6){
+                            text("Mail", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        connector(from:"a", to:"b", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"b", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"c", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"e", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"f", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"e", to:"a", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    }
+            }
+            demoPanel("orthogonal  ·  edge-routing: rounded"){
+                    graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:orthogonal, edge-routing:rounded, direction:down, node-size:(24,11), layer-gap:14){
+                        rectangle(name:"a", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                            text("Web", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"b", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                            text("API", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"c", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                            text("Auth", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"d", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                            text("Jobs", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"e", background-color:white, draw-contour, line-color:documentColors[4], stroke:1.4, round-corner:6){
+                            text("DB", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"f", background-color:white, draw-contour, line-color:documentColors[5], stroke:1.4, round-corner:6){
+                            text("Mail", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        connector(from:"a", to:"b", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"b", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"c", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"e", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"f", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"e", to:"a", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    }
+            }
+            demoPanel("circular"){
+                    graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:circular, node-size:(22,11)){
+                        rectangle(name:"a", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                            text("Web", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"b", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                            text("API", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"c", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                            text("Auth", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"d", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                            text("Jobs", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"e", background-color:white, draw-contour, line-color:documentColors[4], stroke:1.4, round-corner:6){
+                            text("DB", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"f", background-color:white, draw-contour, line-color:documentColors[5], stroke:1.4, round-corner:6){
+                            text("Mail", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        connector(from:"a", to:"b", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"b", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"c", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"e", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"d", to:"f", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"e", to:"a", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    }
+            }
+            }
+            sourcePanel("""
+graph(graph-layout: hierarchical, direction: right) { ... }                 // layers, left to right
+graph(graph-layout: orthogonal, edge-routing: rounded, direction: down)     // right-angled edges, rounded corners
+graph(graph-layout: circular)                                               // vertices on a circle, in depth-first order
+// node-size: (w, h)   node-gap: 6   layer-gap: 10   (percent of the graph box)    the same source always gives the same picture
+""", title:"ONE PROPERTY CHANGES THE DRAWING", fontSize:1.6%P)
+        }
+    }
+}

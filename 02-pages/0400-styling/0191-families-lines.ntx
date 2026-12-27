@@ -1,0 +1,42 @@
+content-slide(title:"One rule, one override: lines and curves", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+        @bold{ color:documentColors[0], stroke:4 }
+        }
+        sectionLabel("Same content three ways: no rule, a class, the class plus one inline property that wins.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    line(from:(10,80), to:(90,20))
+                }
+                demoPanel("@bold"){
+                    @bold line(from:(10,80), to:(90,20))
+                }
+                demoPanel("@bold + inline"){
+                    @bold line(from:(10,80), to:(90,20), color:documentColors[2])
+                }
+                sourcePanel("""
+styles { @bold { color: documentColors[0], stroke: 4 } }
+@bold line(from: (10, 80), to: (90, 20))
+@bold line(from: ..., to: ..., color: documentColors[2])  // wins
+""", title:"LINES", fontSize:1.45%P)
+            }
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    quad-curve(from:(10,80), ctrl:(60,10), to:(90,70))
+                }
+                demoPanel("@bold"){
+                    @bold quad-curve(from:(10,80), ctrl:(60,10), to:(90,70))
+                }
+                demoPanel("@bold + inline"){
+                    @bold quad-curve(from:(10,80), ctrl:(60,10), to:(90,70), color:documentColors[2])
+                }
+                sourcePanel("""
+@bold quad-curve(from: ..., ctrl: ..., to: ...)
+// polyline, cubic-curve, arc and arrow
+// take the same rule
+""", title:"CURVES", fontSize:1.45%P)
+            }
+        }
+    }
+}

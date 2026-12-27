@@ -1,6 +1,0 @@
-page {
-    grid(role: quiz) {
-        text("Which port does HTTPS use?", role: question)
-        text("443", role: answer)
-    }
-}

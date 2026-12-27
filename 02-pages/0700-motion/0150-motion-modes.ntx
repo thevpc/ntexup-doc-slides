@@ -1,0 +1,25 @@
+content-slide(title:"Reduced motion and instant playback", section:"Chapter 07 · Animation & motion"){
+    body{
+        sectionLabel("The same clicks in every mode: only the way a group arrives changes. Nothing is ever hidden behind a wait.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("what each mode does"){
+                table(position:(0,0), origin:top-left, size:(100,62), columns-weight:[1,2.4,1.2,1.2], header-data:["Mode","Effects","Delays","Clicks"],
+                      data:[["full","as authored","as authored","as authored"],["reduced","fade, 0.2 s at most","none","same"],["instant","a jump on the click","none","same"]], font-size:1.8%P)
+            }
+            sourcePanel("""
+// the viewer asks
+nuts ntexup -i deck.ntx show   --motion reduced
+nuts ntexup -i deck.ntx html-standalone --motion instant -o talk.html
+export NTEXUP_MOTION=reduced           // for a whole session
+
+// the deck asks, on a page or any component
+page(motion: reduced) { ... }
+
+// the strictest of the sources applies: any of them can
+// reduce motion, none can raise what another reduced.
+// Page transitions follow: reduced = a short fade,
+// instant = none.   Static exports are unaffected.
+""", title:"--MOTION · NTEXUP_MOTION · motion:", fontSize:1.8%P)
+        }
+    }
+}

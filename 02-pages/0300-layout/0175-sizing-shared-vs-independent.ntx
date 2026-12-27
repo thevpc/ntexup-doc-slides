@@ -1,0 +1,79 @@
+content-slide(title:"Shared tracks and independent cells", section:"Chapter 03 · Layout"){
+    body{
+        sectionLabel("A grid shares sizes along its columns and rows; a child can opt out and keep its own box. Spans, nesting and wrapping compose.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(3, 1, columns-weight:[1,1,1.5]){
+                demoPanel("shared tracks · colspan"){
+                    grid(3, 2, position:(0,0), size:(100,100), origin:top-left, columns-weight:[1,2,1], gap:3){
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3, colspan:2){ text("A span 2", at:center, font-size:1.7%P, font-bold) }
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3){ text("B", at:center, font-size:1.7%P, font-bold) }
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3){ text("C", at:center, font-size:1.7%P, font-bold) }
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3){ text("D", at:center, font-size:1.7%P, font-bold) }
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:3){ text("E", at:center, font-size:1.7%P, font-bold) }
+                    }
+                }
+                demoPanel("independent cells · own size"){
+                    grid(2, 2, position:(0,0), size:(100,100), origin:top-left, gap:3){
+                        rectangle(size:(64px,33px), at:center, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3){ text("small", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(112px,22px), at:center, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3){ text("wide", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(40px,44px), at:center, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3){ text("tall", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(88px,61px), at:center, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3){ text("large", at:center, font-size:1.6%P, font-bold) }
+                    }
+                }
+                sourcePanel("""
+// SHARED: every cell of a track has the track's size
+grid(3, 2, columns-weight: [1, 2, 1], gap: 3) {
+  rectangle(colspan: 2) ...   // spans two tracks
+  rectangle() ...
+}
+// INDEPENDENT: a child keeps its own size inside
+// its slot; `at` places it (centre, top ...)
+grid(2, 2) {
+  rectangle(size: (64px, 33px), at: center)
+  ...
+}
+// col-fit: min  fits a whole column to the cell;
+// size never resizes a track (cell-fit: both
+// limits a child to its measured box)
+""", title:"SHARED TRACKS · OWN BOXES", fontSize:1.5%P)
+            }
+            grid(3, 1, columns-weight:[1,1,1.5]){
+                demoPanel("nested grid"){
+                    grid(2, 1, position:(0,0), size:(100,100), origin:top-left, columns-weight:[1,1.4], gap:3){
+                        rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3){ text("outer cell 1", at:center, font-size:1.7%P, font-bold) }
+                        grid(2, 2, gap:2){
+                            rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3){ text("a", at:center, font-size:1.7%P, font-bold) }
+                            rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3){ text("b", at:center, font-size:1.7%P, font-bold) }
+                            rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3){ text("c", at:center, font-size:1.7%P, font-bold) }
+                            rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:3){ text("d", at:center, font-size:1.7%P, font-bold) }
+                        }
+                    }
+                }
+                demoPanel("wrapping row"){
+                    flow(wrap:true, gap:2, position:(0,0), size:(100,100), origin:top-left){
+                        rectangle(size:(7%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:5){ text("one", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(8%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:5){ text("two", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(10%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:5){ text("three", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(7%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:5){ text("four", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(9%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:5){ text("five", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(7%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[5], round-corner:5){ text("six", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(10%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:5){ text("seven", at:center, font-size:1.6%P, font-bold) }
+                        rectangle(size:(9%P,4.2%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:5){ text("eight", at:center, font-size:1.6%P, font-bold) }
+                    }
+                }
+                sourcePanel("""
+// a grid inside a cell: its own tracks
+grid(2, 1, columns-weight: [1, 1.4]) {
+  rectangle() ...
+  grid(2, 2, gap: 2) { ... }
+}
+// a row of chips that wraps like text
+flow(wrap: true, gap: 2) {
+  rectangle(size: (8%P, 4.2%P)) ...
+}
+// flow-align: start | center | end
+""", title:"NESTING · WRAPPING", fontSize:1.5%P)
+            }
+        }
+    }
+}

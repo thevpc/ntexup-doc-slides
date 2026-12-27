@@ -1,0 +1,25 @@
+content-slide(title:"Themes and templates", section:"Chapter 08 · Data, logic & files"){
+    body{
+        sectionLabel("Eight themes, each in three starter sizes. Switch the look by changing one variable; the pages do not change.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("themeName"){
+                table(position:(0,0), origin:top-left, size:(100,100), columns-weight:[1,3], header-data:["Theme","Character"],
+                      data:[["classic","light, recommended"],["meridian","dark"],["lucid","minimalist"],["eniso","academic"],["ibtihel","alternative style"],["atelier, orbit, pleat","further themes"]], font-size:1.8%P)
+            }
+            sourcePanel("""
+themeName = meridian               // or classic, lucid, eniso ...
+documentColorAccent = 3            // 0..11, the palette index
+documentTitle = "ntexup"
+theme(themeName)
+
+// scaffold a project:
+//   nuts ntexup new --template=classic-medium
+//   (small | medium | large)
+
+// a theme is plain ntexup: page templates (content-slide,
+// cover-slide ...), components and values. You can write
+// your own and inherit from another theme.
+""", title:"THEMENAME · THEME()", fontSize:1.8%P)
+        }
+    }
+}

@@ -1,0 +1,57 @@
+@define buildReport(variant){
+    grid(class:variant){
+        text("Stage") text("Result")
+        text("Build") text("Passed")
+        text("Tests") text("All passed")
+    }
+}
+
+content-slide(title:"Styling a grid by position", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+            @report {
+                columns:2
+                rows:3
+                grid-cell(row:1){font-bold, color:documentColors[0]}
+                grid-cell(row:3,col:2){color:"#08765f", reveal-after:1, wipe-duration:0.6}
+            }
+            @compact(report){
+                grid-cell(col:1){col-fit:min}
+            }
+        }
+        sectionLabel("Change only the grid class to fit the first column. Both versions reveal the last result after one second.")
+        row(position:(0,7), size:(100,90), origin:top-left){
+            column{
+                demoPanel("Equal columns · report"){
+                    styles{ text{font-size:2.5%P, at:center} grid{draw-grid, line-color:documentLine} }
+                    buildReport(report)
+                }
+                demoPanel("First column fits its labels · compact"){
+                    styles{ text{font-size:2.5%P, at:center} grid{draw-grid, line-color:documentLine} }
+                    buildReport(compact)
+                }
+            }
+            miniCodeNTexup("""
+                styles {
+                  @report {
+                    columns: 2
+                    rows: 3
+                    grid-cell(row: 1) { font-bold }
+                    grid-cell(row: 3, col: 2) {
+                      reveal-after: 1
+                      wipe-duration: 0.6
+                    }
+                  }
+                  @compact(report) {
+                    grid-cell(col: 1) { col-fit: min }
+                  }
+                }
+                grid(class: compact) {
+                  "Stage"   "Result"
+                  "Build"   "Passed"
+                  "Tests"   "All passed"
+                }
+            """, fontSize:1.85%P)
+        }
+    }
+}

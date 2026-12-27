@@ -1,0 +1,46 @@
+content-slide(title:"Files, includes and imports", section:"Chapter 08 · Data, logic & files"){
+    body{
+        sectionLabel("Split a deck into styles and pages; numbered names make the order explicit. Pull in extensions and remote files.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("this showcase"){
+                text("""
+main.ntx
+  themeName = classic
+  documentTitle = 'ntexup'
+  import('scoreboard' 'table')
+  include('01-styles')
+  include('02-pages')
+
+01-styles/
+  001-styles.ntx
+02-pages/
+  0100-start/
+  0200-text/
+  0300-layout/
+  0400-styling/
+  0500-graphics/
+  0600-tables/
+  0700-motion/
+  0800-data-logic/
+  0850-components/
+  0900-checks-export/
+""", position:(0,0), origin:top-left, font-family:monospaced, font-size:2.3%P, color:documentTextPrimary)
+            }
+            sourcePanel("""
+themeName = classic                  // set before the theme reads it
+documentTitle = "My deck"
+import("scoreboard" "table")         // extensions, before the theme
+theme("classic")
+
+include("01-styles")                 // a folder: its files, in name order
+include("02-pages")                  // includes run in source order:
+                                     // styles and components first
+include("github://thevpc/ntexup-templates/classic-medium")
+
+// numbered file names (0100-, 0200-) keep the order obvious
+// := in a library file is a default the main file can override
+// relative paths resolve from the file that names them
+""", title:"INCLUDE · IMPORT · THEME", fontSize:1.8%P)
+        }
+    }
+}

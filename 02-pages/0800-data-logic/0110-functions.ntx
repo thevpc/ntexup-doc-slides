@@ -1,0 +1,26 @@
+content-slide(title:"Functions and data helpers", section:"Chapter 08 · Data, logic & files"){
+    body{
+        sectionLabel("Small functions for the values a deck is made of: defaults, samples, paging, formatting.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("what is built in"){
+                table(position:(0,0), origin:top-left, size:(100,100), columns-weight:[2.2,3], header-data:["Function","Use"],
+                      data:[["either(a, b)","first value that exists"],["token('name', fb)","a theme value in a style"],["dtimes(a, b, n)","n sample points"],["dsteps(a, b, step)","points by step"],["chunks(rows, n)","parts of n rows"],["flatten(parts)","nested lists to one"],["string-join(l, sep)","a list as one string"],["fixed, mean, claim","numbers (stdlib)"]], font-size:1.5%P)
+            }
+            sourcePanel("""
+import("stdlib")
+
+label = either(customTitle, "Untitled")
+text("fr = ${fixed(div(freq, 1e9), 3)} GHz")
+
+rows  = [["Ada", 12], ["Linus", 9], ["Grace", 7], ["Alan", 5]]
+parts = chunks(rows, 2)             // [[Ada, Linus], [Grace, Alan]]
+table(header-data: ["Name", "Commits"], data: parts[0])
+
+xs = dtimes(0, 10, 50)              // 50 points for a plot
+
+// a claim fails loudly instead of printing a wrong number:
+text("${claim(latency, '<', 20)} ms")
+""", title:"FUNCTIONS", fontSize:1.8%P)
+        }
+    }
+}

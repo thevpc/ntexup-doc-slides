@@ -1,0 +1,32 @@
+rows = [["Ada", "Core", "12"], ["Linus", "Core", "9"], ["Grace", "Docs", "7"], ["Alan", "Docs", "5"], ["Edsger", "Tools", "8"], ["Barbara", "Tools", "6"], ["Ken", "Web", "4"], ["Margaret", "Web", "3"], ["Dennis", "Core", "11"]]
+parts = chunks(rows, 3)
+
+content-slide(title:"Long tables: chunks and flatten", section:"Chapter 06 · Tables & data"){
+    body{
+        sectionLabel("A table never splits itself: cut the data into parts and give each part its own page. The header repeats by construction.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[66,34]){
+            row{
+                    demoPanel("page 1  ·  parts[0]"){
+                        table(position:(0,0), origin:top-left, header-data:["Name","Team","Commits"], data:parts[0])
+                    }
+                    demoPanel("page 2  ·  parts[1]"){
+                        table(position:(0,0), origin:top-left, header-data:["Name","Team","Commits"], data:parts[1])
+                    }
+                    demoPanel("page 3  ·  parts[2]"){
+                        table(position:(0,0), origin:top-left, header-data:["Name","Team","Commits"], data:parts[2])
+                    }
+            }
+            sourcePanel("""
+rows  = [["Ada", "Core", "12"], ...]          // nine rows
+parts = chunks(rows, 3)                        // three parts of three
+
+page { table(header-data: ["Name", "Team", "Commits"], data: parts[0]) }
+page { table(header-data: ["Name", "Team", "Commits"], data: parts[1]) }
+page { table(header-data: ["Name", "Team", "Commits"], data: parts[2]) }
+
+// keep related rows together: chunk the groups, then flatten each part
+page { table(header-data: [...], data: flatten(groupedParts[0])) }
+""", title:"CHUNKS · FLATTEN", fontSize:1.8%P)
+        }
+    }
+}

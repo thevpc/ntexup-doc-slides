@@ -1,0 +1,60 @@
+content-slide(title:"Graphs — edges that go around vertices", section:"Chapter 05 · Graphics & diagrams"){
+    body{
+        sectionLabel("A long edge crosses the vertices in its way, unless the graph is asked to route it around them.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[72,28]){
+            row{
+            demoPanel("default: straight edges"){
+                    graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:hierarchical, direction:down, node-size:(26,12), layer-gap:14){
+                        rectangle(name:"a", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                            text("Source", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"b", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                            text("Queue", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"c", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                            text("Worker", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"d", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                            text("Sink", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        connector(from:"a", to:"b", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"b", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"c", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    }
+            }
+            demoPanel("edge-routing: avoid"){
+                    graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:hierarchical, direction:down, node-size:(26,12), layer-gap:14, edge-routing:avoid){
+                        rectangle(name:"a", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                            text("Source", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"b", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                            text("Queue", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"c", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                            text("Worker", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        rectangle(name:"d", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                            text("Sink", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                        }
+                        connector(from:"a", to:"b", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"b", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"c", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"c", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                        connector(from:"a", to:"d", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    }
+            }
+            }
+            sourcePanel("""
+graph(graph-layout: hierarchical, edge-routing: avoid) { ... }
+
+// one edge only, anywhere (not only in a graph):
+connector(from: "a", to: "d", route: avoid, avoid-gap: 6)
+
+// the shortest path that keeps clear of the other shapes; a backdrop behind the whole path is not an obstacle
+// parallel edges between the same two nodes are spread:  edge-gap: 4
+""", title:"ROUTING AROUND OBSTACLES", fontSize:1.6%P)
+        }
+    }
+}

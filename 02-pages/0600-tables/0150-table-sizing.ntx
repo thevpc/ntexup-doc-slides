@@ -1,0 +1,33 @@
+content-slide(title:"Table sizing, gaps and footers", section:"Chapter 06 · Tables & data"){
+    body{
+        sectionLabel("A table fits its content by default. Give it a size and weights and it behaves like a grid.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1,1]){
+                demoPanel("content-sized (default)"){
+                    table(position:(0,0), origin:top-left, header-data:["Stage","Result","Time"], data:[["Build","Passed","42 s"],["Test","Passed","3 m"]], footer-data:["Total","2 / 2","3 m 42 s"])
+                }
+                demoPanel("size, weights and gap"){
+                    table(position:(0,0), origin:top-left, size:(100,80), columns-weight:[3,1,1], gap:1, header-data:["Stage","Result","Time"], data:[["Build","Passed","42 s"],["Test","Passed","3 m"]], footer-data:["Total","2 / 2","3 m 42 s"])
+                }
+            }
+            sourcePanel("""
+// content-sized: columns as wide as their widest cell
+table(header-data: ["Stage", "Result", "Time"],
+      data: [["Build", "Passed", "42 s"],
+             ["Test",  "Passed", "3 m"]],
+      footer-data: ["Total", "2 / 2", "3 m 42 s"])
+
+// a size makes it a grid-like box:
+table(size: (100, 80),
+      columns-weight: [3, 1, 1],   // 3 : 1 : 1
+      gap: 1,                      // between cells
+      ...)
+
+// data accepts a flat row, nested rows, or a loose
+// value among rows (one cell, with a warning).
+// columns: n wraps a flat array every n cells.
+// footer-data is one footer row, styled by table-footer
+""", title:"TABLE · SIZE · COLUMNS-WEIGHT · GAP · FOOTER", fontSize:1.7%P)
+        }
+    }
+}

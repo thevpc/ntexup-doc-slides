@@ -1,0 +1,45 @@
+content-slide(title:"Reveal a list in order, without numbering it", section:"Chapter 07 · Animation & motion"){
+    body{
+        styles{
+            @oneByOne{ reveal-children: step }
+            @staggered{ reveal-children: delay, reveal-stagger: 0.4 }
+        }
+        sectionLabel("Put the rule on the container: its children, or a table's body rows, come in one after the other.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1,1]){
+                demoPanel("reveal-children: step  ·  one click per row"){
+                    @oneByOne table(position:(0,0), origin:top-left, header-data:["Stage","Result"], data:[["Build","Passed"],["Test","Passed"],["Ship","Waiting"]], font-size:2.2%P, wipe-duration:0.4)
+                }
+                demoPanel("reveal-children: delay  ·  one after the other"){
+                    @staggered column(position:(0,0), size:(100,100), origin:top-left){
+                    rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3, reveal-effect:slide-right, wipe-duration:0.4){ text("Plan", at:center, font-size:2.2%P, font-bold) }
+                    rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3, reveal-effect:slide-right, wipe-duration:0.4){ text("Build", at:center, font-size:2.2%P, font-bold) }
+                    rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3, reveal-effect:slide-right, wipe-duration:0.4){ text("Test", at:center, font-size:2.2%P, font-bold) }
+                    rectangle(background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3, reveal-effect:slide-right, wipe-duration:0.4){ text("Ship", at:center, font-size:2.2%P, font-bold) }
+                    }
+                }
+            }
+            sourcePanel("""
+styles {
+  @oneByOne  { reveal-children: step }
+  @staggered { reveal-children: delay,
+               reveal-stagger:  0.4 }      // seconds between children
+}
+
+// a table: the header stays, each body row is one click
+@oneByOne table(header-data: ["Stage", "Result"],
+                data: [["Build", "Passed"], ...])
+
+// a container: child i starts i x 0.4 s after the first
+@staggered column { rectangle() rectangle() ... }
+
+// reveal-skip: 1   leaves the first child out (shown at once)
+// a child that sets its own reveal-step / reveal-after
+//   is left out of the sequence
+// sequences nest: one click order runs through the
+//   document, delays add up
+// each item enters with its own effect and duration
+""", title:"REVEAL-CHILDREN · REVEAL-STAGGER · REVEAL-SKIP", fontSize:1.7%P)
+        }
+    }
+}

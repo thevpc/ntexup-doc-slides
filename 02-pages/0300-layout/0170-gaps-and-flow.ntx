@@ -1,0 +1,48 @@
+content-slide(title:"Gaps and wrapping rows", section:"Chapter 03 · Layout"){
+    body{
+        sectionLabel("Space between tracks with gap, and a row of chips that wraps onto the next line like text.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1,1]){
+                demoPanel("grid · gap: 3  (columns 3, rows 2)"){
+                    grid(3, 2, gap:3, position:(0,0), size:(100,100), origin:top-left){
+                        rectangle(name:"g0", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3){ text("1", at:center, font-size:2%P, font-bold) }
+                        rectangle(name:"g1", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3){ text("2", at:center, font-size:2%P, font-bold) }
+                        rectangle(name:"g2", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3){ text("3", at:center, font-size:2%P, font-bold) }
+                        rectangle(name:"g3", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3){ text("4", at:center, font-size:2%P, font-bold) }
+                        rectangle(name:"g4", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:3){ text("5", at:center, font-size:2%P, font-bold) }
+                        rectangle(name:"g5", background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[5], round-corner:3){ text("6", at:center, font-size:2%P, font-bold) }
+                    }
+                }
+                demoPanel("flow · wrap: true, gap: 2"){
+                    flow(wrap:true, gap:2, position:(0,0), size:(100,100), origin:top-left){
+                        rectangle(size:(9.9%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:6){ text("ntexup", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(11.7%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:6){ text("Layout", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(8.1%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:6){ text("Wrap", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(8.1%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:6){ text("Gap", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(10.8%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:6){ text("Styles", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(13.5%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[5], round-corner:6){ text("Animation", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(10.8%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:6){ text("Export", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(9.9%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:6){ text("Check", at:center, font-size:2%P, font-bold) }
+                        rectangle(size:(9.9%P,5%P), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:6){ text("Graph", at:center, font-size:2%P, font-bold) }
+                    }
+                }
+            }
+            sourcePanel("""
+grid(3, 2, gap: 3) { ... }          // the space between tracks, in percent
+grid(3, 2, col-gap: 4, row-gap: 1)  // each axis on its own (beats gap)
+
+flow(wrap: true, gap: 2) {          // the toolbar
+  chip("ntexup")  chip("Layout") ...
+}
+// wrap: a child that does not fit goes to the next line
+// flow-align: start | center | end   aligns every line
+// col-gap / row-gap work here too
+
+// in a grid, `at` places a child inside its slot:
+grid(columns: 2, gap: 2) {
+  @fit rectangle(at: center)        // a compact child, centred in its cell
+}
+""", title:"GAP · COL-GAP · ROW-GAP · WRAP", fontSize:1.8%P)
+        }
+    }
+}

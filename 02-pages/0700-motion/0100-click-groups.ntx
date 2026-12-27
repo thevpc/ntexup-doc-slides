@@ -1,0 +1,41 @@
+content-slide(title:"Reveal a result, then explain it", section:"Chapter 07 · Animation & motion"){
+    body{
+        styles{
+            @checklist{columns:1, rows:4, rows-weight:[2,1,2,2]}
+            @prompt{font-size:3.25%P, font-bold, color:documentTextPrimary, at:center}
+            @result{reveal-step:1, color:"#0d705d", at:center, font-bold}
+            @reason{reveal-step:2, wipe-duration:0.5, color:documentTextPrimary, font-size:2.45%P, at:center, text-wrap:wrap}
+        }
+        sectionLabel("Press Space to show both green labels. Press it again for the explanation. Left Arrow hides the last group.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("Try it in presentation mode"){
+                @checklist grid{
+                    @prompt text("Which build can ship?")
+                    @result text("Build 42", font-size:4.8%P)
+                    @result text("All checks passed", font-size:3%P)
+                    @reason text("Build 41 failed the integration test.")
+                }
+            }
+            sourcePanel("""
+                styles {
+                  @checklist { columns: 1, rows: 4 }
+                  @result {
+                    reveal-step: 1
+                    font-bold
+                    color: "#0d705d"
+                  }
+                  @reason {
+                    reveal-step: 2
+                    wipe-duration: 0.5
+                  }
+                }
+                @checklist grid {
+                  @prompt text("Which build can ship?")
+                  @result text("Build 42")
+                  @result text("All checks passed")
+                  @reason text("Build 41 failed the integration test.")
+                }
+            """, title:"TWO GROUPS ON ONE PAGE", fontSize:1.8%P)
+        }
+    }
+}

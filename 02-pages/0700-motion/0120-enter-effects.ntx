@@ -1,0 +1,40 @@
+content-slide(title:"Enter effects: wipe, fade, slide", section:"Chapter 07 · Animation & motion"){
+    body{
+        styles{ @effect{ reveal-step:1, wipe-duration:0.8 } }
+        sectionLabel("Press Space in presentation mode: the four bars enter together. The layout never moves.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("one click, four effects"){
+                group(position:(0,0), size:(100,100), origin:top-left){
+                    @effect rectangle(position:(0,4), size:(100,20), origin:top-left, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:3){
+                        text("wipe  ·  uncovers left to right", at:center, font-size:2.4%P, font-bold)
+                    }
+                    @effect rectangle(position:(0,28), size:(100,20), origin:top-left, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:3, reveal-effect:fade){
+                        text("fade  ·  opacity 0 to 1", at:center, font-size:2.4%P, font-bold)
+                    }
+                    @effect rectangle(position:(0,52), size:(100,20), origin:top-left, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:3, reveal-effect:slide-right){
+                        text("slide-right  ·  arrives from the left", at:center, font-size:2.4%P, font-bold)
+                    }
+                    @effect rectangle(position:(0,76), size:(100,20), origin:top-left, background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:3, reveal-effect:slide-up){
+                        text("slide-up  ·  arrives from below", at:center, font-size:2.4%P, font-bold)
+                    }
+                }
+            }
+            sourcePanel("""
+styles {
+  @effect { reveal-step: 1, wipe-duration: 0.8 }
+}
+
+@effect rectangle(...)                              // wipe (default)
+@effect rectangle(reveal-effect: fade)
+@effect rectangle(reveal-effect: slide-right)       // slide-left | -right | -up | -down
+@effect rectangle(reveal-effect: slide-up,
+                  reveal-distance: 25)              // % of its own width or height
+
+// a slide also fades in; the box stays where the
+// layout put it: only its painting moves
+// opacity is applied per shape: fade the leaves of
+// a group, or use wipe, if its parts overlap
+""", title:"REVEAL-EFFECT", fontSize:1.7%P)
+        }
+    }
+}

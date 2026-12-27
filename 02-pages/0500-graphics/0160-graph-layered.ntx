@@ -1,0 +1,52 @@
+content-slide(title:"Graphs — automatic layout", section:"Chapter 05 · Graphics & diagrams"){
+    body{
+        sectionLabel("Name the nodes, list the edges: ntexup places everything. No coordinates.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("A request path, drawn by `graph`"){
+                graph(position:(0,0), size:(100,100), origin:top-left, graph-layout:orthogonal, edge-routing:rounded, direction:down, node-size:(24,12), node-gap:10, layer-gap:14){
+                    rectangle(name:"client", background-color:white, draw-contour, line-color:documentColors[0], stroke:1.4, round-corner:6){
+                        text("Client", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                    }
+                    rectangle(name:"proxy", background-color:white, draw-contour, line-color:documentColors[1], stroke:1.4, round-corner:6){
+                        text("Proxy", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                    }
+                    rectangle(name:"app", background-color:white, draw-contour, line-color:documentColors[2], stroke:1.4, round-corner:6){
+                        text("App", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                    }
+                    rectangle(name:"cache", background-color:white, draw-contour, line-color:documentColors[3], stroke:1.4, round-corner:6){
+                        text("Cache", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                    }
+                    rectangle(name:"db", background-color:white, draw-contour, line-color:documentColors[4], stroke:1.4, round-corner:6){
+                        text("Database", at:center, font-size:1.9%P, font-bold, color:documentTextPrimary)
+                    }
+                    connector(from:"client", to:"proxy", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4, label:"HTTPS", font-size:1.4%P)
+                    connector(from:"proxy", to:"app", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    connector(from:"proxy", to:"cache", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    connector(from:"app", to:"db", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                    connector(from:"cache", to:"db", end-arrow:triangle-full(7,3), color:documentTextMuted, stroke:1.4)
+                }
+            }
+            sourcePanel("""
+graph(graph-layout: orthogonal,     // right-angled edges
+      edge-routing: rounded,        // with rounded corners
+      direction: down) {
+  rectangle(name: "client") { text("Client") }
+  rectangle(name: "proxy")  { text("Proxy") }
+  rectangle(name: "app")    { text("App") }
+  rectangle(name: "cache")  { text("Cache") }
+  rectangle(name: "db")     { text("Database") }
+
+  connector(from: "client", to: "proxy",
+            label: "HTTPS",
+            end-arrow: triangle-full(7, 3))
+  connector(from: "proxy", to: "app")
+  connector(from: "proxy", to: "cache")
+  connector(from: "app",   to: "db")
+  connector(from: "cache", to: "db")
+  // an edge that closes a cycle is ignored for
+  // the placement and drawn back against the flow
+}
+""", title:"GRAPH · LAYERS FROM THE EDGES", fontSize:1.6%P)
+        }
+    }
+}

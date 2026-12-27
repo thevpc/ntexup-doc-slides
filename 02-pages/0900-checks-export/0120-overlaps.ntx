@@ -1,0 +1,33 @@
+content-slide(title:"Deliberate overlays", section:"Chapter 10 · Checking & exporting"){
+    body{
+        sectionLabel("Shapes that partly cover each other are reported, unless you say the overlay is intended.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1,1]){
+                demoPanel("reported: a partial overlap"){
+                    rectangle(position:(8,15), size:(40,50), origin:top-left, background-color:documentColors[0], draw-contour){ text("card", at:center, color:white, font-bold) }
+                    rectangle(position:(32,35), size:(40,50), origin:top-left, background-color:documentColors[2], draw-contour){ text("badge", at:center, color:white, font-bold) }
+                }
+                demoPanel("allow-overlap: a badge on a card is fine"){
+                    rectangle(position:(8,15), size:(40,50), origin:top-left, background-color:documentColors[0], draw-contour, allow-overlap){ text("card", at:center, color:white, font-bold) }
+                    rectangle(position:(32,35), size:(40,50), origin:top-left, background-color:documentColors[2], draw-contour){ text("badge", at:center, color:white, font-bold) }
+                }
+            }
+            sourcePanel("""
+// partial overlaps of sibling shapes are findings:
+//   rectangle 'card' overlaps rectangle 'badge' by 90 x 60 px
+// not findings: a shape completely inside another
+// (layering), touching edges, connectors.
+
+rectangle(name: "card",  allow-overlap)     // any overlap with it is intended
+@layer rectangle(...)                       // or declare it once on a class
+group(allow-overlap) { ... }                // or on a container
+
+// the nearest declaration wins:
+group(allow-overlap) {
+  rectangle(allow-overlap: false)           // checked again
+}
+// page edges, text and cell findings are still reported
+""", title:"ALLOW-OVERLAP", fontSize:1.7%P)
+        }
+    }
+}

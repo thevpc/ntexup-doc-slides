@@ -1,0 +1,76 @@
+content-slide(title:"Motion gallery", section:"Chapter 07 · Animation & motion"){
+    body{
+        sectionLabel("Present it and press Space: each cue brings its group in. The same slide as reduced motion, and as a static page.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            col(rows-weight:[1.7,1]){
+                demoPanel("six cues on one page"){
+                    grid(3, 2, position:(0,0), size:(100,100), origin:top-left, gap:2){
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[0], round-corner:4, reveal-step:1, wipe-duration:0.6){
+                            text("wipe", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 1", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[1], round-corner:4, reveal-step:1, wipe-duration:0.6, reveal-effect:fade){
+                            text("fade", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 1", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[2], round-corner:4, reveal-step:2, wipe-duration:0.6, reveal-effect:slide-right){
+                            text("slide-right", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 2", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[3], round-corner:4, reveal-step:2, wipe-duration:0.6, reveal-effect:slide-up, reveal-easing:ease-out){
+                            text("slide-up, ease-out", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 2", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[4], round-corner:4, reveal-step:3, wipe-duration:0.4, reveal-effect:slide-right, reveal-after:0){
+                            text("one after another", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 3", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    group(){
+                        rectangle(position:(50,38), origin:center, size:(86,46), background-color:documentSurfaceAlt, draw-contour, line-color:documentColors[5], round-corner:4, reveal-step:3, wipe-duration:0.4, reveal-effect:fade, reveal-after:0.5){
+                            text("delayed", at:center, font-size:1.8%P, font-bold)
+                        }
+                        text("click 3, +0.5 s", position:(50,82), origin:center, font-size:1.6%P, color:documentTextMuted)
+                    }
+                    }
+                }
+                row{
+                    demoPanel("reduced motion  (--motion reduced)"){
+                        text("A short fade, no movement, no waiting. Same six cues in the same order.", position:(0,0), size:(100,100), origin:top-left, font-size:1.9%P, color:documentTextSecondary, text-wrap:wrap)
+                    }
+                    demoPanel("static output  (pdf, images)"){
+                        text("The page as it is after the last cue. Add --steps for one page per cue.", position:(0,0), size:(100,100), origin:top-left, font-size:1.9%P, color:documentTextSecondary, text-wrap:wrap)
+                    }
+                }
+            }
+            sourcePanel("""
+// presenter's cue sheet
+Space / Right Arrow    next cue (click 1, 2, 3 ...)
+Left Arrow             back: the previous cue, finished
+page 1 shown           group 0 comes in by itself
+
+nuts ntexup -i deck.ntx show --motion reduced
+nuts ntexup -i deck.ntx image --steps -o cues/
+   cues/page-01-step-01.png   before any click
+   cues/page-01-step-02.png   after click 1
+   cues/page-01-step-04.png   after click 3 = the page
+
+// six cues, six lines of style
+@tile { reveal-step: 1, wipe-duration: 0.6 }
+@tile rectangle(reveal-effect: slide-right)
+@tile rectangle(reveal-after: 0.5)
+
+// live annotations arrive with the presenter overlay
+""", title:"CUES · REDUCED · STATIC", fontSize:1.6%P)
+        }
+    }
+}

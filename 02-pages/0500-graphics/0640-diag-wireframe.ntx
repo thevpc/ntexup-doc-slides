@@ -1,0 +1,71 @@
+content-slide(title: "Salt Wireframes", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Diagrams")
+            grid((2, 2), columns-weight: [1.5, 1], rows-weight: [1, 1.08]) {
+                demoPanel("Login form · grid and buttons") {
+                    wireframe(
+                        size: (100, 100),
+                        at: center,
+                        """
+                        {+
+                          Login    | "MyName   "
+                          Password | "****     "
+                          [Cancel] | [  OK   ]
+                        }
+                        """
+                    )
+                }
+                sourcePanel(
+                    '''wireframe(size:(100,100), at:center,
+"""
+{+
+  Login    | "MyName   "
+  Password | "****     "
+  [Cancel] | [  OK   ]
+}
+""")''',
+                    title: "Wireframe · complete example",
+                    fontSize: 1.75%P
+                )
+
+                demoPanel("Preferences · tabs, group, and controls") {
+                    wireframe(
+                        size: (100, 100),
+                        at: center,
+                        """
+                        {+
+                        {/ <b>General | View | Save }
+                        {
+                        { Open in: | ^Smart Mode^ }
+                        [X] Smooth zoom
+                        [X] Confirm image deletion
+                        [ ] Show hidden images
+                        }
+                        [Close]
+                        }
+                        """
+                    )
+                }
+                sourcePanel(
+                    '''wireframe(size:(100,100), at:center,
+"""
+{+
+{/ <b>General | View | Save }
+{
+{ Open in: | ^Smart Mode^ }
+[X] Smooth zoom
+[X] Confirm image deletion
+[ ] Show hidden images
+}
+[Close]
+}
+""")''',
+                    title: "Wireframe · complete example",
+                    fontSize: 1.5%P
+                )
+            }
+            pageNote("An outer { ... } block is required; {+ ... } adds the bordered grid used here. {/ starts tabs, | columns, and ^...^ a drop-down.")
+        }
+    }
+}

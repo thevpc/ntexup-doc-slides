@@ -1,0 +1,52 @@
+content-slide(title:"One rule, one override: connectors", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+        @link{ route:rounded, bend-radius:6, end-arrow:triangle-full(7,3), color:documentColors[0], stroke:1.8 }
+        @pick{ color:documentColors[1] }
+        }
+        sectionLabel("Same content three ways: no rule, a class, the class plus one inline property that wins.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    rectangle(name:"a", position:(10,50), origin:left, size:(22,24), draw-contour, round-corner:3)
+                    rectangle(name:"b", position:(90,50), origin:right, size:(22,24), draw-contour, round-corner:3)
+                    connector(from:"a", to:"b")
+                }
+                demoPanel("@link"){
+                    rectangle(name:"a", position:(10,50), origin:left, size:(22,24), draw-contour, round-corner:3)
+                    rectangle(name:"b", position:(90,50), origin:right, size:(22,24), draw-contour, round-corner:3)
+                    @link connector(from:"a", to:"b")
+                }
+                demoPanel("@link + inline"){
+                    rectangle(name:"a", position:(10,50), origin:left, size:(22,24), draw-contour, round-corner:3)
+                    rectangle(name:"b", position:(90,50), origin:right, size:(22,24), draw-contour, round-corner:3)
+                    @link connector(from:"a", to:"b", end-arrow:oval-full(5,3))
+                }
+                sourcePanel("""
+styles { @link { route: rounded, bend-radius: 6,
+                end-arrow: triangle-full(7, 3),
+                color: documentColors[0], stroke: 1.8 } }
+@link connector(from: "a", to: "b")
+@link connector(from: "a", to: "b",
+                end-arrow: oval-full(5, 3))   // wins
+// the endpoints never move: only appearance changes
+""", title:"CONNECTORS", fontSize:1.45%P)
+            }
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    arrow(position:(50,50), origin:center, size:(70,40))
+                }
+                demoPanel("@pick"){
+                    @pick arrow(position:(50,50), origin:center, size:(70,40))
+                }
+                demoPanel("@pick + inline"){
+                    @pick arrow(position:(50,50), origin:center, size:(70,40), rotate:20)
+                }
+                sourcePanel("""
+@pick arrow(size: (70, 40))
+@pick arrow(size: (70, 40), rotate: 20)
+""", title:"ARROW", fontSize:1.45%P)
+            }
+        }
+    }
+}

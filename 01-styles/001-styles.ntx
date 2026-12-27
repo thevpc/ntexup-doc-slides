@@ -103,3 +103,11 @@ theme(themeName)
         }
     }
 }
+
+// the showcase draws small tables next to their source: a quieter size than the theme's slide default
+styles{
+    table{ font-size:1.9%P }
+    table-header{ font-size:1.9%P }
+    table-cell{ font-size:1.9%P }
+    table-footer{ font-size:1.75%P }
+}

@@ -1,0 +1,62 @@
+content-slide(title:"One rule, one override: text and containers", section:"Chapter 04 · Styling & themes"){
+    body{
+        styles{
+        @loud{ font-bold, font-size:2.6%P, color:documentColors[0] }
+        @tiles{ gap:6, color:documentColors[2], font-bold }
+        }
+        sectionLabel("Same content three ways: no rule, a class, the class plus one inline property that wins.")
+        col(position:(0,7), size:(100,89), origin:top-left, rows-weight:[1,1]){
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    text("Ready to deploy", position:(50,50), origin:center)
+                }
+                demoPanel("@loud"){
+                    @loud text("Ready to deploy", position:(50,50), origin:center)
+                }
+                demoPanel("@loud + inline"){
+                    @loud text("Ready to deploy", position:(50,50), origin:center, color:documentColors[2])
+                }
+                sourcePanel("""
+styles { @loud { font-bold, font-size: 2.6%P,
+                color: documentColors[0] } }
+@loud text("Ready to deploy")
+@loud text("Ready to deploy", color: documentColors[2])  // wins
+""", title:"TEXT", fontSize:1.45%P)
+            }
+            grid(4, 1, columns-weight:[1,1,1,1.9]){
+                demoPanel("no rule"){
+                    grid(2, 2, position:(50,50), origin:center, size:(80,70)){
+                        rectangle(draw-contour, round-corner:2){ text("1", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("2", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("3", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("4", at:center) }
+                    }
+                }
+                demoPanel("@tiles"){
+                    @tiles grid(2, 2, position:(50,50), origin:center, size:(80,70)){
+                        rectangle(draw-contour, round-corner:2){ text("1", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("2", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("3", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("4", at:center) }
+                    }
+                }
+                demoPanel("@tiles + inline"){
+                    @tiles grid(2, 2, position:(50,50), origin:center, size:(80,70), gap:14){
+                        rectangle(draw-contour, round-corner:2){ text("1", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("2", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("3", at:center) }
+                        rectangle(draw-contour, round-corner:2){ text("4", at:center) }
+                    }
+                }
+                sourcePanel("""
+styles { @tiles { gap: 6, color: documentColors[2],
+                 font-bold } }
+@tiles grid(2, 2) { ... }
+@tiles grid(2, 2, gap: 14) { ... }   // wins
+
+// containers pass their text defaults on
+""", title:"GRID", fontSize:1.45%P)
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+content-slide(title:"Export, check and playback options", section:"Chapter 10 · Checking & exporting"){
+    body{
+        sectionLabel("One deck, many outputs. Static outputs show the finished page; the options below add the steps.")
+        row(position:(0,7), size:(100,89), origin:top-left){
+            demoPanel("what you can ask for"){
+                table(position:(0,0), origin:top-left, size:(100,100), columns-weight:[1.2,2.8], header-data:["Option","Effect"],
+                      data:[["pdf, image","finished page of each slide"],["--steps","one page per reveal step"],["html-standalone","every step and animation, offline"],["ntxp","the frames in one archive"],["--motion reduced","fade only, or jump"],["check","layout findings per page"],["--diagnostics","findings as JSON"]], font-size:1.7%P)
+            }
+            sourcePanel("""
+nuts ntexup -i deck.ntx pdf   -o deck.pdf
+nuts ntexup -i deck.ntx image -o out/ --steps         // page-03-step-02.png ...
+nuts ntexup -i deck.ntx image --grid=4x2 --page-labels -o review/
+nuts ntexup -i deck.ntx html-standalone -o talk.html
+nuts ntexup -i deck.ntx ntxp -o talk.ntxp
+nuts ntexup -i deck.ntx show --motion reduced
+
+nuts ntexup check deck.ntx                             // exit 1 on findings
+nuts ntexup check deck.ntx --diagnostics               // JSON for CI
+
+// the last step of --steps is exactly the default export
+// a page that does not build is exported once
+""", title:"COMMAND LINE", fontSize:1.7%P)
+        }
+    }
+}
