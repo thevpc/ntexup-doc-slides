@@ -1,0 +1,21 @@
+content-slide(title: "Circuits: what if, and Kirchhoff on a click", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("Electric circuits")
+            grid((2, 1), columns-weight: [1.2, 1]) {
+                demoPanel("R2 triples at 1 ms; click: highlight a node") {
+                    circuit(name: "div", tstop: 3ms, play: 6, cues: [1.5ms], highlight: ["in"], cue-highlight: [["out"]], show-voltages) {
+                        vsource(name: "V1", value: 10, at: (1, 3), rot: 90, nodes: ("in", "0"))
+                        resistor(name: "R1", value: "1k", at: (4, 2), nodes: ("in", "out"))
+                        resistor(name: "R2", value: "1k", then-at: 1ms, then-value: "3k", at: (7, 3), rot: 90, nodes: ("out", "0"))
+                        ground(at: (4, 4), nodes: ("0"))
+                    }
+                }
+                demoPanel("Scope") {
+                    scope("div", probes: ["out"])
+                }
+            }
+            pageNote("then-at and then-value change a part during the run; cues cut the run into segments played one click at a time; highlight shows the currents at a node and that they add up to zero.")
+        }
+    }
+}
