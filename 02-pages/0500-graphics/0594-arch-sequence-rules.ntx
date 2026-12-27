@@ -10,7 +10,7 @@ content-slide(title: "One scenario, three views", section:"Chapter 05 · Graphic
                         node(kind: "server", name: "web", label: "Web", then-state: "blocked", then-step: 2)
                         connector(from: "pc", to: "fw", protocol: "tcp", port: 443)
                         connector(from: "fw", to: "web", protocol: "tcp", port: 443)
-                        trace("Telnet attempt", step: 1, accent: "#7c3aed") {
+                        trace("Telnet attempt", step: 1, color: "#7c3aed") {
                             hop(from: "pc", to: "fw", text: "SYN :23")
                             hop(from: "fw", to: "pc", text: "reset", result: "blocked", reason: "rule 3")
                         }
@@ -20,9 +20,9 @@ content-slide(title: "One scenario, three views", section:"Chapter 05 · Graphic
                     sequence(of: "Telnet attempt")
                 }
                 demoPanel("Rule that matched") {
-                    rules(header: ["#", "Source", "Port", "Action"],
-                          data: [[1, "lan", 443, "allow"], [2, "lan", 80, "allow"], [3, "any", 23, "deny"], [4, "any", "any", "deny"]],
-                          hits: [[1, 2]], accent: "#dc2626")
+                    rules(columns: ["#", "Source", "Port", "Action"],
+                          rows: [[1, "lan", 443, "allow"], [2, "lan", 80, "allow"], [3, "any", 23, "deny"], [4, "any", "any", "deny"]],
+                          hits: [[1, 2]], color: "#dc2626")
                 }
             }
             pageNote("trace/hop describe the scenario once: the graph plays it, sequence draws the same messages, rules highlights the matching row on the same click.")

@@ -1,0 +1,23 @@
+content-slide(title: "3D charts", section:"Chapter 05 · Graphics & diagrams") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("3D scenes")
+            grid((2, 1)) {
+                demoPanel("surfaceplot + axisbox") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (0, 1, 0), angle: 30) rotate(to: (1, 0, 0), angle: -20) }) {
+                        axisbox(size: (40, 24, 40), x-range: [-3, 3], y-range: [-1, 1], z-range: [-3, 3], divisions: 4)
+                        surfaceplot(size: (40, 24, 40), f: "sin(x) * cos(z)", x-range: [-3, 3], z-range: [-3, 3], samples: 36)
+                    }
+                }
+                demoPanel("scatter3d") {
+                    scene3d(renderer: "raster", shading: "smooth", transform: { rotate(to: (0, 1, 0), angle: 30) rotate(to: (1, 0, 0), angle: -20) }) {
+                        axisbox(size: (40, 30, 40), x-range: [0, 10], y-range: [0, 10], z-range: [0, 10], divisions: 5)
+                        scatter3d(size: (40, 30, 40), x-range: [0, 10], y-range: [0, 10], z-range: [0, 10], color-map: "plasma",
+                                  data: [(1, 2, 3), (2, 4, 1), (3, 3, 7), (5, 6, 5), (6, 8, 2), (7, 5, 8), (8, 9, 6), (9, 7, 9), (4, 1, 8)])
+                    }
+                }
+            }
+            pageNote("axisbox draws the box with grids, ticks and values; surfaceplot and scatter3d share its size and ranges so they line up.")
+        }
+    }
+}

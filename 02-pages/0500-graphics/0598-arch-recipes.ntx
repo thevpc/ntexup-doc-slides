@@ -12,7 +12,7 @@ content-slide(title: "Architecture recipes", section:"Chapter 05 · Graphics & d
                         connector(from: "c", to: "r")
                         connector(from: "r", to: "root")
                         connector(from: "r", to: "auth")
-                        trace("lookup", accent: "#7c3aed") {
+                        trace("lookup", color: "#7c3aed") {
                             hop(from: "c", to: "r", text: "A?")
                             hop(from: "r", to: "root", text: ".org?")
                             hop(from: "r", to: "auth", text: "A?")

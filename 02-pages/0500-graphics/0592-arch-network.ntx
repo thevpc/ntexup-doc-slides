@@ -6,7 +6,7 @@ content-slide(title: "A request, hop by hop", section:"Chapter 05 · Graphics & 
                 demoPanel("Click to play the scenario") {
                     graph(graph-layout: orthogonal, edge-routing: rounded, direction: right, node-size: (16, 20), node-gap: 14, layer-gap: 24) {
                         zone(name: "lan", label: "Office LAN")
-                        zone(name: "dmz", label: "DMZ", accent: "#d97706")
+                        zone(name: "dmz", label: "DMZ", color: "#d97706")
                         node(kind: "user", name: "pc", label: "Laptop", zone: "lan")
                         node(kind: "dns", name: "dns", label: "Resolver", zone: "lan", sublabel: "10.0.0.2")
                         node(kind: "firewall", name: "fw", label: "Firewall", badge: "rule 12")
@@ -16,11 +16,11 @@ content-slide(title: "A request, hop by hop", section:"Chapter 05 · Graphics & 
                         connector(from: "pc", to: "fw", protocol: "https", port: 443)
                         connector(from: "fw", to: "lb", protocol: "https", port: 443)
                         connector(from: "lb", to: "web", protocol: "http", port: 8080)
-                        trace("DNS lookup", step: 1, accent: "#7c3aed") {
+                        trace("DNS lookup", step: 1, color: "#7c3aed") {
                             hop(from: "pc", to: "dns", text: "A shop.example?")
                             hop(from: "dns", to: "pc", text: "203.0.113.7")
                         }
-                        trace("HTTPS request", step: 3, accent: "#2563eb") {
+                        trace("HTTPS request", step: 3, color: "#2563eb") {
                             hop(from: "pc", to: "fw", text: "GET /")
                             hop(from: "fw", to: "lb", text: "allowed")
                             hop(from: "lb", to: "web", text: "GET /")
