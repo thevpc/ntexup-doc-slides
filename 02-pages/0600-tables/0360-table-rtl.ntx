@@ -1,0 +1,27 @@
+content-slide(title: "Tables under right-to-left text", section:"Chapter 06 · Tables & data") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("dir:rtl · the first column is on the right")
+            grid((2, 2), rows-weight: [2, 1.2]) {
+                demoPanel("dir:ltr (default)") {
+                    table(position:(50,50), origin:center, header-data: [["Name", "Age"]], data: [["Ahmed", 30], ["Laila", 25]])
+                }
+                demoPanel("dir:rtl") {
+                    table(position:(50,50), origin:center, dir: rtl, header-data: [["الاسم", "العمر"]], data: [["أحمد", 30], ["ليلى", 25]])
+                }
+                sourcePanel("""
+table(header-data: [["Name", "Age"]],
+      data: [["Ahmed", 30], ["Laila", 25]])
+""", title: "left to right")
+                sourcePanel("""
+table(dir: rtl,
+      header-data: [["الاسم", "العمر"]],
+      data: [["أحمد", 30], ["ليلى", 25]])
+// columns, spans, gaps and the grid lines
+// are mirrored; cell text follows dir
+""", title: "right to left")
+            }
+            pageNote("dir is inherited: set it on a page or a group and every table below it mirrors. mirror:false keeps one table as written.")
+        }
+    }
+}

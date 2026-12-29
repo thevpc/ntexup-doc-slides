@@ -1,0 +1,48 @@
+content-slide(title: "Fonts and alignment for other scripts", section:"Chapter 13 · Languages & directions") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("font-fallback · text-align:start | end")
+            grid((3, 2), rows-weight: [2, 1.2]) {
+                demoPanel("a font without Arabic") {
+                    col {
+                        text("Roboto: مرحبا بالعالم", font-size: 2.8%P, font-family: "Roboto")
+                        text("italic: *مرحبا بالعالم*", font-size: 2.8%P, font-family: "Roboto")
+                    }
+                }
+                demoPanel("start and end under ltr") {
+                    col {
+                        text("start", font-size: 2.6%P, text-align: start, size: (100, 30))
+                        text("end", font-size: 2.6%P, text-align: end, size: (100, 30))
+                    }
+                }
+                demoPanel("start and end under rtl") {
+                    col {
+                        text("start · بداية", font-size: 2.6%P, dir: rtl, text-align: start, size: (100, 30))
+                        text("end · نهاية", font-size: 2.6%P, dir: rtl, text-align: end, size: (100, 30))
+                    }
+                }
+                sourcePanel("""
+// a character the font cannot draw is taken
+// from font-fallback, in order; italic is
+// dropped where the fallback font has none
+font-family: "Roboto"
+font-fallback: ["Noto Sans Arabic", "DejaVu Sans"]
+// no font at all -> a check warning
+""", title: "font-fallback")
+                sourcePanel("""
+text("start", text-align: start)
+text("end",   text-align: end)
+// left | right | center | justify
+// stay physical under any dir
+""", title: "text-align under ltr")
+                sourcePanel("""
+text("start · بداية", dir: rtl,
+     text-align: start)   // right edge
+text("end · نهاية", dir: rtl,
+     text-align: end)     // left edge
+""", title: "text-align under rtl")
+            }
+            pageNote("Without dir, text-align:start is the left edge, as before. The default font-fallback is Noto Sans Arabic, DejaVu Sans, SansSerif.")
+        }
+    }
+}

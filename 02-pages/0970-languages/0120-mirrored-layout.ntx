@@ -1,0 +1,45 @@
+content-slide(title: "Mirrored layout under dir:rtl", section:"Chapter 13 · Languages & directions") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("lists · columns · mirror:false")
+            grid((2, 2), rows-weight: [2, 1.3]) {
+                demoPanel("lists: bullets on the right") {
+                    group(dir: rtl) {
+                        ul(font-size: 2.4%P) {
+                            • "عنصر أول في القائمة"
+                            • "عنصر ثانٍ"
+                            ul { • "عنصر فرعي" }
+                        }
+                    }
+                }
+                demoPanel("columns: the first is on the right") {
+                    group(dir: rtl) {
+                        grid(2, 1, columns-weight: [1, 2], font-size: 2.4%P) {
+                            text("1 · الأول", draw-contour)
+                            text("2 · الثاني", draw-contour)
+                        }
+                    }
+                }
+                sourcePanel("""
+group(dir: rtl) {
+  ul {
+    • "..."
+    ul { • "..." }   // indent grows leftwards
+  }
+}
+""", title: "ul · ol")
+                sourcePanel("""
+group(dir: rtl) {
+  grid(2, 1, columns-weight: [1, 2]) {
+    text("1 ...") // right, weight 1
+    text("2 ...") // left, weight 2
+  }
+}
+// row, col and grid all do this
+group(mirror: false) { ... } // opt out
+""", title: "grid · row · mirror:false")
+            }
+            pageNote("dir is inherited, also through groups. Shapes, connectors, charts and other drawn content are not mirrored; mirror:false keeps a whole container as written. The classic theme mirrors its header, footer and column slots when main.ntx sets documentDir = rtl before the theme (a string).")
+        }
+    }
+}

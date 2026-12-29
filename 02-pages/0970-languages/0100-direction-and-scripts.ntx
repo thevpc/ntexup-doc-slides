@@ -1,0 +1,43 @@
+content-slide(title: "Right-to-left text", section:"Chapter 13 · Languages & directions") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("dir · digits")
+            grid((3, 2), rows-weight: [2, 1.2]) {
+                demoPanel("dir:rtl · a wrapped paragraph") {
+                    text("ينتقل النص من اليمين إلى اليسار، وتبدأ الأسطر من الحافة اليمنى، ويبقى الكلام الإنجليزي مثل Smith chart في مكانه الصحيح.",
+                         font-size: 2.4%P, dir: rtl, text-wrap: wrap)
+                }
+                demoPanel("dir:auto · follows the text") {
+                    col {
+                        text("مخطط سميث يُظهر Γ و 50 Ω", font-size: 2.6%P, dir: auto, text-wrap: wrap)
+                        text("The Smith chart مخطط سميث shows Γ", font-size: 2.6%P, dir: auto, text-wrap: wrap)
+                    }
+                }
+                demoPanel("digits") {
+                    col {
+                        text("2026 · 3.14 · 50 Ω", font-size: 2.6%P)
+                        text("2026 · 3.14 · 50 Ω", font-size: 2.6%P, digits: "arabic-indic")
+                        text("عام 2026", font-size: 2.6%P, dir: rtl, digits: auto)
+                    }
+                }
+                sourcePanel("""
+text("...Smith chart...", dir: rtl,
+     text-wrap: wrap)
+// start of line is the right edge,
+// Latin words keep their own order
+""", title: "dir: ltr | rtl | auto")
+                sourcePanel("""
+// auto: first strong character decides
+text("مخطط سميث ...", dir: auto)   // rtl
+text("The Smith chart ...", dir: auto) // ltr
+""", title: "dir:auto")
+                sourcePanel("""
+digits: "arabic-indic"   // 0123 -> ٠١٢٣
+digits: auto             // indic under rtl
+// default: latin
+""", title: "digits")
+            }
+            pageNote("dir and digits are inherited: set them on a page or a group and everything below follows. Order inside a line follows the Unicode bidirectional algorithm.")
+        }
+    }
+}

@@ -1,0 +1,52 @@
+content-slide(title: "One source, several languages", section:"Chapter 13 · Languages & directions") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("messages.<language>.tson · t() · locale")
+            grid((3, 2), rows-weight: [2, 1.4]) {
+                demoPanel("en") {
+                    col {
+                        text(tl("en", "showcase.welcome"), font-size: 3.4%P, font-bold)
+                        text(tl("en", "showcase.count", 4, 2.15), font-size: 2.4%P)
+                        antenna-array(n: 4, locale: "en", theme: light, show-title)
+                    }
+                }
+                demoPanel("fr") {
+                    col {
+                        text(tl("fr", "showcase.welcome"), font-size: 3.4%P, font-bold)
+                        text(tl("fr", "showcase.count", 4, 2.15), font-size: 2.4%P)
+                        antenna-array(n: 4, locale: "fr", theme: light, show-title)
+                    }
+                }
+                demoPanel("ar") {
+                    col(dir: rtl) {
+                        text(tl("ar", "showcase.welcome"), font-size: 3.4%P, font-bold)
+                        text(tl("ar", "showcase.count", 4, 2.15), font-size: 2.4%P)
+                        antenna-array(n: 4, locale: "ar", theme: light, show-title)
+                    }
+                }
+                sourcePanel("""
+// messages.en.tson, next to main.ntx
+{
+  "showcase.welcome": "Welcome",
+  "showcase.count": "{0} antennas, gain {1} dBi"
+}
+""", title: "messages.en.tson")
+                sourcePanel("""
+// messages.fr.tson: missing keys fall back
+// to the language, then to English
+{
+  "showcase.welcome": "Bienvenue",
+  "showcase.count": "{0} antennes, gain {1} dBi"
+}
+""", title: "messages.fr.tson")
+                sourcePanel("""
+text(t("showcase.welcome"))   // deck locale
+text(tl("ar", "showcase.count", 4, 2.15))
+antenna-array(n: 4, locale: "ar", show-title)
+// nuts ntexup pdf --locale=ar -i main.ntx
+""", title: "t · tl · locale")
+            }
+            pageNote("The locale is, strongest first: a node's locale property, the --locale option, the deck variable locale, then en. A key nobody defines is shown as itself and reported by check.")
+        }
+    }
+}
