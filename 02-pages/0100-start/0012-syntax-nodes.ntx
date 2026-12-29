@@ -1,0 +1,73 @@
+content-slide(title:"Syntax 1 · Everything is a node", section:"Chapter 01 · Get started"){
+    body{
+        sectionLabel("name(arguments) { children }")
+        grid(2, 4,
+            position:(0, 8), size:(100, 86), origin:top-left,
+            columns-weight:[1, 1.6],
+            rows-weight:[1, 1, 1.2, 1.2])
+        {
+            styles{
+                "*": {margin:1}
+            }
+            miniPage{
+                rectangle(position:(50, 50), origin:center, size:(60, 60),
+                    background-color:documentColors[1], round-corner:4)
+            }
+            miniCodeNTexup(```
+                // a node: a name, then properties in ( )
+                rectangle(position:(50, 50), origin:center,
+                    size:(60, 60), round-corner:4,
+                    background-color:documentColors[1])
+            ```)
+
+            miniPage{
+                text("Bold text", font-bold, font-size:3%P)
+            }
+            miniCodeNTexup(```
+                // a bare word is a flag: it means true
+                text("Bold text", font-bold,
+                     font-size:3%P)
+                // same as font-bold:true
+            ```)
+
+            miniPage{
+                group{
+                    circle(position:(50, 50), origin:center, size:(40, 60),
+                        background-color:documentColors[2])
+                    text("inside", position:(50, 50), origin:center,
+                         font-size:2.6%P, color:white)
+                }
+            }
+            miniCodeNTexup(```
+                // { } holds the children of a node
+                group{
+                    circle(position:(50, 50), origin:center,
+                        size:(40, 60),
+                        background-color:documentColors[2])
+                    text("inside", position:(50, 50),
+                         origin:center, color:white)
+                }
+            ```)
+
+            miniPage{
+                grid(2, 2, draw-grid, font-size:2.8%P){
+                    "A"
+                    "B"
+                    "C"
+                    "D"
+                }
+            }
+            miniCodeNTexup(```
+                // positional arguments come first:
+                // grid(columns, rows)
+                // a bare string child is drawn as text
+                grid(2, 2, draw-grid){
+                    "A"
+                    "B"
+                    "C"
+                    "D"
+                }
+            ```)
+        }
+    }
+}

@@ -1,0 +1,71 @@
+content-slide(title:"Syntax 2 · Values, units and classes", section:"Chapter 01 · Get started"){
+    body{
+        sectionLabel("what goes after the colon")
+        grid(2, 4,
+            position:(0, 8), size:(100, 86), origin:top-left,
+            columns-weight:[1, 1.6],
+            rows-weight:[1.2, 1, 1.2, 1.2])
+        {
+            styles{
+                "*": {margin:1}
+                @loud{
+                    font-bold:true
+                    color:documentColors[0]
+                }
+            }
+            miniPage{
+                group{
+                    rectangle(position:(50, 50), size:(50, 30), origin:center,
+                        background-color:documentColors[3])
+                }
+            }
+            miniCodeNTexup(```
+                // a pair is (x, y), in % of the parent
+                // size:(50, 30) = half as wide,
+                // 30% as high; (50, 50) = its middle
+                rectangle(position:(50, 50),
+                    size:(50, 30), origin:center)
+            ```)
+
+            miniPage{
+                text("2.8% of the page height", font-size:2.8%P)
+            }
+            miniCodeNTexup(```
+                // %P is a share of the page,
+                // so text scales with the slide
+                text("2.8% of the page height",
+                     font-size:2.8%P)
+            ```)
+
+            miniPage{
+                grid(3, 1, columns-weight:[1, 2, 1], draw-grid, font-size:2.8%P){
+                    "1" "2" "1"
+                }
+            }
+            miniCodeNTexup(```
+                // [ ] is a list, { } is an object
+                // here: relative widths of 3 columns
+                grid(3, 1, columns-weight:[1, 2, 1],
+                     draw-grid){
+                    "1" "2" "1"
+                }
+            ```)
+
+            miniPage{
+                ul(font-size:2.8%P){
+                    text("plain")
+                    @loud text("@loud")
+                }
+            }
+            miniCodeNTexup(```
+                // @name{ } in styles{ } defines a class
+                styles{
+                    @loud{ font-bold:true
+                           color:documentColors[0] }
+                }
+                // a node opts in with @name before it
+                @loud text("@loud")
+            ```)
+        }
+    }
+}

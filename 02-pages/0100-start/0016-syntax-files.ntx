@@ -1,0 +1,48 @@
+content-slide(title:"Syntax 3 · Variables, files and reuse", section:"Chapter 01 · Get started"){
+    body{
+        col(rows-weight:[6, 86, 8]){
+            sectionLabel("how a deck is put together")
+            col(rows-weight:[1, 1]){
+              grid((2, 1), columns-weight:[1, 1.4]){
+                sourcePanel(```
+                    my-deck/
+                      main.ntx
+                      01-styles/
+                        001-styles.ntx
+                      02-pages/
+                        0100-intro/
+                          0010-hello.ntx
+                          0020-next.ntx
+                ```, title:"folders · pages are sorted by name")
+                sourcePanel(```
+                    // main.ntx
+                    documentTitle = "My talk"   // always sets
+                    themeName := "classic"      // only if unset
+                    import("table")             // an extension
+                    include("01-styles")        // styles first
+                    include("02-pages")         // then the pages
+                ```, title:"main.ntx · assignments, import, include")
+              }
+              grid((2, 1), columns-weight:[1, 1.4]){
+                sourcePanel(```
+                    count = 3
+                    names = ["a", "b", "c"]
+                    for (i: [1 -> count]) {
+                        text("row ${i}")
+                    }
+                    if (count > 2) { text("many") }
+                ```, title:"variables · expressions · loops")
+                sourcePanel(```
+                    @define badge(label, color:red){
+                        rectangle(background-color:color)
+                        text("${label}", at:center)
+                    }
+                    badge("new")
+                    badge("beta", color:blue)
+                ```, title:"@define · your own node, with parameters")
+              }
+            }
+            pageNote("Includes run in source order, so styles and components come before the pages that use them. Chapters 08 and 09 go further.")
+        }
+    }
+}
