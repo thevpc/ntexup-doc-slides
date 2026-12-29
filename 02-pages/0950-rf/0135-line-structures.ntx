@@ -1,0 +1,38 @@
+content-slide(title: "Transmission-line structures and transients", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("microstrip · stripline · coax · tdr · bounce-diagram")
+            grid((4, 2), rows-weight: [2.3, 1.3]) {
+                demoPanel("Microstrip") {
+                    microstrip(w:3.0, h:1.6, er:4.4, t:0.035, title:"Microstrip")
+                }
+                demoPanel("Coax") {
+                    coax(a:0.5, b:1.65, er:2.1, title:"Coax")
+                }
+                demoPanel("TDR step, open end") {
+                    tdr(zl:"open", length:0.3, rise-time:0.05, mode:"step",
+                        title:"TDR step (open)")
+                }
+                demoPanel("Bounce diagram") {
+                    bounce-diagram(gamma-s:"0.2", gamma-l:"-0.5", length:0.3, bounces:4,
+                        title:"Bounce diagram")
+                }
+                sourcePanel("""
+microstrip(w:3.0, h:1.6, er:4.4, t:0.035, title:"Microstrip")
+""", title: "microstrip")
+                sourcePanel("""
+coax(a:0.5, b:1.65, er:2.1, title:"Coax")
+""", title: "coax")
+                sourcePanel("""
+tdr(zl:"open", length:0.3, rise-time:0.05, mode:"step",
+    title:"TDR step (open)")
+""", title: "tdr")
+                sourcePanel("""
+bounce-diagram(gamma-s:"0.2", gamma-l:"-0.5", length:0.3, bounces:4,
+    title:"Bounce diagram")
+""", title: "bounce-diagram")
+            }
+            pageNote("The cross-section components compute Z0 and the effective permittivity from the geometry. tdr and bounce-diagram show reflections on a line.")
+        }
+    }
+}

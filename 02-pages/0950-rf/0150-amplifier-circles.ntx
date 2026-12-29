@@ -1,0 +1,58 @@
+content-slide(title: "Amplifier design on the Smith chart", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("smith-stability-circles · smith-gain-circles · smith-noise-circles")
+            grid((3, 2), rows-weight: [2.3, 1.6]) {
+                demoPanel("Stability circles") {
+                    smith-chart(mode:"z", title:"Stability circles", outer-scales:"wtg") {
+                        smith-stability-circles(
+                            s11:"0.178-j0.189", s12:"0.134-j0.166",
+                            s21:"-4.705+j4.009", s22:"0.384+j0.130",
+                            kind:"both", width:2.2)
+                    }
+                }
+                demoPanel("Gain circles") {
+                    smith-chart(mode:"z", title:"Gain circles", outer-scales:"wtg") {
+                        smith-gain-circles(
+                            s11:"0.178-j0.189", s21:"-4.705+j4.009",
+                            s22:"0.384+j0.130",
+                            gains:"14,12,10", kind:"both", width:1.8)
+                    }
+                }
+                demoPanel("Noise circles") {
+                    smith-chart(mode:"z", title:"Noise circles", outer-scales:"wtg") {
+                        smith-noise-circles(fmin:1.2, rn:0.10,
+                            gamma-opt:"0.30+j0.10",
+                            nf:"1.5,2.0,2.5", width:1.8)
+                        smith-point(gamma:"0.30+j0.10", label:"Γ_opt")
+                    }
+                }
+                sourcePanel("""
+smith-chart(mode:"z", title:"Stability circles", outer-scales:"wtg") {
+    smith-stability-circles(
+        s11:"0.178-j0.189", s12:"0.134-j0.166",
+        s21:"-4.705+j4.009", s22:"0.384+j0.130",
+        kind:"both", width:2.2)
+}
+""", title: "smith-stability-circles")
+                sourcePanel("""
+smith-chart(mode:"z", title:"Gain circles", outer-scales:"wtg") {
+    smith-gain-circles(
+        s11:"0.178-j0.189", s21:"-4.705+j4.009",
+        s22:"0.384+j0.130",
+        gains:"14,12,10", kind:"both", width:1.8)
+}
+""", title: "smith-gain-circles")
+                sourcePanel("""
+smith-chart(mode:"z", title:"Noise circles", outer-scales:"wtg") {
+    smith-noise-circles(fmin:1.2, rn:0.10,
+        gamma-opt:"0.30+j0.10",
+        nf:"1.5,2.0,2.5", width:1.8)
+    smith-point(gamma:"0.30+j0.10", label:"Γ_opt")
+}
+""", title: "smith-noise-circles")
+            }
+            pageNote("The circles are computed from the S-parameters (gain circles use the unilateral approximation); the load-pull and Q-circle components work the same way.")
+        }
+    }
+}

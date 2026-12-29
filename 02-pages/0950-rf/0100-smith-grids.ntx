@@ -1,0 +1,34 @@
+content-slide(title: "Smith chart — impedance, admittance, immittance", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("smith-chart · mode")
+            grid((3, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Impedance") {
+                    smith-chart(mode:"z", grid:"standard", title:"Impedance",
+                                outer-scales:"none", label-max:2)
+                }
+                demoPanel("Admittance") {
+                    smith-chart(mode:"y", grid:"standard", title:"Admittance",
+                                outer-scales:"none", label-max:2)
+                }
+                demoPanel("Immittance") {
+                    smith-chart(mode:"zy", grid:"standard", title:"Immittance",
+                                outer-scales:"none", label-max:2)
+                }
+                sourcePanel("""
+smith-chart(mode:"z", grid:"standard", title:"Impedance",
+            outer-scales:"none", label-max:2)
+""", title: "mode:'z'")
+                sourcePanel("""
+smith-chart(mode:"y", grid:"standard", title:"Admittance",
+            outer-scales:"none", label-max:2)
+""", title: "mode:'y'")
+                sourcePanel("""
+smith-chart(mode:"zy", grid:"standard", title:"Immittance",
+            outer-scales:"none", label-max:2)
+""", title: "mode:'zy'")
+            }
+            pageNote("mode picks the grid: z (resistance/reactance), y (conductance/susceptance) or zy (both). z0 sets the reference impedance, label-max the largest labelled value.")
+        }
+    }
+}

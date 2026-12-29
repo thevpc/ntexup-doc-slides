@@ -1,0 +1,40 @@
+content-slide(title: "Matching networks and zoom", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("smith-quarter-wave · smith-l-match · smith-zoom")
+            grid((3, 2), rows-weight: [2.3, 1.5]) {
+                demoPanel("Quarter-wave transformer") {
+                    smith-quarter-wave(zL:"100", title:"Quarter-wave transformer")
+                }
+                demoPanel("L-network") {
+                    smith-l-match(zL:"100+j30", freq:2.4e9, title:"L-network")
+                }
+                demoPanel("Zoom inset") {
+                    smith-chart(mode:"z", title:"Zoom on the match", outer-scales:"wtg") {
+                        smith-point(zn:"2+j1", label:"Z_L", name:"ZL", marker:"square")
+                        smith-line-move(from:"ZL", d:0.152, toward:"generator", name:"Y1")
+                        smith-shunt(from:"Y1", b:-0.35, name:"M", color:"#f57c00")
+                        smith-zoom(center:(0.05, 0.02), radius:0.28, zoom-at:"top-right",
+                            zoom-size:0.38, label:"zoom near Γ=0")
+                    }
+                }
+                sourcePanel("""
+smith-quarter-wave(zL:"100", title:"Quarter-wave transformer")
+""", title: "smith-quarter-wave")
+                sourcePanel("""
+smith-l-match(zL:"100+j30", freq:2.4e9, title:"L-network")
+""", title: "smith-l-match")
+                sourcePanel("""
+smith-chart(mode:"z", title:"Zoom on the match", outer-scales:"wtg") {
+    smith-point(zn:"2+j1", label:"Z_L", name:"ZL", marker:"square")
+    smith-line-move(from:"ZL", d:0.152, toward:"generator", name:"Y1")
+    smith-shunt(from:"Y1", b:-0.35, name:"M", color:"#f57c00")
+    smith-zoom(center:(0.05, 0.02), radius:0.28, zoom-at:"top-right",
+        zoom-size:0.38, label:"zoom near Γ=0")
+}
+""", title: "smith-zoom")
+            }
+            pageNote("The matching components draw both the chart path and a schematic of the network. smith-zoom adds an inset magnifying part of the chart.")
+        }
+    }
+}

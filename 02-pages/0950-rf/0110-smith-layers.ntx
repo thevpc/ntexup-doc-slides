@@ -1,0 +1,48 @@
+content-slide(title: "Smith chart — points, arcs and loci", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("layers are children of the chart")
+            grid((2, 2), rows-weight: [2.3, 1.2]) {
+                demoPanel("Layers: load, line, series and shunt") {
+                    smith-chart(mode:"zy", title:"Layers", outer-scales:"wtg") {
+                        smith-point(zn:"2+j1", label:"Z_L", name:"ZL", marker:"square")
+                        smith-line-move(from:"ZL", d:0.152, toward:"generator", name:"Y1")
+                        smith-circle(kind:"vswr", value:2.5, dashed:true)
+                        smith-arc(from:"ZL", to:"Y1", on:"vswr", direction:"cw", arrow:true)
+                        smith-series(from:"ZL", x:1.0, name:"S1", color:"#f57c00")
+                        smith-shunt(from:"S1", b:-0.5, name:"S2", color:"#8e24aa")
+                    }
+                }
+                demoPanel("Frequency locus") {
+                    smith-chart(mode:"z", title:"Frequency locus", outer-scales:"wtg") {
+                        smith-curve(kind:"z", data:"50+j0;50+j50;100+j30;25-j20;10-j10",
+                            frequencies:[1e9, 1.5e9, 2e9, 2.5e9, 3e9],
+                            marker-every:1, marker-labels:true,
+                            gradient:true, smooth:true,
+                            color-start:"#1565c0", color-end:"#f57c00")
+                    }
+                }
+                sourcePanel("""
+smith-chart(mode:"zy", title:"Layers", outer-scales:"wtg") {
+    smith-point(zn:"2+j1", label:"Z_L", name:"ZL", marker:"square")
+    smith-line-move(from:"ZL", d:0.152, toward:"generator", name:"Y1")
+    smith-circle(kind:"vswr", value:2.5, dashed:true)
+    smith-arc(from:"ZL", to:"Y1", on:"vswr", direction:"cw", arrow:true)
+    smith-series(from:"ZL", x:1.0, name:"S1", color:"#f57c00")
+    smith-shunt(from:"S1", b:-0.5, name:"S2", color:"#8e24aa")
+}
+""", title: "smith-point · smith-line-move · smith-arc · smith-series · smith-shunt")
+                sourcePanel("""
+smith-chart(mode:"z", title:"Frequency locus", outer-scales:"wtg") {
+    smith-curve(kind:"z", data:"50+j0;50+j50;100+j30;25-j20;10-j10",
+        frequencies:[1e9, 1.5e9, 2e9, 2.5e9, 3e9],
+        marker-every:1, marker-labels:true,
+        gradient:true, smooth:true,
+        color-start:"#1565c0", color-end:"#f57c00")
+}
+""", title: "smith-curve · inline data")
+            }
+            pageNote("Layers share the chart transform and refer to each other by name: smith-line-move starts from the point ZL, smith-arc joins two named points. smith-curve draws a locus from data, a file or a model.")
+        }
+    }
+}

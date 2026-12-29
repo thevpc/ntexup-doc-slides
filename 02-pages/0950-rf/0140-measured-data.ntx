@@ -1,0 +1,30 @@
+content-slide(title: "Measured and simulated data", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("touchstone: and csv: sources")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("S11 on the Smith chart") {
+                    smith-chart(mode:"z", title:"S11", outer-scales:"wtg") {
+                        smith-curve(touchstone:"../data/example-s11.s1p", parameter:"S11",
+                            marker-labels:true)
+                    }
+                }
+                demoPanel("S11 magnitude") {
+                    s-parameter-plot(touchstone:"../data/example-s11.s1p",
+                        parameter:"S11", mode:"db", title:"S11 magnitude", markers:true)
+                }
+                sourcePanel("""
+smith-chart(mode:"z", title:"S11", outer-scales:"wtg") {
+    smith-curve(touchstone:"../data/example-s11.s1p", parameter:"S11",
+        marker-labels:true)
+}
+""", title: "smith-curve · touchstone")
+                sourcePanel("""
+s-parameter-plot(touchstone:"../data/example-s11.s1p",
+    parameter:"S11", mode:"db", title:"S11 magnitude", markers:true)
+""", title: "s-parameter-plot")
+            }
+            pageNote("Any Touchstone (.s1p) or CSV export from a VNA or a simulator can drive smith-curve and s-parameter-plot. Here the paths start from 01-styles, where the slide template is defined.")
+        }
+    }
+}

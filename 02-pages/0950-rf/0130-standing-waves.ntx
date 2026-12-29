@@ -1,0 +1,26 @@
+content-slide(title: "Standing waves on a terminated line", section:"Chapter 11 · RF & microwave") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("standing-wave")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("|V| and |I|") {
+                    standing-wave(z-l:"100+j50", z0:50, d:0.5, mode:"both",
+                        title:"|V| and |I| along the line")
+                }
+                demoPanel("Voltage in dB") {
+                    standing-wave(z-l:"100+j50", z0:50, d:0.5, mode:"voltage",
+                        scale:"db", title:"Voltage in dB")
+                }
+                sourcePanel("""
+standing-wave(z-l:"100+j50", z0:50, d:0.5, mode:"both",
+    title:"|V| and |I| along the line")
+""", title: "mode:'both'")
+                sourcePanel("""
+standing-wave(z-l:"100+j50", z0:50, d:0.5, mode:"voltage",
+    scale:"db", title:"Voltage in dB")
+""", title: "scale:'db'")
+            }
+            pageNote("z-l is the load impedance, z0 the line impedance, d the length in wavelengths. mode picks |V|, |I| or both; scale:'db' switches the axis.")
+        }
+    }
+}
