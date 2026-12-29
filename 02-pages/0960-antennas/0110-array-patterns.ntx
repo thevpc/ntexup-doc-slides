@@ -1,0 +1,28 @@
+content-slide(title: "Arrays and radiation patterns", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("array-factor · radiation-pattern")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Array factor") {
+                    array-factor(n:6, beta-d:180, alpha:90, psi:30, animate:false, theme:light,
+                        show-projections, show-rays, show-probe, show-header)
+                }
+                demoPanel("Radiation pattern") {
+                    radiation-pattern(n:8, d-lambda:0.5, steering:0,
+                        taper:uniform, element-pattern:isotropic, theme:light,
+                        show-steering, show-hpbw, show-nulls, show-header)
+                }
+                sourcePanel("""
+array-factor(n:6, beta-d:180, alpha:90, psi:30, animate:false, theme:light,
+    show-projections, show-rays, show-probe, show-header)
+""", title: "array-factor")
+                sourcePanel("""
+radiation-pattern(n:8, d-lambda:0.5, steering:0,
+    taper:uniform, element-pattern:isotropic, theme:light,
+    show-steering, show-hpbw, show-nulls, show-header)
+""", title: "radiation-pattern")
+            }
+            pageNote("n elements spaced d-lambda apart, with a progressive phase and an optional taper, give the array factor; radiation-pattern draws the polar cut with beam width and nulls.")
+        }
+    }
+}

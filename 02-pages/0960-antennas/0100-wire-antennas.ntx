@@ -1,0 +1,28 @@
+content-slide(title: "Wire antennas", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("dipole-current · folded-dipole · yagi-uda")
+            grid((3, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Half-wave dipole") {
+                    dipole-current(preset:"half-wave", show:"all")
+                }
+                demoPanel("Folded dipole") {
+                    folded-dipole(wires:3, show:"all")
+                }
+                demoPanel("Yagi-Uda") {
+                    yagi-uda(directors:1, show:"all")
+                }
+                sourcePanel("""
+dipole-current(preset:"half-wave", show:"all")
+""", title: "dipole-current")
+                sourcePanel("""
+folded-dipole(wires:3, show:"all")
+""", title: "folded-dipole")
+                sourcePanel("""
+yagi-uda(directors:1, show:"all")
+""", title: "yagi-uda")
+            }
+            pageNote("Presets and show lists pick what is drawn: current, charge, waves, pattern, labels. Each component animates in the viewer and prints a static snapshot.")
+        }
+    }
+}

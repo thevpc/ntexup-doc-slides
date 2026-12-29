@@ -24,4 +24,6 @@ documentVersion="v1.2.0.0"
 import("scoreboard" "table")
 
 include("01-styles")
+// rf and antennas are declared after the theme: declared before it, loading them fails with NoClassDefFoundError
+import("rf" "antennas")
 include("02-pages")

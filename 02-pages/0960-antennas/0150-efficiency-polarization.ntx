@@ -1,0 +1,38 @@
+content-slide(title: "Efficiency and polarization", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("antenna-efficiency-gain · antenna-polarization")
+            grid((3, 2), rows-weight: [2.3, 1.2]) {
+                demoPanel("Realized gain") {
+                    antenna-efficiency-gain(length-start:0.2, length-stop:1.2,
+                        loss-resistance:2, mode:"gain", theme:"light",
+                        title:"Realized gain vs length")
+                }
+                demoPanel("Linear, 45°") {
+                    antenna-polarization(handedness:"linear", tilt:45,
+                        title:"Linear, 45°", theme:"light")
+                }
+                demoPanel("Elliptical") {
+                    antenna-polarization(axial-ratio:3, tilt:20,
+                        handedness:"elliptical",
+                        title:"Elliptical (AR=3 dB)", theme:"light")
+                }
+                sourcePanel("""
+antenna-efficiency-gain(length-start:0.2, length-stop:1.2,
+    loss-resistance:2, mode:"gain", theme:"light",
+    title:"Realized gain vs length")
+""", title: "mode:'gain'")
+                sourcePanel("""
+antenna-polarization(handedness:"linear", tilt:45,
+    title:"Linear, 45°", theme:"light")
+""", title: "linear")
+                sourcePanel("""
+antenna-polarization(axial-ratio:3, tilt:20,
+    handedness:"elliptical",
+    title:"Elliptical (AR=3 dB)", theme:"light")
+""", title: "elliptical")
+            }
+            pageNote("Efficiency and gain are first-order analytical models. Polarization takes a tilt, an axial ratio and a handedness.")
+        }
+    }
+}

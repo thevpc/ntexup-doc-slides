@@ -1,0 +1,32 @@
+content-slide(title: "Radiated field and array layout", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("wave-field · antenna-array")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Field intensity") {
+                    wave-field(n:5, d-lambda:0.8, steering:20, element-pattern:cardioid,
+                        mode:intensity, resolution:180,
+                        x-range:(-4, 4), y-range:(-1, 5), theme:light,
+                        show-wavefronts, show-axis, show-elements, show-colorbar)
+                }
+                demoPanel("Binomial taper") {
+                    antenna-array(n:10, d-lambda:0.5, steering:0, taper:binomial,
+                        theme:light, show-axis, show-index,
+                        show-amplitude, show-phase, show-title)
+                }
+                sourcePanel("""
+wave-field(n:5, d-lambda:0.8, steering:20, element-pattern:cardioid,
+    mode:intensity, resolution:180,
+    x-range:(-4, 4), y-range:(-1, 5), theme:light,
+    show-wavefronts, show-axis, show-elements, show-colorbar)
+""", title: "wave-field")
+                sourcePanel("""
+antenna-array(n:10, d-lambda:0.5, steering:0, taper:binomial,
+    theme:light, show-axis, show-index,
+    show-amplitude, show-phase, show-title)
+""", title: "antenna-array")
+            }
+            pageNote("wave-field maps the instantaneous or time-averaged field of an array; antenna-array draws the elements with their amplitude and phase weights.")
+        }
+    }
+}

@@ -1,0 +1,30 @@
+content-slide(title: "Far field in 3D", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("antenna-3d-pattern")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Half-wave dipole") {
+                    antenna-3d-pattern(n:1, element-pattern:"dipole",
+                        title:"Half-wave dipole (donut)", theme:"light")
+                }
+                demoPanel("Steered 8-element array") {
+                    antenna-3d-pattern(n:8, d-lambda:0.5, steering:20,
+                        element-pattern:"dipole", taper:"chebyshev",
+                        chebyshev-sll:-25, db-floor:-25, theme:"light",
+                        title:"8-element array (steered 20°)")
+                }
+                sourcePanel("""
+antenna-3d-pattern(n:1, element-pattern:"dipole",
+    title:"Half-wave dipole (donut)", theme:"light")
+""", title: "n:1")
+                sourcePanel("""
+antenna-3d-pattern(n:8, d-lambda:0.5, steering:20,
+    element-pattern:"dipole", taper:"chebyshev",
+    chebyshev-sll:-25, db-floor:-25, theme:"light",
+    title:"8-element array (steered 20°)")
+""", title: "n:8, steering:20")
+            }
+            pageNote("A filled, depth-sorted cutaway of the far-field surface, with a polar cut. It is a teaching view, not a measurement renderer.")
+        }
+    }
+}
