@@ -23,16 +23,19 @@ each chapter starts with a divider slide and every slide names its chapter. A fe
 
 | Folder | Chapter | What it shows |
 |---|---|---|
-| `0100-start` | 01 Get started | rationale, hello world, a live example |
+| `0100-start` | 01 Get started | rationale, **the syntax in three slides** (nodes, values and classes, files and reuse), hello world, a live example |
 | `0200-text` | 02 Text & rich content | text, NTF, equations, source code, wrapping, text on a path, bullets |
 | `0300-layout` | 03 Layout | sizes, positions, rotation, margins, grids and spans, gaps and wrapping rows, shared tracks against independent cells |
 | `0400-styling` | 04 Styling & themes | colours, strokes, classes (`@name`), grid selectors, the cascade, theme switching, theme values, one rule and one override for every component family |
-| `0500-graphics` | 05 Graphics & diagrams | shapes, lines, connectors and routing, **graphs with automatic layout**, 3D, images, plots, PlantUML diagrams |
+| `0500-graphics` | 05 Graphics & diagrams | shapes, lines, connectors and routing, **graphs with automatic layout**, 3D, images, plots, charts, architecture diagrams, circuits, UML, Gantt, wireframes |
 | `0600-tables` | 06 Tables & data | tables, sizing and footers, components in cells, long tables, stripes, scoreboards |
 | `0700-motion` | 07 Animation & motion | **how animation works**, click groups, effects, timing and easing, sequences, reduced motion, page transitions, connector flow, the motion gallery |
 | `0800-data-logic` | 08 Data, logic & files | variables, loops, functions, includes, themes and templates |
 | `0850-components` | 09 Components & reuse | custom and built-in components |
 | `0900-checks-export` | 10 Checking & exporting | layout warnings, text overflow policies, deliberate overlays, export options (`--steps`, `--motion`) |
+| `0950-rf` | 11 RF & microwave | Smith chart grids, layers and matching, standing waves, line structures and transients, Touchstone/CSV data, amplifier circles, filters and link budgets (`ntexup-extension-rf`) |
+| `0960-antennas` | 12 Antennas | wire antennas, array factor and patterns, wave fields, 3D far field, patches, efficiency and polarization (`ntexup-extension-antennas`) |
+| `0970-languages` | 13 Languages & directions | right-to-left text (`dir`), Arabic digits, font fallback, `text-align:start`/`end` |
 
 `TestShowcaseDeck` in the ntexup repository loads the whole deck and fails on any warning, so a slide that stops working is noticed.
 New slides go in the chapter of their feature, with a number that puts them in reading order.
