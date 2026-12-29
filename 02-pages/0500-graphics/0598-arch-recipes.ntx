@@ -19,8 +19,8 @@ content-slide(title: "Architecture recipes", section:"Chapter 05 · Graphics & d
                         }
                     }
                 }
-                demoPanel("Three-tier web") {
-                    topology("user -> cdn -> waf -> lb -> web1, web2 -> db", protocol: "https")
+                demoPanel("Mobile backend") {
+                    topology("app:client -> api:gateway -> auth:identity, feed:function -> store:database")
                 }
                 demoPanel("Zero-trust access") {
                     graph(graph-layout: orthogonal, direction: right, node-size: (20, 30), layer-gap: 10) {
@@ -33,8 +33,8 @@ content-slide(title: "Architecture recipes", section:"Chapter 05 · Graphics & d
                         connector(from: "p", to: "app", protocol: "https")
                     }
                 }
-                demoPanel("CI/CD pipeline") {
-                    topology("dev -> repo:server -> build:container -> registry:storage -> staging:cloud -> prod:cloud")
+                demoPanel("Backup chain") {
+                    topology("db:database -> backup:storage -> archive:cloud")
                 }
                 demoPanel("Event-driven") {
                     topology("api:gateway -> orders:function -> bus:queue -> billing:function, mail:function | billing:function -> ledger:database")
