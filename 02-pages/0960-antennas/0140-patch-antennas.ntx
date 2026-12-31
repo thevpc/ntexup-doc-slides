@@ -1,26 +1,49 @@
-content-slide(title: "Patch antennas", section:"Chapter 12 · Antennas") {
+content-slide(title: "Patch antennas: feeds and 2D/3D", section:"Chapter 12 · Antennas") {
     body {
         col(rows-weight: [6, 86, 8]) {
             sectionLabel("patch-antenna")
             grid((2, 2), rows-weight: [2.3, 1]) {
-                demoPanel("2.4 GHz on FR-4") {
-                    patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3,
-                        title:"2.4 GHz on FR-4", theme:"light")
+                demoPanel("Inset feed, 2D") {
+                    patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3, inset:8mm, inset-w:1mm, theme:"light")
                 }
-                demoPanel("6.8 GHz on FR-4") {
-                    patch-antenna(freq:6.8e9, er:4.4, h:1.6e-3,
-                        title:"6.8 GHz on FR-4", theme:"light")
+                demoPanel("Probe feed, 3D") {
+                    patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3, feed:"probe", view:"3d", yaw:30, theme:"light")
                 }
                 sourcePanel("""
 patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3,
-    title:"2.4 GHz on FR-4", theme:"light")
-""", title: "freq:2.4e9")
+    inset:8mm, inset-w:1mm, theme:"light")
+""", title: "feed:inset (default), view:2d (default)")
                 sourcePanel("""
-patch-antenna(freq:6.8e9, er:4.4, h:1.6e-3,
-    title:"6.8 GHz on FR-4", theme:"light")
-""", title: "freq:6.8e9")
+patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3,
+    feed:"probe", view:"3d", yaw:30, theme:"light")
+""", title: "feed:probe, view:3d")
             }
-            pageNote("Give the frequency and the substrate; the component sizes the patch and the inset feed and draws the dimensions.")
+            pageNote("feed: inset, edge, transformer or probe. Also trim, slot-w/slot-l, gnd-w/gnd-l and w/l (units allowed, e.g. 38mm). view picks the 2D layout or the 3D stack.")
+        }
+    }
+}
+content-slide(title: "Patch antennas: transformer and slot", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("patch-antenna")
+            grid((2, 2), rows-weight: [2.3, 1]) {
+                demoPanel("Quarter-wave transformer") {
+                    patch-antenna(freq:5.8e9, er:3.5, h:0.8e-3, feed:"transformer", theme:"light")
+                }
+                demoPanel("Trimmed corners and slot, 3D") {
+                    patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3, trim:3mm, slot-w:1mm, slot-l:14mm, view:"3d", theme:"light")
+                }
+                sourcePanel("""
+patch-antenna(freq:5.8e9, er:3.5, h:0.8e-3,
+    feed:"transformer", theme:"light")
+""", title: "feed:transformer")
+                sourcePanel("""
+patch-antenna(freq:2.4e9, er:4.4, h:1.6e-3,
+    trim:3mm, slot-w:1mm, slot-l:14mm,
+    view:"3d", theme:"light")
+""", title: "trim, slot, view:3d")
+            }
+            pageNote("Give the frequency and the substrate: the component sizes the patch and the feed. Every dimension can be overridden.")
         }
     }
 }

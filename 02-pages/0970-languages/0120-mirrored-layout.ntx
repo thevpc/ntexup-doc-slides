@@ -39,7 +39,7 @@ group(dir: rtl) {
 group(mirror: false) { ... } // opt out
 """, title: "grid · row · mirror:false")
             }
-            pageNote("dir is inherited, also through groups. Shapes, connectors, charts and other drawn content are not mirrored; mirror:false keeps a whole container as written. The classic theme mirrors its header, footer and column slots when main.ntx sets documentDir = rtl before the theme (a string).")
+            pageNote("dir is inherited, also through groups. Shapes, connectors, charts and other drawn content are not mirrored; mirror:false keeps a whole container as written. Every theme mirrors its slides, art included, when main.ntx sets documentDir = "rtl" before the theme.")
         }
     }
 }

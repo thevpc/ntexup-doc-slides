@@ -1,0 +1,35 @@
+// A Sierpinski gasket drawn by a component that calls itself: each level replaces a triangle by
+// three half-size ones, so level n draws 3^n leaf triangles. The leaves are the only drawing.
+
+@define gasket2d(level, x:0.0, y:0.0, w:100.0, h:86.6, fill:"#d4a017"){
+    if(level <= 0){
+        triangle(position:(x, y), size:(w, h), origin:top-left, background-color:fill)
+    }
+    if(level > 0){
+        gasket2d(level - 1, x + w / 4, y, w / 2, h / 2, fill: fill)
+        gasket2d(level - 1, x, y + h / 2, w / 2, h / 2, fill: fill)
+        gasket2d(level - 1, x + w / 2, y + h / 2, w / 2, h / 2, fill: fill)
+    }
+}
+
+// the same gasket as a 3D slab: x and z are on the board, y is up; t is the copper height.
+@define gasket3d(level, x:0.0, z:0.0, s:80.0, t:4, fill:"#d4a017"){
+    if(level <= 0){
+        extrude(outline:[(x + s / 2, z), (x, z + s * 0.866), (x + s, z + s * 0.866)], depth:t, position:(0, 0, 0), background-color:fill, draw-contour, line-color:"#6b4e00")
+    }
+    if(level > 0){
+        gasket3d(level - 1, x + s / 4, z, s / 2, t: t, fill: fill)
+        gasket3d(level - 1, x, z + s * 0.433, s / 2, t: t, fill: fill)
+        gasket3d(level - 1, x + s / 2, z + s * 0.433, s / 2, t: t, fill: fill)
+    }
+}
+
+// the gasket on its board, ready to drop in a scene: ground plane, substrate, fractal, feed at the apex
+@define gasketBoard(level, yaw:25){
+    scene3d(draw-contour, real-position:(-20,-10,-40), real-size:(120,20,130), transform:{rotate(to:(0,100,0), angle:yaw) scale:0.8}){
+        box(position:(-20,-10,-40), size:(120,2,130), background-color:"#90a4ae")
+        box(position:(-20,-8,-40), size:(120,8,130), background-color:"#cfe3f1")
+        box(position:(33,0,-40), size:(14,4,40), background-color:"#d4a017")
+        gasket3d(level, 0.0, 0.0, 80.0)
+    }
+}

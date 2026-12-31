@@ -1,0 +1,41 @@
+content-slide(title: "A Sierpinski antenna, level 3", section:"Chapter 12 · Antennas") {
+    body {
+        col(rows-weight: [6, 86, 8]) {
+            sectionLabel("custom recursive component")
+            grid((2, 2), rows-weight: [1.9, 1]) {
+                demoPanel("2D: 27 triangles") {
+                    group(preserve-aspect-ratio){ gasket2d(3) }
+                }
+                demoPanel("3D: on its board") {
+                    gasketBoard(3)
+                }
+                sourcePanel("""
+@define gasket2d(level, x:0.0, y:0.0, w:100.0, h:86.6){
+    if(level <= 0){
+        triangle(position:(x, y), size:(w, h), origin:top-left)
+    }
+    if(level > 0){
+        gasket2d(level - 1, x + w / 4, y, w / 2, h / 2)
+        gasket2d(level - 1, x, y + h / 2, w / 2, h / 2)
+        gasket2d(level - 1, x + w / 2, y + h / 2, w / 2, h / 2)
+    }
+}
+""", title: "gasket2d(3)")
+                sourcePanel("""
+@define gasket3d(level, x:0.0, z:0.0, s:80.0, t:4){
+    if(level <= 0){
+        extrude(outline:[(x + s / 2, z), (x, z + s * 0.866),
+                         (x + s, z + s * 0.866)], depth:t)
+    }
+    if(level > 0){
+        gasket3d(level - 1, x + s / 4, z, s / 2)
+        gasket3d(level - 1, x, z + s * 0.433, s / 2)
+        gasket3d(level - 1, x + s / 2, z + s * 0.433, s / 2)
+    }
+}
+""", title: "gasket3d(3), drawn inside a scene3d")
+            }
+            pageNote("A component may call itself with smaller arguments. Each level halves the triangle, so the fractal is a few lines whatever the level.")
+        }
+    }
+}
